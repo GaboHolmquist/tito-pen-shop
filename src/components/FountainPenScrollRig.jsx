@@ -266,13 +266,13 @@ export default function FountainPenScrollRig({ view = 'home' }) {
         className="h-[74vh] sm:h-[80vh] w-auto max-w-full overflow-visible drop-shadow-[8px_18px_18px_rgba(20,19,17,0.26)]"
       >
         <defs>
-          {/* 18K Gold Nib & Trim Gradient */}
-          <linearGradient id={idGoldNib} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFF2C2" />
-            <stop offset="28%" stopColor="#E4BF6B" />
-            <stop offset="55%" stopColor="#C59B43" />
-            <stop offset="82%" stopColor="#8E6920" />
-            <stop offset="100%" stopColor="#F5DC93" />
+          {/* Champagne Gold Nib & Trim Gradient (matched to converter gold) */}
+          <linearGradient id={idGoldNib} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#8B6720" />
+            <stop offset="22%" stopColor="#E9C87B" />
+            <stop offset="48%" stopColor="#FFF5D4" />
+            <stop offset="76%" stopColor="#C89E46" />
+            <stop offset="100%" stopColor="#7A5718" />
           </linearGradient>
 
           {/* Rhodium / Silver Two-Tone Inner Nib Shield */}
@@ -456,21 +456,21 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             />
             {/* Black o-ring spacer */}
             <rect x="150" y="404" width="20" height="4" fill="#1E1C1A" />
-            {/* Long slender champagne-gold shaft */}
+            {/* Shorter slender champagne-gold shaft so knob stays well inside barrel */}
             <rect
               x="151.5"
               y="408"
               width="17"
-              height="44"
+              height="24"
               rx="2"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Bottom knurled twist knob (fits comfortably inside torpedo barrel) */}
+            {/* Bottom knurled twist knob (ends at y=446, plenty of clearance inside 502 barrel) */}
             <rect
               x="150"
-              y="452"
+              y="432"
               width="20"
-              height="16"
+              height="14"
               rx="2.5"
               fill={`url(#${idGoldHoriz})`}
               stroke="#7A5718"
@@ -480,9 +480,9 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               <line
                 key={xPos}
                 x1={xPos}
-                y1="454"
+                y1="434"
                 x2={xPos}
-                y2="466"
+                y2="444"
                 stroke="#6E4E14"
                 strokeWidth="0.8"
               />
