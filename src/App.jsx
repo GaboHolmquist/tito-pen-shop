@@ -132,7 +132,7 @@ export default function App() {
         aria-hidden="true"
         className="flex fixed top-16 right-1 sm:right-3 md:right-6 bottom-0 w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] z-30 pointer-events-none items-center justify-center"
       >
-        <FountainPenScrollRig />
+        <FountainPenScrollRig view={view} />
       </aside>
 
       {/* Main Content */}

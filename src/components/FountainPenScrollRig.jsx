@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function FountainPenScrollRig() {
+export default function FountainPenScrollRig({ view = 'home' }) {
   const rawId = useId();
   const uid = rawId.replace(/:/g, '');
   const idGoldNib = `${uid}-goldNib`;
@@ -46,63 +46,126 @@ export default function FountainPenScrollRig() {
         ease: 'sine.inOut',
       });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1.15,
-        },
-      });
+      const coleccionEl = document.getElementById('coleccion');
+      const anatomiaEl = document.getElementById('anatomia');
 
-      // Stage 1 -> 2 (0% - 40%): Uncap & reveal gleaming 18K gold nib
-      tl.to(
-        capRef.current,
-        {
-          y: -145,
-          rotate: -3,
-          transformOrigin: 'center bottom',
-          ease: 'power2.inOut',
-          duration: 0.38,
-        },
-        0.05
-      )
-        .to(
-          nibGlowRef.current,
-          {
-            opacity: 0.95,
-            scale: 1.15,
-            transformOrigin: 'center center',
-            duration: 0.3,
+      if (coleccionEl && anatomiaEl) {
+        // 1. Uncap as the user reaches "01 · Colección Principal"
+        const capTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: coleccionEl,
+            start: 'top 95%',
+            end: 'top 35%',
+            scrub: 0.9,
           },
-          0.15
-        )
-        // Stage 2 -> 3 (42% - 90%): Disassemble barrel & reveal converter, staying open at the bottom
-        .to(
-          barrelRef.current,
+        });
+        capTl
+          .to(
+            capRef.current,
+            {
+              y: -145,
+              rotate: -3,
+              transformOrigin: 'center bottom',
+              ease: 'power2.inOut',
+            },
+            0
+          )
+          .to(
+            nibGlowRef.current,
+            {
+              opacity: 0.95,
+              scale: 1.15,
+              transformOrigin: 'center center',
+            },
+            0.25
+          );
+
+        // 2. Open bottom barrel & reveal converter as the user reaches "02 · Taller"
+        const barrelTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: anatomiaEl,
+            start: 'top 80%',
+            end: 'top 25%',
+            scrub: 0.9,
+          },
+        });
+        barrelTl
+          .to(
+            barrelRef.current,
+            {
+              y: 132,
+              rotate: 2,
+              transformOrigin: 'center top',
+              ease: 'power2.inOut',
+            },
+            0
+          )
+          .to(
+            converterRef.current,
+            {
+              y: 44,
+              opacity: 1,
+              ease: 'power2.out',
+            },
+            0.15
+          );
+      } else {
+        // Fallback for Catalog view (#productos)
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.15,
+          },
+        });
+        tl.to(
+          capRef.current,
           {
-            y: 132,
-            rotate: 2,
-            transformOrigin: 'center top',
+            y: -145,
+            rotate: -3,
+            transformOrigin: 'center bottom',
             ease: 'power2.inOut',
-            duration: 0.42,
+            duration: 0.35,
           },
-          0.42
+          0.05
         )
-        .to(
-          converterRef.current,
-          {
-            y: 44,
-            opacity: 1,
-            ease: 'power2.out',
-            duration: 0.36,
-          },
-          0.48
-        );
+          .to(
+            nibGlowRef.current,
+            {
+              opacity: 0.95,
+              scale: 1.15,
+              transformOrigin: 'center center',
+              duration: 0.3,
+            },
+            0.15
+          )
+          .to(
+            barrelRef.current,
+            {
+              y: 132,
+              rotate: 2,
+              transformOrigin: 'center top',
+              ease: 'power2.inOut',
+              duration: 0.4,
+            },
+            0.45
+          )
+          .to(
+            converterRef.current,
+            {
+              y: 44,
+              opacity: 1,
+              ease: 'power2.out',
+              duration: 0.35,
+            },
+            0.5
+          );
+      }
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [view]);
 
   return (
     <div
