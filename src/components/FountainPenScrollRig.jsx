@@ -543,20 +543,20 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             </text>
             </g>
 
-            {/* Black ribbed nib unit visible inside transparent grip section */}
+            {/* Black nib housing inside transparent grip: smooth top half, threaded bottom half */}
             <path
               d="M148 224 L172 224 L170 278 L150 278 Z"
               fill="#1E1C1A"
             />
-            {[232, 238, 244, 250, 256, 262, 268, 274].map((yPos) => (
+            {[252, 257, 262, 267, 272, 276].map((yPos) => (
               <line
                 key={yPos}
-                x1="148"
+                x1="149"
                 y1={yPos}
-                x2="172"
+                x2="171"
                 y2={yPos}
                 stroke="#0D0C0B"
-                strokeWidth="1.5"
+                strokeWidth="1.4"
               />
             ))}
 
