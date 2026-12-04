@@ -70,8 +70,6 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             capRef.current,
             {
               y: -145,
-              rotate: -3,
-              transformOrigin: 'center bottom',
               ease: 'power3.inOut',
             },
             0
@@ -328,7 +326,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
           </filter>
         </defs>
 
-        <g ref={penGroupRef} transform="translate(0, 12)" filter={`url(#${idSoftPen})`}>
+        <g ref={penGroupRef} transform="translate(0, 12)">
           {/* Vintage Golden Aura (Section 03) */}
           <ellipse
             ref={vintageGlowRef}
@@ -692,6 +690,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               fontFamily="Georgia, serif"
               fontWeight="700"
               letterSpacing="1.6"
+              textRendering="geometricPrecision"
             >
               KORI
             </text>
