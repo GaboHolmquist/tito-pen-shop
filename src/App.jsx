@@ -79,10 +79,10 @@ export default function App() {
         </div>
       </header>
 
-      {/* Fixed Right-Hand Animated Fountain Pen (Desktop: always visible while scrolling) */}
+      {/* Fixed Right-Hand Animated Fountain Pen (Desktop & Split-Screen >=768px: always visible while scrolling) */}
       <aside
         aria-hidden="true"
-        className="hidden lg:flex fixed top-16 right-0 bottom-0 w-[36vw] max-w-[480px] z-30 pointer-events-none items-center justify-center pr-6 xl:pr-12"
+        className="hidden md:flex fixed top-16 right-0 bottom-0 w-[38vw] max-w-[480px] z-30 pointer-events-none items-center justify-center pr-4 lg:pr-10"
       >
         <FountainPenScrollRig />
       </aside>
@@ -90,9 +90,9 @@ export default function App() {
       {/* Main Editorial Split Layout: Scrolling Narrative (Left) + Fixed Pen Space (Right) */}
       <main>
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 md:gap-8 lg:gap-10">
             {/* LEFT COLUMN: Narrative & Catalog */}
-            <div className="lg:col-span-7 pb-20">
+            <div className="md:col-span-7 pb-20">
               {/* HERO SECTION */}
               <section className="pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-[#141311]/10">
                 <motion.p
@@ -152,8 +152,8 @@ export default function App() {
                   </a>
                 </motion.div>
 
-                {/* Mobile-only compact pen visual */}
-                <div className="mt-12 lg:hidden rounded-2xl border border-[#141311]/10 bg-[#EDE6D8]/60 p-6">
+                {/* Mobile-only compact pen visual (<768px) */}
+                <div className="mt-12 md:hidden rounded-2xl border border-[#141311]/10 bg-[#EDE6D8]/60 p-6">
                   <FountainPenScrollRig />
                 </div>
               </section>
@@ -331,7 +331,7 @@ export default function App() {
           className="bg-[#141311] text-[#F6F2EA] py-24 border-t border-[#C59B43]/30"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="lg:w-[58%]">
+            <div className="md:w-[58%]">
               <div className="flex flex-col gap-4 mb-14">
                 <div>
                   <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#E2BE6B]">
@@ -406,7 +406,7 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-[#141311] text-[#B8B0A2] border-t border-[#F6F2EA]/10 py-12">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="lg:w-[58%] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="md:w-[58%] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <p className="font-serif text-xl text-[#F6F2EA]">KORI PLUMAS</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">
