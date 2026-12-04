@@ -54,13 +54,13 @@ export default function FountainPenScrollRig({ view = 'home' }) {
 
       if (coleccionEl && anatomiaEl && vintageEl) {
         // Trigger line = bottom of the sticky top header (~72px)
-        // 0 -> 01: Closed at top; fully uncapped when #coleccion reaches the top bar
+        // 0 -> 01: Closed at top; smoothly uncapped when #coleccion reaches the top bar
         const capTl = gsap.timeline({
           scrollTrigger: {
             trigger: coleccionEl,
-            start: 'top 320px',
+            start: 'top 400px',
             end: 'top 72px',
-            scrub: 0.6,
+            scrub: 1.8,
           },
         });
         capTl
@@ -70,7 +70,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               y: -145,
               rotate: -3,
               transformOrigin: 'center bottom',
-              ease: 'power2.inOut',
+              ease: 'power3.inOut',
             },
             0
           )
@@ -80,17 +80,18 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               opacity: 0.95,
               scale: 1.15,
               transformOrigin: 'center center',
+              ease: 'sine.inOut',
             },
-            0.25
+            0.2
           );
 
-        // 01 -> 02: Bottom barrel opens downward when #anatomia (Taller) reaches the top bar
+        // 01 -> 02: Bottom barrel opens smoothly downward when #anatomia (Taller) reaches the top bar
         const barrelTl = gsap.timeline({
           scrollTrigger: {
             trigger: anatomiaEl,
-            start: 'top 320px',
+            start: 'top 400px',
             end: 'top 72px',
-            scrub: 0.6,
+            scrub: 1.8,
           },
         });
         barrelTl
@@ -100,7 +101,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               y: 132,
               rotate: 2,
               transformOrigin: 'center top',
-              ease: 'power2.inOut',
+              ease: 'power3.inOut',
             },
             0
           )
@@ -109,18 +110,18 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {
               y: 44,
               opacity: 1,
-              ease: 'power2.out',
+              ease: 'sine.inOut',
             },
-            0.15
+            0.12
           );
 
-        // 02 -> 03: Pen closes completely & emits a golden vintage gleam when #vintage reaches top bar
+        // 02 -> 03: Pen closes smoothly & emits a golden vintage gleam when #vintage reaches top bar
         const vintageCloseTl = gsap.timeline({
           scrollTrigger: {
             trigger: vintageEl,
-            start: 'top 360px',
+            start: 'top 420px',
             end: 'top 80px',
-            scrub: 0.6,
+            scrub: 1.8,
           },
         });
         vintageCloseTl
@@ -129,7 +130,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {
               y: 0,
               rotate: 0,
-              ease: 'power2.inOut',
+              ease: 'power3.inOut',
               immediateRender: false,
             },
             0
@@ -139,6 +140,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {
               opacity: 0,
               scale: 1,
+              ease: 'sine.inOut',
               immediateRender: false,
             },
             0
@@ -148,7 +150,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {
               y: 0,
               opacity: 0,
-              ease: 'power2.in',
+              ease: 'power3.inOut',
               immediateRender: false,
             },
             0
@@ -158,7 +160,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {
               y: 0,
               rotate: 0,
-              ease: 'power2.inOut',
+              ease: 'power3.inOut',
               immediateRender: false,
             },
             0
@@ -169,10 +171,10 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               opacity: 1,
               scale: 1.25,
               transformOrigin: 'center center',
-              ease: 'power2.out',
+              ease: 'sine.out',
               immediateRender: false,
             },
-            0.35
+            0.3
           )
           .to(
             vintageSparkleRef.current,
@@ -181,10 +183,10 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               scale: 1.08,
               rotate: 12,
               transformOrigin: 'center center',
-              ease: 'power2.out',
+              ease: 'sine.out',
               immediateRender: false,
             },
-            0.4
+            0.35
           );
       } else {
         // Fallback for Catalog view (#productos)
