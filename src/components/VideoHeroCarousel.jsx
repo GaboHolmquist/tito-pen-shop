@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Pause,
-  Play,
   LayoutGrid,
 } from 'lucide-react';
 
@@ -23,7 +21,7 @@ export default function VideoHeroCarousel({
   onOpenCatalog,
 }) {
   const [index, setIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const pointerStartX = useRef(null);
 
   const slides = pens.length > 0 ? pens : [];
   const current = slides[index] || slides[0];
@@ -32,17 +30,37 @@ export default function VideoHeroCarousel({
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
-    if (prefersReducedMotion || isPaused || slides.length <= 1) return;
+    if (prefersReducedMotion || slides.length <= 1) return;
 
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 5500);
+    }, 6000);
     return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
+  }, [slides.length]);
 
-  const goPrev = () =>
+  const goPrev = (e) => {
+    e?.stopPropagation();
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  const goNext = () => setIndex((prev) => (prev + 1) % slides.length);
+  };
+
+  const goNext = (e) => {
+    e?.stopPropagation();
+    setIndex((prev) => (prev + 1) % slides.length);
+  };
+
+  const handlePointerDown = (e) => {
+    pointerStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e) => {
+    if (pointerStartX.current === null) return;
+    const diff = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(diff) > 45) {
+      if (diff < 0) goNext();
+      else goPrev();
+    }
+  };
 
   if (!current) return null;
 
@@ -52,7 +70,11 @@ export default function VideoHeroCarousel({
       className="relative z-10 w-full bg-[#141311] text-[#F6F2EA] border-b border-[#C59B43]/25"
     >
       {/* Full-bleed 3:2 stage (goes behind the fixed right-hand pen) */}
-      <div className="relative w-full aspect-[3/2] max-h-[86vh] overflow-hidden">
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        className="relative w-full aspect-[3/2] max-h-[86vh] overflow-hidden touch-pan-y select-none"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
@@ -63,107 +85,79 @@ export default function VideoHeroCarousel({
             onClick={() => onSelectPen(current)}
             className="absolute inset-0 cursor-pointer group"
           >
-              {current.videoUrl ? (
-                <video
-                  src={current.videoUrl}
-                  poster={current.image}
-                  autoPlay={!isPaused}
-                  muted
-                  loop
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <motion.img
-                  src={current.image}
-                  alt={`${current.brand} ${current.model} — ${current.edition}`}
-                  animate={
-                    isPaused ? { scale: 1 } : { scale: [1, 1.07, 1.02] }
-                  }
-                  transition={{
-                    duration: 10,
-                    repeat: Infinity,
-                    repeatType: 'reverse',
-                    ease: 'easeInOut',
-                  }}
-                  className="h-full w-full object-cover"
-                />
-              )}
+            {current.videoUrl ? (
+              <video
+                src={current.videoUrl}
+                poster={current.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <motion.img
+                src={current.image}
+                alt={`${current.brand} ${current.model} — ${current.edition}`}
+                animate={{ scale: [1, 1.07, 1.02] }}
+                transition={{
+                  duration: 10,
+                  repeat: Infinity,
+                  repeatType: 'reverse',
+                  ease: 'easeInOut',
+                }}
+                className="h-full w-full object-cover"
+              />
+            )}
 
-              {/* Gradient overlay for text legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/92 via-[#141311]/20 to-[#141311]/35" />
+            {/* Gradient overlay for text legibility */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/92 via-[#141311]/15 to-transparent" />
 
-              {/* Top Controls Bar */}
-              <div
-                className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141311]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2BE6B] backdrop-blur-md border border-[#E2BE6B]/25">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E2BE6B]" />
-                  Reel {String(index + 1).padStart(2, '0')} /{' '}
-                  {String(slides.length).padStart(2, '0')}
+            {/* Subtle Side Margins with Faint Arrows (click or swipe hint) */}
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Video anterior"
+              className="absolute inset-y-0 left-0 w-12 sm:w-20 flex items-center justify-start pl-2 sm:pl-5 bg-gradient-to-r from-[#141311]/35 to-transparent text-[#F6F2EA]/45 hover:text-[#F6F2EA] hover:from-[#141311]/60 transition-all cursor-pointer z-20"
+            >
+              <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8 stroke-[1.5]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Siguiente video"
+              className="absolute inset-y-0 right-[84px] sm:right-[115px] md:right-[150px] lg:right-[190px] w-12 sm:w-20 flex items-center justify-end pr-2 sm:pr-4 bg-gradient-to-l from-[#141311]/30 to-transparent text-[#F6F2EA]/45 hover:text-[#F6F2EA] hover:from-[#141311]/55 transition-all cursor-pointer z-20"
+            >
+              <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8 stroke-[1.5]" />
+            </button>
+
+            {/* Bottom Product Info & Link */}
+            <div className="absolute bottom-0 left-10 sm:left-16 right-0 p-5 pr-[92px] sm:p-8 sm:pr-[130px] md:pr-[170px] lg:pr-[210px] flex flex-col gap-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
+                  {current.conditionLabel}
+                </p>
+                <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
+                  {current.brand} {current.model}
+                </h1>
+                <p className="text-sm italic text-[#C9C1B4]">
+                  {current.edition}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className="font-mono text-lg font-medium text-[#F6F2EA]">
+                  {formatCLP(current.priceCLP)}
                 </span>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setIsPaused((p) => !p)}
-                    aria-label={
-                      isPaused ? 'Reanudar carrusel' : 'Pausar carrusel'
-                    }
-                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311] cursor-pointer"
-                  >
-                    {isPaused ? (
-                      <Play className="h-3.5 w-3.5" />
-                    ) : (
-                      <Pause className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Video anterior"
-                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311] cursor-pointer"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Siguiente video"
-                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311] cursor-pointer"
-                  >
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
+                  Ver producto
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
               </div>
-
-              {/* Bottom Product Info & Link */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 pr-[92px] sm:p-8 sm:pr-[130px] md:pr-[170px] lg:pr-[210px] flex flex-col gap-3">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
-                    {current.conditionLabel}
-                  </p>
-                  <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
-                    {current.brand} {current.model}
-                  </h1>
-                  <p className="text-sm italic text-[#C9C1B4]">
-                    {current.edition}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <span className="font-mono text-lg font-medium text-[#F6F2EA]">
-                    {formatCLP(current.priceCLP)}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
-                    Ver producto
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Slide Dots + Ver Productos CTA Bar below carousel */}
