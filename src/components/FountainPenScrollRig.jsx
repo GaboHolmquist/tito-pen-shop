@@ -464,7 +464,7 @@ export default function FountainPenScrollRig() {
               rx="1.5"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Engraved TITO on cap band */}
+            {/* Engraved KORI on cap band */}
             <text
               x="160"
               y="285.5"
@@ -475,7 +475,7 @@ export default function FountainPenScrollRig() {
               fontWeight="700"
               letterSpacing="1.6"
             >
-              TITO
+              KORI
             </text>
             {/* Classic Ball-End Gold Clip */}
             <path
