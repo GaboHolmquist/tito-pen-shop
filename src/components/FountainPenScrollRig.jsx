@@ -56,141 +56,93 @@ export default function FountainPenScrollRig({ view = 'home' }) {
       const vintageEl = document.getElementById('vintage');
 
       if (coleccionEl && anatomiaEl && vintageEl) {
-        // 0 -> 01: Closed at top; uncaps as #coleccion approaches top bar
-        const capTl = gsap.timeline({
+        // Single deterministic master timeline so scrolling up/down at any speed never desyncs y/rotate
+        const getEndScroll = () =>
+          Math.max(300, vintageEl.offsetTop - 72);
+
+        const masterTl = gsap.timeline({
           scrollTrigger: {
-            trigger: coleccionEl,
-            start: 'top 460px',
-            end: 'top 100px',
-            scrub: 1.8,
+            trigger: document.documentElement,
+            start: 'top top',
+            end: () => `+=${getEndScroll()}`,
+            scrub: 1.4,
+            invalidateOnRefresh: true,
           },
         });
-        capTl
+
+        const total = getEndScroll();
+        const pCol = Math.min(0.45, Math.max(0.15, (coleccionEl.offsetTop - 72) / total));
+        const pAna = Math.min(0.78, Math.max(pCol + 0.15, (anatomiaEl.offsetTop - 72) / total));
+
+        // Explicit starting state at scroll = 0
+        gsap.set(capRef.current, { y: 0, rotate: 0, transformOrigin: 'center bottom' });
+        gsap.set(barrelRef.current, { y: 0, rotate: 0, transformOrigin: 'center top' });
+        gsap.set(converterRef.current, { y: 0 });
+        gsap.set(nibGlowRef.current, { opacity: 0, scale: 1, transformOrigin: 'center center' });
+        gsap.set(vintageGlowRef.current, { opacity: 0, scale: 1, transformOrigin: 'center center' });
+        gsap.set(vintageSparkleRef.current, { opacity: 0, scale: 0.9, rotate: 0, transformOrigin: 'center center' });
+
+        // Phase 1 (0 -> pCol): Uncap smoothly as #coleccion reaches the top bar
+        masterTl
           .to(
             capRef.current,
-            {
-              y: -145,
-              rotate: -3.5,
-              transformOrigin: 'center bottom',
-              ease: 'power3.inOut',
-            },
-            0
+            { y: -145, rotate: -3.5, ease: 'power2.inOut', duration: pCol * 0.85 },
+            pCol * 0.1
           )
           .to(
             nibGlowRef.current,
-            {
-              opacity: 0.95,
-              scale: 1.15,
-              transformOrigin: 'center center',
-              ease: 'sine.inOut',
-            },
-            0.2
+            { opacity: 0.95, scale: 1.15, ease: 'sine.inOut', duration: pCol * 0.6 },
+            pCol * 0.35
           );
 
-        // 01 -> 02: Opens early so by the time #anatomia (02 · Taller) reaches top bar, barrel tilts open & converter detaches cleanly
-        const barrelTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: anatomiaEl,
-            start: 'top 560px',
-            end: 'top 140px',
-            scrub: 1.8,
-          },
-        });
-        barrelTl
+        // Phase 2 (pCol -> pAna): Barrel tilts open & converter detaches cleanly by the time #anatomia reaches top bar
+        const phase2Start = pCol + (pAna - pCol) * 0.15;
+        const phase2Dur = (pAna - pCol) * 0.75;
+        masterTl
           .to(
             barrelRef.current,
-            {
-              y: 136,
-              rotate: 2.5,
-              transformOrigin: 'center top',
-              ease: 'power3.inOut',
-            },
-            0
+            { y: 136, rotate: 2.5, ease: 'power2.inOut', duration: phase2Dur },
+            phase2Start
           )
           .to(
             converterRef.current,
-            {
-              y: 26,
-              ease: 'sine.inOut',
-            },
-            0.12
+            { y: 26, ease: 'sine.inOut', duration: phase2Dur * 0.85 },
+            phase2Start + phase2Dur * 0.1
           );
 
-        // 02 -> 03: Converter seats back FIRST, then cap & barrel close cleanly + golden vintage gleam
-        const vintageCloseTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: vintageEl,
-            start: 'top 260px',
-            end: 'top 72px',
-            scrub: 1.2,
-          },
-        });
-        vintageCloseTl
+        // Phase 3 (pAna -> 1.0): Converter seats back into grip FIRST, then cap & barrel close + vintage golden gleam
+        const phase3Start = Math.max(pAna + 0.04, 1 - (1 - pAna) * 0.82);
+        const phase3Dur = 1 - phase3Start;
+        masterTl
           .to(
             converterRef.current,
-            {
-              y: 0,
-              duration: 0.32,
-              ease: 'power2.inOut',
-              immediateRender: false,
-            },
-            0
+            { y: 0, ease: 'power2.inOut', duration: phase3Dur * 0.45 },
+            phase3Start
           )
           .to(
             capRef.current,
-            {
-              y: 0,
-              rotate: 0,
-              duration: 0.45,
-              ease: 'power3.inOut',
-              immediateRender: false,
-            },
-            0.08
+            { y: 0, rotate: 0, ease: 'power2.inOut', duration: phase3Dur * 0.65 },
+            phase3Start + phase3Dur * 0.1
           )
           .to(
             nibGlowRef.current,
-            {
-              opacity: 0,
-              scale: 1,
-              duration: 0.35,
-              ease: 'sine.inOut',
-              immediateRender: false,
-            },
-            0.08
+            { opacity: 0, scale: 1, ease: 'sine.inOut', duration: phase3Dur * 0.5 },
+            phase3Start + phase3Dur * 0.1
           )
           .to(
             barrelRef.current,
-            {
-              y: 0,
-              rotate: 0,
-              duration: 0.48,
-              ease: 'power3.inOut',
-              immediateRender: false,
-            },
-            0.14
+            { y: 0, rotate: 0, ease: 'power2.inOut', duration: phase3Dur * 0.68 },
+            phase3Start + phase3Dur * 0.18
           )
           .to(
             vintageGlowRef.current,
-            {
-              opacity: 1,
-              scale: 1.25,
-              transformOrigin: 'center center',
-              ease: 'sine.out',
-              immediateRender: false,
-            },
-            0.35
+            { opacity: 1, scale: 1.25, ease: 'sine.out', duration: phase3Dur * 0.5 },
+            phase3Start + phase3Dur * 0.48
           )
           .to(
             vintageSparkleRef.current,
-            {
-              opacity: 1,
-              scale: 1.08,
-              rotate: 12,
-              transformOrigin: 'center center',
-              ease: 'sine.out',
-              immediateRender: false,
-            },
-            0.4
+            { opacity: 1, scale: 1.08, rotate: 12, ease: 'sine.out', duration: phase3Dur * 0.45 },
+            phase3Start + phase3Dur * 0.55
           );
       } else {
         // Fallback for Catalog view (#productos)
