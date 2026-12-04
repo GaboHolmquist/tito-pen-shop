@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Droplets, Scale, Calendar, ShoppingBag, Check } from 'lucide-react';
+import { X, Feather, Droplets, Scale, Calendar, ShoppingBag, Check } from 'lucide-react';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -169,13 +169,20 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
                 </div>
               </div>
 
-              {/* Specs Grid (without Material) */}
+              {/* Specs Grid (4 fields: Sistema de carga, Material, Peso, Año / Lote) */}
               <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#141311]/10 pt-3.5 text-xs">
-                <div className="col-span-2 flex items-start gap-2">
+                <div className="flex items-start gap-2">
                   <Droplets className="h-4 w-4 text-[#C59B43] shrink-0 mt-0.5" />
                   <div>
                     <dt className="text-[#5C564D]">Sistema de carga</dt>
                     <dd className="font-medium text-[#141311]">{pen.fillingSystem}</dd>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Feather className="h-4 w-4 text-[#C59B43] shrink-0 mt-0.5" />
+                  <div>
+                    <dt className="text-[#5C564D]">Material</dt>
+                    <dd className="font-medium text-[#141311]">{pen.material || 'Por confirmar'}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
