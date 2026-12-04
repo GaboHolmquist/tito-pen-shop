@@ -110,7 +110,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
           .to(
             converterRef.current,
             {
-              y: 44,
+              y: 26,
               ease: 'sine.inOut',
             },
             0.12
@@ -122,35 +122,38 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             trigger: vintageEl,
             start: 'top 260px',
             end: 'top 72px',
-            scrub: 1.6,
+            scrub: 1.2,
           },
         });
         vintageCloseTl
+          .to(
+            converterRef.current,
+            {
+              y: 0,
+              duration: 0.35,
+              ease: 'power2.inOut',
+              immediateRender: false,
+            },
+            0
+          )
           .to(
             capRef.current,
             {
               y: 0,
               rotate: 0,
+              duration: 0.45,
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             nibGlowRef.current,
             {
               opacity: 0,
               scale: 1,
+              duration: 0.35,
               ease: 'sine.inOut',
-              immediateRender: false,
-            },
-            0.08
-          )
-          .to(
-            converterRef.current,
-            {
-              y: 0,
-              ease: 'power3.inOut',
               immediateRender: false,
             },
             0.08
@@ -160,10 +163,11 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {
               y: 0,
               rotate: 0,
+              duration: 0.45,
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0.08
+            0.14
           )
           .to(
             vintageGlowRef.current,
@@ -457,16 +461,16 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               x="151.5"
               y="408"
               width="17"
-              height="56"
+              height="44"
               rx="2"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Bottom knurled twist knob */}
+            {/* Bottom knurled twist knob (fits comfortably inside torpedo barrel) */}
             <rect
               x="150"
-              y="464"
+              y="452"
               width="20"
-              height="18"
+              height="16"
               rx="2.5"
               fill={`url(#${idGoldHoriz})`}
               stroke="#7A5718"
@@ -476,9 +480,9 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               <line
                 key={xPos}
                 x1={xPos}
-                y1="466"
+                y1="454"
                 x2={xPos}
-                y2="480"
+                y2="466"
                 stroke="#6E4E14"
                 strokeWidth="0.8"
               />
