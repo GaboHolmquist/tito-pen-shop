@@ -135,7 +135,7 @@ export default function App() {
           className="fixed inset-x-0 top-16 bottom-0 z-30 pointer-events-none"
         >
           <div className="mx-auto max-w-7xl h-full px-3 sm:px-5 lg:px-8 flex justify-end items-center">
-            <aside className="w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] h-full flex items-center justify-center">
+            <aside className="w-[96px] sm:w-[115px] md:w-[140px] lg:w-[180px] h-full flex items-center justify-center">
               <FountainPenScrollRig view={view} />
             </aside>
           </div>

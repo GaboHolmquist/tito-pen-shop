@@ -215,7 +215,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
       {/* Precision SVG Fountain Pen Assembly (consistent fixed width on mobile regardless of aspect ratio, larger on PC) */}
       <svg
         viewBox="112 -52 96 680"
-        className="w-[78px] md:w-[118px] lg:w-[140px] h-auto max-h-[80vh] overflow-visible drop-shadow-[8px_18px_18px_rgba(20,19,17,0.26)]"
+        className="w-[94px] md:w-[118px] lg:w-[140px] h-auto max-h-[82vh] overflow-visible drop-shadow-[8px_18px_18px_rgba(20,19,17,0.26)]"
       >
         <defs>
           {/* Champagne Gold Nib & Trim Gradient (matched to converter gold) */}
