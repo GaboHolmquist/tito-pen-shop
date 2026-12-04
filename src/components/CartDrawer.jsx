@@ -111,9 +111,16 @@ export default function CartDrawer({
 
     setLoadingPay(true);
     try {
-      const res = await fetch('/api/create-preference', {
+      const checkoutEndpoint =
+        import.meta.env.VITE_SUPABASE_CHECKOUT_URL || '/api/create-preference';
+      const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+      const res = await fetch(checkoutEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(anonKey ? { apikey: anonKey, Authorization: `Bearer ${anonKey}` } : {}),
+        },
         body: JSON.stringify({
           items: items.map((i) => ({ id: i.id, nib: i.nib, qty: i.qty })),
           customer: {

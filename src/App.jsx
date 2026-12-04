@@ -49,6 +49,16 @@ export default function App() {
   const [view, setView] = useState(() =>
     window.location.hash === '#productos' ? 'catalog' : 'home'
   );
+  const [paymentStatus, setPaymentStatus] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('pago');
+  });
+
+  useEffect(() => {
+    if (paymentStatus === 'exitoso') {
+      setCartItems([]);
+    }
+  }, [paymentStatus]);
 
   useEffect(() => {
     try {
@@ -223,6 +233,36 @@ export default function App() {
 
       {/* Main Content */}
       <main>
+        {paymentStatus && (
+          <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8 pt-4">
+            <div
+              className={`rounded-xl border px-4 py-3 text-sm flex items-center justify-between gap-4 ${
+                paymentStatus === 'exitoso'
+                  ? 'border-[#C59B43]/50 bg-[#EDE6D8] text-[#141311]'
+                  : 'border-[#6B242B]/40 bg-[#6B242B]/10 text-[#6B242B]'
+              }`}
+            >
+              <span>
+                {paymentStatus === 'exitoso'
+                  ? '¡Pago confirmado en Mercado Pago! Recibimos tu pedido y dirección de envío.'
+                  : paymentStatus === 'pendiente'
+                    ? 'Tu pago está pendiente de confirmación en Mercado Pago.'
+                    : 'El pago no se completó. Tu carrito sigue guardado.'}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPaymentStatus(null);
+                  window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+                }}
+                className="font-mono text-xs uppercase tracking-wider underline cursor-pointer shrink-0"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        )}
+
         {view === 'home' && (
           <VideoHeroCarousel
             pens={activePens}
