@@ -13,6 +13,7 @@ import FountainPenScrollRig from './components/FountainPenScrollRig';
 import PenDetailDialog from './components/PenDetailDialog';
 import VideoHeroCarousel from './components/VideoHeroCarousel';
 import CatalogPage from './components/CatalogPage';
+import CatalogCornerPen from './components/CatalogCornerPen';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -127,13 +128,17 @@ export default function App() {
         </div>
       </header>
 
-      {/* Fixed Right-Hand Animated Fountain Pen (All viewports, compact rail without text labels) */}
-      <aside
-        aria-hidden="true"
-        className="flex fixed top-16 right-1 sm:right-3 md:right-6 bottom-0 w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] z-30 pointer-events-none items-center justify-center"
-      >
-        <FountainPenScrollRig view={view} />
-      </aside>
+      {/* Fixed Right-Hand Animated Fountain Pen on Home; Diagonal Corner-Framed Pen on Catalog */}
+      {view === 'home' ? (
+        <aside
+          aria-hidden="true"
+          className="flex fixed top-16 right-1 sm:right-3 md:right-6 bottom-0 w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] z-30 pointer-events-none items-center justify-center"
+        >
+          <FountainPenScrollRig view={view} />
+        </aside>
+      ) : (
+        <CatalogCornerPen />
+      )}
 
       {/* Main Content */}
       <main>
@@ -146,7 +151,13 @@ export default function App() {
         )}
 
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
-          <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] pb-16 sm:pb-20">
+          <div
+            className={
+              view === 'catalog'
+                ? 'pb-16 sm:pb-20'
+                : 'pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] pb-16 sm:pb-20'
+            }
+          >
             {view === 'catalog' ? (
               <CatalogPage
                 pens={activePens}
@@ -406,7 +417,13 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-[#141311] text-[#B8B0A2] border-t border-[#F6F2EA]/10 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
-          <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div
+            className={`${
+              view === 'catalog'
+                ? 'pb-12 sm:pb-0'
+                : 'pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px]'
+            } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6`}
+          >
             <div>
               <p className="font-serif text-xl text-[#F6F2EA]">TITO PEN SHOP</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">

@@ -84,10 +84,10 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
   return (
     <section
       aria-label="Catálogo completo de productos"
-      className="pt-8 pb-20"
+      className="pt-8 pb-28"
     >
-      {/* Back + Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#141311]/10">
+      {/* Back + Header (padded slightly right for top-right decorative cap) */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 pr-20 sm:pr-28 border-b border-[#141311]/10">
         <div>
           <button
             type="button"
@@ -218,7 +218,7 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
         </div>
       </div>
 
-      {/* Product List */}
+      {/* Product Grid */}
       {filteredPens.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-[#141311]/20 p-10 text-center">
           <p className="font-serif text-2xl text-[#141311]">
@@ -234,7 +234,7 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
           </button>
         </div>
       ) : (
-        <div className="mt-8 divide-y divide-[#141311]/10 border-t border-b border-[#141311]/10">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filteredPens.map((pen, idx) => (
             <motion.article
               key={pen.id}
@@ -242,57 +242,59 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: idx * 0.04 }}
               onClick={() => onSelectPen(pen)}
-              className="group cursor-pointer py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 hover:bg-[#EDE6D8]/45 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl transition-colors"
+              className="group cursor-pointer flex flex-col overflow-hidden rounded-2xl border border-[#141311]/12 bg-[#EDE6D8]/55 transition-all hover:border-[#C59B43]/70 hover:shadow-lg"
             >
-              <div className="h-28 w-full sm:w-36 shrink-0 overflow-hidden rounded-xl bg-[#EDE6D8] border border-[#141311]/10">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDE6D8]">
                 <img
                   src={pen.image}
                   alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                <span className="absolute top-3 left-3 rounded-full bg-[#141311]/85 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F2EA] backdrop-blur-sm">
+                  {pen.condition === 'new' ? 'Nuevo' : 'Usado / Vintage'}
+                </span>
               </div>
 
-              <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#141311]/8 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C564D]">
-                    {pen.condition === 'new' ? 'Nuevo' : 'Usado / Vintage'}
-                  </span>
-                  <span className="rounded-full border border-[#C59B43]/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E6920]">
-                    {pen.color}
-                  </span>
-                </div>
-
-                <h2 className="mt-2 font-serif text-2xl font-medium text-[#141311]">
-                  {pen.brand} {pen.model} —{' '}
-                  <span className="italic font-normal text-[#5C564D]">
-                    {pen.edition}
-                  </span>
-                </h2>
-                <p className="mt-1 text-sm text-[#5C564D] line-clamp-2">
-                  {pen.tagline}
-                </p>
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  {pen.nibSizes.map((nib) => (
-                    <span
-                      key={nib}
-                      className="rounded border border-[#141311]/15 px-2 py-0.5 font-mono text-[10px] text-[#5C564D]"
-                    >
-                      {nib}
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full border border-[#C59B43]/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E6920]">
+                      {pen.color}
                     </span>
-                  ))}
-                  <span className="ml-1 font-mono text-[10px] text-[#5C564D]">
-                    · Stock: {pen.stock}
+                    <span className="font-mono text-[10px] text-[#5C564D]">
+                      Stock: {pen.stock}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-2.5 font-serif text-2xl font-medium text-[#141311] leading-snug">
+                    {pen.brand} {pen.model}
+                  </h2>
+                  <p className="text-xs italic text-[#5C564D]">{pen.edition}</p>
+
+                  {/* Tamaño de plumín */}
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#5C564D] mr-1">
+                      Plumín:
+                    </span>
+                    {pen.nibSizes.map((nib) => (
+                      <span
+                        key={nib}
+                        className="rounded border border-[#141311]/15 bg-[#F6F2EA] px-2 py-0.5 font-mono text-[10px] text-[#141311]"
+                      >
+                        {nib}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-[#141311]/10 pt-3.5">
+                  <span className="font-mono text-lg font-medium text-[#141311]">
+                    {formatCLP(pen.priceCLP)}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#6B242B] group-hover:underline">
+                    Ver ficha <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
-              </div>
-
-              <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                <span className="font-mono text-lg font-medium text-[#141311]">
-                  {formatCLP(pen.priceCLP)}
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#6B242B] group-hover:underline">
-                  Ver ficha <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
               </div>
             </motion.article>
           ))}
