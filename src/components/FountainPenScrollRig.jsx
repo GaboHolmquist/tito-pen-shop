@@ -32,6 +32,21 @@ export default function FountainPenScrollRig() {
   const calloutsRef = useRef(null);
 
   const [activeStage, setActiveStage] = useState(0);
+  const [onDarkBg, setOnDarkBg] = useState(false);
+
+  useEffect(() => {
+    const vintageEl = document.getElementById('vintage');
+    if (!vintageEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setOnDarkBg(entry.isIntersecting);
+      },
+      { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
+    );
+    observer.observe(vintageEl);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -578,7 +593,7 @@ export default function FountainPenScrollRig() {
             <text
               x="230"
               y="58"
-              fill="#141311"
+              fill={onDarkBg ? '#F6F2EA' : '#141311'}
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
               letterSpacing="1"
@@ -599,7 +614,7 @@ export default function FountainPenScrollRig() {
             <text
               x="230"
               y="171"
-              fill="#141311"
+              fill={onDarkBg ? '#E2BE6B' : '#141311'}
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
               letterSpacing="1"
@@ -620,7 +635,7 @@ export default function FountainPenScrollRig() {
             <text
               x="230"
               y="208"
-              fill="#5C564D"
+              fill={onDarkBg ? '#C9C1B4' : '#5C564D'}
               fontSize="8.5"
               fontFamily="JetBrains Mono, monospace"
               letterSpacing="0.8"
@@ -641,7 +656,7 @@ export default function FountainPenScrollRig() {
             <text
               x="230"
               y="391"
-              fill="#6B242B"
+              fill={onDarkBg ? '#E2BE6B' : '#6B242B'}
               fontSize="8.5"
               fontFamily="JetBrains Mono, monospace"
               letterSpacing="0.8"
@@ -662,7 +677,7 @@ export default function FountainPenScrollRig() {
             <text
               x="230"
               y="528"
-              fill="#141311"
+              fill={onDarkBg ? '#F6F2EA' : '#141311'}
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
               letterSpacing="1"

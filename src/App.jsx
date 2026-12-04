@@ -79,7 +79,15 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Editorial Split Layout: Scrolling Narrative (Left) + Pinned Animated Pen (Right) */}
+      {/* Fixed Right-Hand Animated Fountain Pen (Desktop: always visible while scrolling) */}
+      <aside
+        aria-hidden="true"
+        className="hidden lg:flex fixed top-16 right-0 bottom-0 w-[36vw] max-w-[480px] z-30 pointer-events-none items-center justify-center pr-6 xl:pr-12"
+      >
+        <FountainPenScrollRig />
+      </aside>
+
+      {/* Main Editorial Split Layout: Scrolling Narrative (Left) + Fixed Pen Space (Right) */}
       <main>
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-10">
@@ -314,13 +322,6 @@ export default function App() {
                 </div>
               </section>
             </div>
-
-            {/* RIGHT COLUMN: Pinned Scroll-Driven Fountain Pen */}
-            <aside className="hidden lg:block lg:col-span-5 relative">
-              <div className="sticky top-20 h-[calc(100vh-6rem)] flex items-center justify-center">
-                <FountainPenScrollRig />
-              </div>
-            </aside>
           </div>
         </div>
 
@@ -330,23 +331,24 @@ export default function App() {
           className="bg-[#141311] text-[#F6F2EA] py-24 border-t border-[#C59B43]/30"
         >
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-              <div>
-                <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#E2BE6B]">
-                  <History className="h-3.5 w-3.5" />
-                  03 · Segunda Mano &amp; Archivo Vintage
+            <div className="lg:w-[58%]">
+              <div className="flex flex-col gap-4 mb-14">
+                <div>
+                  <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#E2BE6B]">
+                    <History className="h-3.5 w-3.5" />
+                    03 · Segunda Mano &amp; Archivo Vintage
+                  </p>
+                  <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+                    Piezas con historia y carácter propio.
+                  </h2>
+                </div>
+                <p className="max-w-lg text-sm leading-relaxed text-[#B8B0A2]">
+                  Ejemplares únicos de segunda mano y archivo de época. Limpieza
+                  ultrasónica, revisión de sellos y prueba de escritura certificada.
                 </p>
-                <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-tight">
-                  Piezas con historia y carácter propio.
-                </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[#B8B0A2]">
-                Ejemplares únicos de segunda mano y archivo de época. Limpieza
-                ultrasónica, revisión de sellos y prueba de escritura certificada.
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 gap-8">
               {vintagePens.map((pen, idx) => (
                 <motion.article
                   key={pen.id}
@@ -395,6 +397,7 @@ export default function App() {
                   </div>
                 </motion.article>
               ))}
+              </div>
             </div>
           </div>
         </section>
@@ -402,16 +405,18 @@ export default function App() {
 
       {/* Footer */}
       <footer className="bg-[#141311] text-[#B8B0A2] border-t border-[#F6F2EA]/10 py-12">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div>
-            <p className="font-serif text-xl text-[#F6F2EA]">KORI PLUMAS</p>
-            <p className="mt-1 font-mono text-xs text-[#8C8478]">
-              Ecosistema Kori · Integración futura con Kori Films Control (korifilms.cl)
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="lg:w-[58%] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <p className="font-serif text-xl text-[#F6F2EA]">KORI PLUMAS</p>
+              <p className="mt-1 font-mono text-xs text-[#8C8478]">
+                Ecosistema Kori · Integración futura con Kori Films Control (korifilms.cl)
+              </p>
+            </div>
+            <p className="font-mono text-xs text-[#8C8478]">
+              Entorno Local · Sin despliegue público aún
             </p>
           </div>
-          <p className="font-mono text-xs text-[#8C8478]">
-            Entorno Local · Sin despliegue público aún
-          </p>
         </div>
       </footer>
 
