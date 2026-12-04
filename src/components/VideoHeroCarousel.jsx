@@ -113,6 +113,9 @@ export default function VideoHeroCarousel({
             {/* Gradient overlay for text legibility */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/92 via-[#141311]/15 to-transparent" />
 
+            {/* Right-edge subtle gradient flush to the far right */}
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-36 bg-gradient-to-l from-[#141311]/45 to-transparent" />
+
             {/* Subtle Side Margins with Faint Arrows (click or swipe hint) */}
             <button
               type="button"
@@ -127,7 +130,7 @@ export default function VideoHeroCarousel({
               type="button"
               onClick={goNext}
               aria-label="Siguiente video"
-              className="absolute inset-y-0 right-[84px] sm:right-[115px] md:right-[150px] lg:right-[190px] w-12 sm:w-20 flex items-center justify-end pr-2 sm:pr-4 bg-gradient-to-l from-[#141311]/30 to-transparent text-[#F6F2EA]/45 hover:text-[#F6F2EA] hover:from-[#141311]/55 transition-all cursor-pointer z-20"
+              className="absolute inset-y-0 right-[84px] sm:right-[115px] md:right-[150px] lg:right-[190px] w-12 sm:w-20 flex items-center justify-end pr-2 sm:pr-4 text-[#F6F2EA]/45 hover:text-[#F6F2EA] transition-all cursor-pointer z-20"
             >
               <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8 stroke-[1.5]" />
             </button>
