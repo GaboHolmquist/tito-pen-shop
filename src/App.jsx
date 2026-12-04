@@ -202,13 +202,13 @@ export default function App() {
                         custom={index}
                         variants={fadeUp}
                         onClick={() => setSelectedPen(pen)}
-                        className="group cursor-pointer py-6 flex flex-col sm:flex-row sm:items-center gap-5 transition-colors hover:bg-[#EDE6D8]/45 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl"
+                        className="group cursor-pointer py-5 sm:py-6 flex flex-row items-center gap-3 sm:gap-5 transition-colors hover:bg-[#EDE6D8]/45 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl"
                       >
-                        <span className="font-mono text-xs text-[#C59B43] shrink-0">
+                        <span className="hidden sm:inline font-mono text-xs text-[#C59B43] shrink-0">
                           0{index + 2}
                         </span>
 
-                        <div className="h-24 w-32 shrink-0 overflow-hidden rounded-lg bg-[#EDE6D8] border border-[#141311]/10">
+                        <div className="h-20 w-24 sm:h-24 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#EDE6D8] border border-[#141311]/10">
                           <img
                             src={pen.image}
                             alt={`${pen.brand} ${pen.model} ${pen.edition}`}
@@ -217,20 +217,20 @@ export default function App() {
                         </div>
 
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-serif text-2xl font-medium text-[#141311]">
+                          <h3 className="font-serif text-lg sm:text-2xl font-medium text-[#141311] leading-snug">
                             {pen.brand} {pen.model} —{' '}
                             <span className="italic font-normal text-[#5C564D]">
                               {pen.edition}
                             </span>
                           </h3>
-                          <p className="mt-1 text-sm text-[#5C564D] line-clamp-2">
+                          <p className="mt-1 text-xs sm:text-sm text-[#5C564D] line-clamp-2">
                             {pen.tagline}
                           </p>
-                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:gap-2">
                             {pen.nibSizes.map((nib) => (
                               <span
                                 key={nib}
-                                className="rounded border border-[#141311]/15 px-2 py-0.5 font-mono text-[10px] text-[#5C564D]"
+                                className="rounded border border-[#141311]/15 px-1.5 sm:px-2 py-0.5 font-mono text-[10px] text-[#5C564D]"
                               >
                                 {nib}
                               </span>
@@ -238,11 +238,11 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                          <span className="font-mono text-base font-medium text-[#141311]">
+                        <div className="flex flex-col items-end justify-between gap-1.5 sm:gap-2 shrink-0">
+                          <span className="font-mono text-sm sm:text-base font-medium text-[#141311]">
                             {formatCLP(pen.priceCLP)}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#6B242B] opacity-80 group-hover:opacity-100">
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#6B242B] opacity-80 group-hover:opacity-100">
                             Detalle <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>
                         </div>
