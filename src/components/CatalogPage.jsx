@@ -235,69 +235,126 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {filteredPens.map((pen, idx) => (
-            <motion.article
-              key={pen.id}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: idx * 0.04 }}
-              onClick={() => onSelectPen(pen)}
-              className="group cursor-pointer flex flex-col overflow-hidden rounded-2xl border border-[#141311]/12 bg-[#EDE6D8]/55 transition-all hover:border-[#C59B43]/70 hover:shadow-lg"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDE6D8]">
-                <img
-                  src={pen.image}
-                  alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute top-3 left-3 rounded-full bg-[#141311]/85 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6F2EA] backdrop-blur-sm">
-                  {pen.condition === 'new' ? 'Nuevo' : 'Usado / Vintage'}
-                </span>
-              </div>
+          {filteredPens.map((pen, idx) => {
+            const isVintageOrUsed = pen.condition !== 'new';
+            return (
+              <motion.article
+                key={pen.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
+                onClick={() => onSelectPen(pen)}
+                className={`group cursor-pointer flex flex-col overflow-hidden rounded-2xl border transition-all hover:shadow-lg ${
+                  isVintageOrUsed
+                    ? 'border-[#C59B43]/35 bg-[#1D1B18] text-[#F6F2EA] hover:border-[#E2BE6B]/70'
+                    : 'border-[#141311]/12 bg-[#EDE6D8]/55 text-[#141311] hover:border-[#C59B43]/70'
+                }`}
+              >
+                <div
+                  className={`relative aspect-[4/3] w-full overflow-hidden ${
+                    isVintageOrUsed ? 'bg-[#26231F]' : 'bg-[#EDE6D8]'
+                  }`}
+                >
+                  <img
+                    src={pen.image}
+                    alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    className={`absolute top-3 left-3 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm ${
+                      isVintageOrUsed
+                        ? 'border border-[#E2BE6B]/40 bg-[#141311]/85 text-[#E2BE6B]'
+                        : 'bg-[#141311]/85 text-[#F6F2EA]'
+                    }`}
+                  >
+                    {pen.condition === 'new' ? 'Nuevo' : pen.conditionLabel}
+                  </span>
+                </div>
 
-              <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#C59B43]/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E6920]">
-                      {pen.color}
-                    </span>
-                    <span className="font-mono text-[10px] text-[#5C564D]">
-                      Stock: {pen.stock}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-2.5 font-serif text-2xl font-medium text-[#141311] leading-snug">
-                    {pen.brand} {pen.model}
-                  </h2>
-                  <p className="text-xs italic text-[#5C564D]">{pen.edition}</p>
-
-                  {/* Tamaño de plumín */}
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#5C564D] mr-1">
-                      Plumín:
-                    </span>
-                    {pen.nibSizes.map((nib) => (
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        key={nib}
-                        className="rounded border border-[#141311]/15 bg-[#F6F2EA] px-2 py-0.5 font-mono text-[10px] text-[#141311]"
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                          isVintageOrUsed
+                            ? 'border-[#E2BE6B]/35 text-[#E2BE6B]'
+                            : 'border-[#C59B43]/40 text-[#8E6920]'
+                        }`}
                       >
-                        {nib}
+                        {pen.color}
                       </span>
-                    ))}
+                      <span
+                        className={`font-mono text-[10px] ${
+                          isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
+                        }`}
+                      >
+                        Stock: {pen.stock}
+                      </span>
+                    </div>
+
+                    <h2
+                      className={`mt-2.5 font-serif text-2xl font-medium leading-snug ${
+                        isVintageOrUsed ? 'text-[#F6F2EA]' : 'text-[#141311]'
+                      }`}
+                    >
+                      {pen.brand} {pen.model}
+                    </h2>
+                    <p
+                      className={`text-xs italic ${
+                        isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
+                      }`}
+                    >
+                      {pen.edition}
+                    </p>
+
+                    {/* Tamaño de plumín */}
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`font-mono text-[10px] uppercase tracking-wider mr-1 ${
+                          isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
+                        }`}
+                      >
+                        Plumín:
+                      </span>
+                      {pen.nibSizes.map((nib) => (
+                        <span
+                          key={nib}
+                          className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                            isVintageOrUsed
+                              ? 'border-[#F6F2EA]/20 bg-[#141311] text-[#E2BE6B]'
+                              : 'border-[#141311]/15 bg-[#F6F2EA] text-[#141311]'
+                          }`}
+                        >
+                          {nib}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div
+                    className={`mt-5 flex items-center justify-between border-t pt-3.5 ${
+                      isVintageOrUsed ? 'border-[#F6F2EA]/10' : 'border-[#141311]/10'
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-lg font-medium ${
+                        isVintageOrUsed ? 'text-[#E2BE6B]' : 'text-[#141311]'
+                      }`}
+                    >
+                      {formatCLP(pen.priceCLP)}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider group-hover:underline ${
+                        isVintageOrUsed ? 'text-[#E2BE6B]' : 'text-[#6B242B]'
+                      }`}
+                    >
+                      Ver ficha <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                 </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-[#141311]/10 pt-3.5">
-                  <span className="font-mono text-lg font-medium text-[#141311]">
-                    {formatCLP(pen.priceCLP)}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-[#6B242B] group-hover:underline">
-                    Ver ficha <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       )}
     </section>
