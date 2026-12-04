@@ -22,6 +22,8 @@ export default function FountainPenScrollRig({ view = 'home' }) {
   const nibGlowRef = useRef(null);
   const converterRef = useRef(null);
   const barrelRef = useRef(null);
+  const vintageGlowRef = useRef(null);
+  const vintageSparkleRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -48,15 +50,17 @@ export default function FountainPenScrollRig({ view = 'home' }) {
 
       const coleccionEl = document.getElementById('coleccion');
       const anatomiaEl = document.getElementById('anatomia');
+      const vintageEl = document.getElementById('vintage');
 
-      if (coleccionEl && anatomiaEl) {
-        // 1. Uncap as the user reaches "01 · Colección Principal"
+      if (coleccionEl && anatomiaEl && vintageEl) {
+        // Trigger line = bottom of the sticky top header (~72px)
+        // 0 -> 01: Closed at top; fully uncapped when #coleccion reaches the top bar
         const capTl = gsap.timeline({
           scrollTrigger: {
             trigger: coleccionEl,
-            start: 'top 95%',
-            end: 'top 35%',
-            scrub: 0.9,
+            start: 'top 320px',
+            end: 'top 72px',
+            scrub: 0.6,
           },
         });
         capTl
@@ -80,13 +84,13 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             0.25
           );
 
-        // 2. Open bottom barrel & reveal converter as the user reaches "02 · Taller"
+        // 01 -> 02: Bottom barrel opens downward when #anatomia (Taller) reaches the top bar
         const barrelTl = gsap.timeline({
           scrollTrigger: {
             trigger: anatomiaEl,
-            start: 'top 80%',
-            end: 'top 25%',
-            scrub: 0.9,
+            start: 'top 320px',
+            end: 'top 72px',
+            scrub: 0.6,
           },
         });
         barrelTl
@@ -108,6 +112,79 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power2.out',
             },
             0.15
+          );
+
+        // 02 -> 03: Pen closes completely & emits a golden vintage gleam when #vintage reaches top bar
+        const vintageCloseTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: vintageEl,
+            start: 'top 360px',
+            end: 'top 80px',
+            scrub: 0.6,
+          },
+        });
+        vintageCloseTl
+          .to(
+            capRef.current,
+            {
+              y: 0,
+              rotate: 0,
+              ease: 'power2.inOut',
+              immediateRender: false,
+            },
+            0
+          )
+          .to(
+            nibGlowRef.current,
+            {
+              opacity: 0,
+              scale: 1,
+              immediateRender: false,
+            },
+            0
+          )
+          .to(
+            converterRef.current,
+            {
+              y: 0,
+              opacity: 0,
+              ease: 'power2.in',
+              immediateRender: false,
+            },
+            0
+          )
+          .to(
+            barrelRef.current,
+            {
+              y: 0,
+              rotate: 0,
+              ease: 'power2.inOut',
+              immediateRender: false,
+            },
+            0
+          )
+          .to(
+            vintageGlowRef.current,
+            {
+              opacity: 1,
+              scale: 1.25,
+              transformOrigin: 'center center',
+              ease: 'power2.out',
+              immediateRender: false,
+            },
+            0.35
+          )
+          .to(
+            vintageSparkleRef.current,
+            {
+              opacity: 1,
+              scale: 1.08,
+              rotate: 12,
+              transformOrigin: 'center center',
+              ease: 'power2.out',
+              immediateRender: false,
+            },
+            0.4
           );
       } else {
         // Fallback for Catalog view (#productos)
@@ -237,6 +314,36 @@ export default function FountainPenScrollRig({ view = 'home' }) {
         </defs>
 
         <g ref={penGroupRef} transform="translate(0, 12)">
+          {/* Vintage Golden Aura (Section 03) */}
+          <ellipse
+            ref={vintageGlowRef}
+            cx="160"
+            cy="295"
+            rx="78"
+            ry="195"
+            fill={`url(#${idAura})`}
+            opacity="0"
+          />
+
+          {/* Vintage Golden Star Sparkles (Section 03) */}
+          <g ref={vintageSparkleRef} opacity="0">
+            {/* Top-left 4-point star */}
+            <path
+              d="M124 138 Q126 150 138 152 Q126 154 124 166 Q122 154 110 152 Q122 150 124 138 Z"
+              fill="#FFE9A3"
+            />
+            {/* Right-center 4-point star */}
+            <path
+              d="M196 270 Q198 280 208 282 Q198 284 196 294 Q194 284 184 282 Q194 280 196 270 Z"
+              fill="#E2BE6B"
+            />
+            {/* Bottom-left small star */}
+            <path
+              d="M128 430 Q129.5 437 136 438.5 Q129.5 440 128 447 Q126.5 440 120 438.5 Q126.5 437 128 430 Z"
+              fill="#FFF2C2"
+            />
+          </g>
+
           {/* Nib Golden Aura */}
           <circle
             ref={nibGlowRef}
