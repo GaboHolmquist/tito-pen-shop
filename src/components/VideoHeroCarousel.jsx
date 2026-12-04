@@ -49,18 +49,35 @@ export default function VideoHeroCarousel({
   return (
     <section
       aria-label="Carrusel de videos destacados"
-      className="pt-6 pb-14 sm:pt-8 sm:pb-16 border-b border-[#141311]/10"
+      className="relative z-10 w-full bg-[#141311] text-[#F6F2EA] border-b border-[#C59B43]/25"
     >
-      {/* Video / Motion Carousel Frame */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#141311]/15 bg-[#141311] text-[#F6F2EA] shadow-xl">
-        <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden">
+      {/* Full-bleed stage (goes behind the fixed right-hand pen) */}
+      <div className="relative w-full overflow-hidden min-h-[75vh] sm:min-h-[84vh] flex items-center justify-center">
+        {/* Ambient full-bleed backdrop for desktop widescreen */}
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={`bg-${current.id}`}
+            src={current.image}
+            alt=""
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.35 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+            className="hidden sm:block absolute inset-0 h-full w-full object-cover scale-110 blur-2xl pointer-events-none"
+          />
+        </AnimatePresence>
+        <div className="hidden sm:block absolute inset-0 bg-[#141311]/55 pointer-events-none" />
+
+        {/* 2:3 Vertical Video Reel Frame */}
+        <div className="relative w-full aspect-[2/3] sm:w-auto sm:h-[80vh] sm:aspect-[2/3] overflow-hidden sm:rounded-2xl sm:border sm:border-[#F6F2EA]/15 sm:shadow-2xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
               initial={{ opacity: 0, scale: 1.04 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => onSelectPen(current)}
               className="absolute inset-0 cursor-pointer group"
             >
@@ -79,9 +96,7 @@ export default function VideoHeroCarousel({
                   src={current.image}
                   alt={`${current.brand} ${current.model} — ${current.edition}`}
                   animate={
-                    isPaused
-                      ? { scale: 1 }
-                      : { scale: [1, 1.06, 1.02] }
+                    isPaused ? { scale: 1 } : { scale: [1, 1.07, 1.02] }
                   }
                   transition={{
                     duration: 10,
@@ -93,12 +108,12 @@ export default function VideoHeroCarousel({
                 />
               )}
 
-              {/* Editorial gradient overlay for text legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/90 via-[#141311]/25 to-[#141311]/30" />
+              {/* Gradient overlay for text legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/92 via-[#141311]/20 to-[#141311]/35" />
 
               {/* Top Controls Bar */}
               <div
-                className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2"
+                className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2"
                 onClick={(e) => e.stopPropagation()}
               >
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141311]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2BE6B] backdrop-blur-md border border-[#E2BE6B]/25">
@@ -114,7 +129,7 @@ export default function VideoHeroCarousel({
                     aria-label={
                       isPaused ? 'Reanudar carrusel' : 'Pausar carrusel'
                     }
-                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311]"
+                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311] cursor-pointer"
                   >
                     {isPaused ? (
                       <Play className="h-3.5 w-3.5" />
@@ -126,7 +141,7 @@ export default function VideoHeroCarousel({
                     type="button"
                     onClick={goPrev}
                     aria-label="Video anterior"
-                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311]"
+                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311] cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </button>
@@ -134,32 +149,29 @@ export default function VideoHeroCarousel({
                     type="button"
                     onClick={goNext}
                     aria-label="Siguiente video"
-                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311]"
+                    className="rounded-full bg-[#141311]/75 p-2 text-[#F6F2EA] backdrop-blur-md border border-[#F6F2EA]/15 transition-colors hover:bg-[#C59B43] hover:text-[#141311] cursor-pointer"
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
 
-              {/* Bottom Product Link Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              {/* Bottom Product Info & Link */}
+              <div className="absolute bottom-0 left-0 right-0 p-5 pr-[92px] sm:p-6 flex flex-col gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
                     {current.conditionLabel}
                   </p>
-                  <h1 className="mt-1 font-serif text-2xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
-                    {current.brand} {current.model}{' '}
-                    <span className="italic font-normal text-[#C9C1B4]">
-                      · {current.edition}
-                    </span>
+                  <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
+                    {current.brand} {current.model}
                   </h1>
-                  <p className="mt-1 text-xs sm:text-sm text-[#C9C1B4] line-clamp-1 max-w-md">
-                    {current.tagline}
+                  <p className="text-sm italic text-[#C9C1B4]">
+                    {current.edition}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="font-mono text-base sm:text-lg font-medium text-[#F6F2EA]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span className="font-mono text-lg font-medium text-[#F6F2EA]">
                     {formatCLP(current.priceCLP)}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
@@ -171,40 +183,39 @@ export default function VideoHeroCarousel({
             </motion.div>
           </AnimatePresence>
         </div>
-
-        {/* Slide Progress Dots */}
-        <div className="flex items-center justify-center gap-2 bg-[#141311] py-2.5 px-4 border-t border-[#F6F2EA]/10">
-          {slides.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Ir a ${s.brand} ${s.model} ${s.edition}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === index
-                  ? 'w-7 bg-[#E2BE6B]'
-                  : 'w-2 bg-[#F6F2EA]/25 hover:bg-[#F6F2EA]/50'
-              }`}
-            />
-          ))}
-        </div>
       </div>
 
-      {/* Ver Productos CTA directly below carousel */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onOpenCatalog}
-          className="inline-flex items-center gap-2.5 rounded-full bg-[#141311] px-6 py-3 text-sm font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B] cursor-pointer"
-        >
-          <LayoutGrid className="h-4 w-4 text-[#E2BE6B]" />
-          Ver productos
-          <ArrowUpRight className="h-4 w-4" />
-        </button>
+      {/* Slide Dots + Ver Productos CTA Bar below carousel */}
+      <div className="bg-[#F6F2EA] text-[#141311] border-t border-[#141311]/10">
+        <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8 py-5">
+          <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={onOpenCatalog}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#141311] px-6 py-3 text-sm font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B] cursor-pointer"
+            >
+              <LayoutGrid className="h-4 w-4 text-[#E2BE6B]" />
+              Ver productos
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
 
-        <span className="font-mono text-xs text-[#5C564D]">
-          {slides.length} instrumentos disponibles · Filtrar por precio, estado y color
-        </span>
+            <div className="flex items-center gap-2">
+              {slides.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Ir a ${s.brand} ${s.model} ${s.edition}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    i === index
+                      ? 'w-7 bg-[#141311]'
+                      : 'w-2 bg-[#141311]/25 hover:bg-[#141311]/50'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

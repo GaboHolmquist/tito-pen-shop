@@ -137,6 +137,14 @@ export default function App() {
 
       {/* Main Content */}
       <main>
+        {view === 'home' && (
+          <VideoHeroCarousel
+            pens={activePens}
+            onSelectPen={setSelectedPen}
+            onOpenCatalog={openCatalog}
+          />
+        )}
+
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
           <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] pb-16 sm:pb-20">
             {view === 'catalog' ? (
@@ -147,13 +155,6 @@ export default function App() {
               />
             ) : (
               <div>
-                {/* VIDEO CAROUSEL REPLACING HERO + VER PRODUCTOS BUTTON */}
-                <VideoHeroCarousel
-                  pens={activePens}
-                  onSelectPen={setSelectedPen}
-                  onOpenCatalog={openCatalog}
-                />
-
                 {/* COLECCIÓN PRINCIPAL: JINHAO 82 (4 ÍTEMS) */}
                 <section id="coleccion" className="py-20 border-b border-[#141311]/10">
                   <div className="flex items-end justify-between gap-4 mb-12">
