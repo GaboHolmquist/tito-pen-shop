@@ -8,6 +8,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
   const rawId = useId();
   const uid = rawId.replace(/:/g, '');
   const idGoldNib = `${uid}-goldNib`;
+  const idSilverNib = `${uid}-silverNib`;
   const idGoldHoriz = `${uid}-goldHorizontal`;
   const idDemoGlass = `${uid}-demoGlass`;
   const idDemoRim = `${uid}-demoRim`;
@@ -270,6 +271,14 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             <stop offset="100%" stopColor="#F5DC93" />
           </linearGradient>
 
+          {/* Rhodium / Silver Two-Tone Inner Nib Shield */}
+          <linearGradient id={idSilverNib} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#D8D6D0" />
+            <stop offset="45%" stopColor="#F7F6F2" />
+            <stop offset="75%" stopColor="#E3E1DB" />
+            <stop offset="100%" stopColor="#C2BFB8" />
+          </linearGradient>
+
           <linearGradient id={idGoldHoriz} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#8B6720" />
             <stop offset="25%" stopColor="#E9C87B" />
@@ -375,321 +384,322 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             opacity="0"
           />
 
-          {/* 1. CONVERTER / CARTRIDGE (Always visible through transparent demonstrator barrel!) */}
-          <g ref={converterRef} style={{ opacity: 0.95 }}>
-            {/* Converter brass collar */}
+          {/* 1. JINHAO 9019 GIANT SCREW-IN CONVERTER (Always visible inside clear torpedo barrel) */}
+          <g ref={converterRef} style={{ opacity: 0.96 }}>
+            {/* Top clear threaded collar */}
             <rect
               x="148"
-              y="290"
+              y="292"
               width="24"
-              height="12"
+              height="14"
               rx="2"
-              fill={`url(#${idGoldHoriz})`}
-            />
-            {/* Translucent ink reservoir */}
-            <rect
-              x="149"
-              y="302"
-              width="22"
-              height="92"
-              rx="3"
               fill={`url(#${idConverter})`}
-              stroke="#C59B43"
+              stroke="rgba(160,152,140,0.65)"
               strokeWidth="0.8"
             />
-            {/* Ink level */}
+            {[295, 298, 301, 304].map((yPos) => (
+              <line
+                key={yPos}
+                x1="148"
+                y1={yPos}
+                x2="172"
+                y2={yPos}
+                stroke="rgba(140,132,120,0.55)"
+                strokeWidth="0.7"
+              />
+            ))}
+
+            {/* Clear high-capacity ink reservoir */}
             <rect
-              x="151"
-              y="328"
-              width="18"
-              height="62"
+              x="147"
+              y="306"
+              width="26"
+              height="74"
               rx="2"
-              fill={`url(#${idInk})`}
-              opacity="0.88"
+              fill={`url(#${idConverter})`}
+              stroke="rgba(150,142,130,0.55)"
+              strokeWidth="0.9"
             />
-            {/* Piston rod */}
+            {/* Ink inside reservoir */}
             <rect
-              x="158.5"
-              y="305"
-              width="3"
-              height="26"
+              x="149"
+              y="324"
+              width="22"
+              height="48"
+              rx="1.5"
+              fill={`url(#${idInk})`}
+              opacity="0.84"
+            />
+            {/* Black rubber piston seal */}
+            <rect
+              x="147.5"
+              y="372"
+              width="25"
+              height="8"
+              rx="1.5"
+              fill="#1E1C1A"
+            />
+            {/* Wide champagne-gold piston collar */}
+            <rect
+              x="146.5"
+              y="380"
+              width="27"
+              height="24"
+              rx="2"
+              fill={`url(#${idGoldHoriz})`}
+              stroke="#7A5718"
+              strokeWidth="0.5"
+            />
+            {/* Black o-ring spacer */}
+            <rect x="150" y="404" width="20" height="4" fill="#1E1C1A" />
+            {/* Long slender champagne-gold shaft */}
+            <rect
+              x="151.5"
+              y="408"
+              width="17"
+              height="56"
+              rx="2"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Golden twist knob */}
+            {/* Bottom knurled twist knob */}
             <rect
               x="150"
-              y="394"
+              y="464"
               width="20"
-              height="22"
-              rx="3"
+              height="18"
+              rx="2.5"
               fill={`url(#${idGoldHoriz})`}
-            />
-            <line
-              x1="154"
-              y1="398"
-              x2="154"
-              y2="412"
               stroke="#7A5718"
-              strokeWidth="1"
+              strokeWidth="0.5"
             />
-            <line
-              x1="160"
-              y1="398"
-              x2="160"
-              y2="412"
-              stroke="#7A5718"
-              strokeWidth="1"
-            />
-            <line
-              x1="166"
-              y1="398"
-              x2="166"
-              y2="412"
-              stroke="#7A5718"
-              strokeWidth="1"
-            />
+            {[153, 156, 159, 162, 165, 167].map((xPos) => (
+              <line
+                key={xPos}
+                x1={xPos}
+                y1="466"
+                x2={xPos}
+                y2="480"
+                stroke="#6E4E14"
+                strokeWidth="0.8"
+              />
+            ))}
           </g>
 
-          {/* 2. NIB, FEED & GRIP SECTION (Core anchor) */}
+          {/* 2. JINHAO 9019 #8 TWO-TONE NIB, BLACK RIBBED HOUSING & CLEAR GRIP */}
           <g ref={nibAssemblyRef}>
             {/* Ebonite feed fins behind nib */}
             <path
-              d="M150 226 L152 178 Q160 166 168 178 L170 226 Z"
+              d="M149 226 L151 172 Q160 158 169 172 L171 226 Z"
               fill={`url(#${idFeed})`}
             />
-            {[190, 196, 202, 208, 214, 220].map((yPos) => (
+            {[186, 192, 198, 204, 210, 216].map((yPos) => (
               <line
                 key={yPos}
-                x1="151"
+                x1="150"
                 y1={yPos}
-                x2="169"
+                x2="170"
                 y2={yPos}
                 stroke="#090807"
                 strokeWidth="1.2"
               />
             ))}
 
-            {/* 18K Gold Nib */}
+            {/* #8 Large Two-Tone Gold Nib (outer gold wings) */}
             <path
-              d="M160 132
-                 C164 148, 174 166, 176 184
-                 L171 226
-                 L149 226
-                 L144 184
-                 C146 166, 156 148, 160 132 Z"
+              d="M160 124
+                 C165 144, 176 164, 178 184
+                 L173 226
+                 L147 226
+                 L142 184
+                 C144 164, 155 144, 160 124 Z"
               fill={`url(#${idGoldNib})`}
               stroke="#7A5718"
               strokeWidth="0.7"
             />
+            {/* Inner Two-Tone Rhodium/Silver Shield */}
+            <path
+              d="M160 142
+                 C163 156, 170 172, 171 186
+                 L168 224
+                 L152 224
+                 L149 186
+                 C150 172, 157 156, 160 142 Z"
+              fill={`url(#${idSilverNib})`}
+              stroke="#9E8242"
+              strokeWidth="0.6"
+            />
             {/* Nib Slit */}
             <line
               x1="160"
-              y1="133"
+              y1="125"
               x2="160"
-              y2="177"
+              y2="176"
               stroke="#4A3510"
               strokeWidth="1.1"
             />
             {/* Breather Hole */}
-            <circle cx="160" cy="179" r="2.6" fill="#2A2012" />
+            <circle cx="160" cy="178" r="2.5" fill="#2A2012" />
             {/* Iridium Tip */}
-            <circle cx="160" cy="133" r="1.9" fill="#EAE6DF" />
-            {/* Nib Scrollwork Engraving */}
+            <circle cx="160" cy="125" r="2" fill="#EAE6DF" />
+            {/* Two-tone Scrollwork */}
             <path
-              d="M151 186 Q155 196 153 212 M169 186 Q165 196 167 212"
+              d="M153 184 Q156 196 154 214 M167 184 Q164 196 166 214"
               fill="none"
               stroke="#8A641D"
-              strokeWidth="0.9"
-              opacity="0.8"
+              strokeWidth="0.8"
+              opacity="0.75"
             />
             <text
               x="160"
-              y="206"
+              y="207"
               textAnchor="middle"
-              fill="#6E4E14"
-              fontSize="7"
+              fill="#5C4418"
+              fontSize="6.5"
               fontFamily="Georgia, serif"
-              fontWeight="600"
+              fontWeight="700"
               letterSpacing="0.8"
             >
               18K
             </text>
 
-            {/* Grip Section Collar Ring */}
-            <rect
-              x="143"
-              y="224"
-              width="34"
-              height="6"
-              rx="1.5"
-              fill={`url(#${idGoldHoriz})`}
-            />
-            {/* Ergonomic Grip Section (Transparent Demonstrator) */}
+            {/* Black ribbed nib unit visible inside transparent grip section */}
             <path
-              d="M144 230
-                 Q147 262 143 292
-                 L177 292
-                 Q173 262 176 230 Z"
+              d="M148 226 L172 226 L170 282 L150 282 Z"
+              fill="#1E1C1A"
+            />
+            {[234, 240, 246, 252, 258, 264, 270, 276].map((yPos) => (
+              <line
+                key={yPos}
+                x1="148"
+                y1={yPos}
+                x2="172"
+                y2={yPos}
+                stroke="#0D0C0B"
+                strokeWidth="1.5"
+              />
+            ))}
+
+            {/* Ergonomic Transparent Grip Section with flared lip */}
+            <rect
+              x="141"
+              y="224"
+              width="38"
+              height="4"
+              rx="1.5"
+              fill={`url(#${idDemoGlass})`}
+              stroke={`url(#${idDemoRim})`}
+              strokeWidth="0.8"
+            />
+            <path
+              d="M142 228
+                 Q145 258 142 288
+                 L178 288
+                 Q175 258 178 228 Z"
               fill={`url(#${idDemoGlass})`}
               stroke={`url(#${idDemoRim})`}
               strokeWidth="0.9"
             />
-            {/* Internal feed stem visible through clear grip */}
+            {/* Clear Section Threads */}
             <rect
-              x="156.5"
-              y="230"
-              width="7"
-              height="62"
-              rx="2"
-              fill="rgba(30,28,26,0.78)"
-            />
-            {/* Section Threads */}
-            <rect
-              x="145"
-              y="292"
-              width="30"
+              x="144"
+              y="288"
+              width="32"
               height="10"
-              fill={`url(#${idGoldHoriz})`}
+              fill={`url(#${idDemoGlass})`}
+              stroke={`url(#${idDemoRim})`}
+              strokeWidth="0.7"
             />
-            <line
-              x1="145"
-              y1="295"
-              x2="175"
-              y2="295"
-              stroke="#7A5718"
-              strokeWidth="0.8"
-            />
-            <line
-              x1="145"
-              y1="299"
-              x2="175"
-              y2="299"
-              stroke="#7A5718"
-              strokeWidth="0.8"
-            />
+            {[291, 294, 297].map((yPos) => (
+              <line
+                key={yPos}
+                x1="144"
+                y1={yPos}
+                x2="176"
+                y2={yPos}
+                stroke="rgba(160,152,140,0.65)"
+                strokeWidth="0.8"
+              />
+            ))}
           </g>
 
-          {/* 3. BARREL (Transparent Demonstrator — reveals converter & ink inside!) */}
+          {/* 3. TORPEDO CLEAR BARREL (Jinhao 9019 Cigar Shape) */}
           <g ref={barrelRef}>
-            {/* Barrel top gold trim ring */}
-            <rect
-              x="141"
-              y="292"
-              width="38"
-              height="6"
-              rx="1.5"
-              fill={`url(#${idGoldHoriz})`}
-            />
-            {/* Main Crystal-Clear Barrel */}
+            {/* Clear Torpedo Barrel */}
             <path
-              d="M141 298
-                 L179 298
-                 L176 472
-                 Q175 496 160 502
-                 Q145 496 144 472 Z"
+              d="M139 294
+                 L181 294
+                 L179 448
+                 Q177 492 160 502
+                 Q143 492 141 448 Z"
               fill={`url(#${idDemoGlass})`}
               stroke={`url(#${idDemoRim})`}
               strokeWidth="1"
             />
-            {/* Subtle glass wall thickness lines */}
+            {/* Glass wall refraction lines */}
             <path
-              d="M144.5 302 L147 470 M175.5 302 L173 470"
-              stroke="rgba(255,255,255,0.35)"
-              strokeWidth="0.8"
+              d="M143.5 298 L145.5 448 Q147 482 160 494 M176.5 298 L174.5 448 Q173 482 160 494"
+              stroke="rgba(255,255,255,0.4)"
+              strokeWidth="0.9"
               fill="none"
             />
             {/* Specular glass reflection along barrel */}
             <path
-              d="M149 304 L150 475"
-              stroke="rgba(255,255,255,0.55)"
-              strokeWidth="2.2"
+              d="M148 302 L149.5 452"
+              stroke="rgba(255,255,255,0.58)"
+              strokeWidth="2.4"
               strokeLinecap="round"
-            />
-            {/* End finial gold ring & jewel */}
-            <rect
-              x="146"
-              y="476"
-              width="28"
-              height="4"
-              rx="1"
-              fill={`url(#${idGoldHoriz})`}
-            />
-            <ellipse
-              cx="160"
-              cy="498"
-              rx="9"
-              ry="4.5"
-              fill={`url(#${idGoldHoriz})`}
             />
           </g>
 
-          {/* 4. CAP (Transparent Demonstrator — shows 18K gold nib underneath!) */}
+          {/* 4. TORPEDO CLEAR CAP (Jinhao 9019 Parabolic Dome + Ball Clip + Single Bottom Band) */}
           <g ref={capRef}>
-            {/* Cap Finial Crown */}
+            {/* Parabolic Torpedo Clear Cap */}
             <path
-              d="M144 108
-                 Q160 94 176 108
-                 L181 124
-                 L139 124 Z"
-              fill={`url(#${idDemoGlass})`}
-              stroke={`url(#${idDemoRim})`}
-              strokeWidth="0.9"
-            />
-            <ellipse
-              cx="160"
-              cy="104"
-              rx="11"
-              ry="4"
-              fill={`url(#${idGoldHoriz})`}
-            />
-            {/* Cap Main Crystal-Clear Cylinder */}
-            <path
-              d="M139 124
-                 L181 124
-                 L183 282
-                 L137 282 Z"
+              d="M136 276
+                 L138 156
+                 Q139 102 160 94
+                 Q181 102 182 156
+                 L184 276 Z"
               fill={`url(#${idDemoGlass})`}
               stroke={`url(#${idDemoRim})`}
               strokeWidth="1"
             />
-            {/* Inner cap sleeve (authentic demonstrator detail around nib) */}
+            {/* Inner cap sleeve & top dome threads */}
             <path
-              d="M145 128 L175 128 L176 226 L144 226 Z"
-              fill="rgba(255,255,255,0.14)"
+              d="M144 134 L176 134 L177 228 L143 228 Z"
+              fill="rgba(255,255,255,0.12)"
               stroke="rgba(255,255,255,0.28)"
               strokeWidth="0.6"
             />
+            <rect
+              x="154"
+              y="104"
+              width="12"
+              height="12"
+              rx="2"
+              fill="rgba(200,175,120,0.45)"
+            />
             {/* Cap Specular Glass Highlight */}
-            <line
-              x1="147"
-              y1="130"
-              x2="146"
-              y2="274"
-              stroke="rgba(255,255,255,0.6)"
+            <path
+              d="M145 140 L144 268"
+              stroke="rgba(255,255,255,0.62)"
               strokeWidth="2.4"
               strokeLinecap="round"
             />
-            {/* Double Gold Cap Band */}
+            {/* Single Bottom Gold Cap Band (engraved KORI) */}
             <rect
-              x="136.5"
-              y="272"
-              width="47"
-              height="3"
-              rx="1"
-              fill={`url(#${idGoldHoriz})`}
-            />
-            <rect
-              x="136"
-              y="278"
-              width="48"
-              height="10"
+              x="135.5"
+              y="273"
+              width="49"
+              height="9.5"
               rx="1.5"
               fill={`url(#${idGoldHoriz})`}
+              stroke="#7A5718"
+              strokeWidth="0.4"
             />
-            {/* Engraved KORI on cap band */}
             <text
               x="160"
-              y="285.5"
+              y="280"
               textAnchor="middle"
               fill="#4A3510"
               fontSize="6"
@@ -699,18 +709,18 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             >
               KORI
             </text>
-            {/* Classic Ball-End Gold Clip */}
+            {/* Classic Tapered Ball-End Gold Clip (Jinhao 9019 style) */}
             <path
-              d="M156 108
-                 L164 108
-                 L163 228
-                 C163 233 165 236 160 239
-                 C155 236 157 233 157 228 Z"
+              d="M155 116
+                 L165 116
+                 L162.5 224
+                 C162.5 229 164.5 232 160 235
+                 C155.5 232 157.5 229 157.5 224 Z"
               fill={`url(#${idGoldNib})`}
               stroke="#6E4E14"
               strokeWidth="0.5"
             />
-            <circle cx="160" cy="237" r="4.5" fill={`url(#${idGoldNib})`} />
+            <circle cx="160" cy="233" r="4.6" fill={`url(#${idGoldNib})`} stroke="#6E4E14" strokeWidth="0.4" />
           </g>
         </g>
       </svg>
