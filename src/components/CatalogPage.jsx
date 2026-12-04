@@ -251,7 +251,7 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                 }`}
               >
                 <div
-                  className={`relative aspect-[4/3] w-full overflow-hidden ${
+                  className={`relative h-36 sm:h-auto sm:aspect-[4/3] w-full overflow-hidden ${
                     isVintageOrUsed ? 'bg-[#26231F]' : 'bg-[#EDE6D8]'
                   }`}
                 >
@@ -261,7 +261,7 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span
-                    className={`absolute top-3 left-3 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm ${
+                    className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full px-2.5 py-0.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm ${
                       isVintageOrUsed
                         ? 'border border-[#E2BE6B]/40 bg-[#141311]/85 text-[#E2BE6B]'
                         : 'bg-[#141311]/85 text-[#F6F2EA]'
@@ -271,11 +271,11 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] ${
                           isVintageOrUsed
                             ? 'border-[#E2BE6B]/35 text-[#E2BE6B]'
                             : 'border-[#C59B43]/40 text-[#8E6920]'
@@ -293,14 +293,14 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                     </div>
 
                     <h2
-                      className={`mt-2.5 font-serif text-2xl font-medium leading-snug ${
+                      className={`mt-1.5 sm:mt-2.5 font-serif text-xl sm:text-2xl font-medium leading-snug ${
                         isVintageOrUsed ? 'text-[#F6F2EA]' : 'text-[#141311]'
                       }`}
                     >
                       {pen.brand} {pen.model}
                     </h2>
                     <p
-                      className={`text-xs italic ${
+                      className={`text-[11px] sm:text-xs italic ${
                         isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
                       }`}
                     >
@@ -308,9 +308,9 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                     </p>
 
                     {/* Tamaño de plumín */}
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-1 sm:gap-1.5">
                       <span
-                        className={`font-mono text-[10px] uppercase tracking-wider mr-1 ${
+                        className={`font-mono text-[9px] sm:text-[10px] uppercase tracking-wider mr-0.5 sm:mr-1 ${
                           isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
                         }`}
                       >
@@ -319,7 +319,7 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                       {pen.nibSizes.map((nib) => (
                         <span
                           key={nib}
-                          className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                          className={`rounded border px-1.5 sm:px-2 py-0.5 font-mono text-[9px] sm:text-[10px] ${
                             isVintageOrUsed
                               ? 'border-[#F6F2EA]/20 bg-[#141311] text-[#E2BE6B]'
                               : 'border-[#141311]/15 bg-[#F6F2EA] text-[#141311]'
@@ -332,19 +332,19 @@ export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
                   </div>
 
                   <div
-                    className={`mt-5 flex items-center justify-between border-t pt-3.5 ${
+                    className={`mt-2.5 sm:mt-5 flex items-center justify-between border-t pt-2 sm:pt-3.5 ${
                       isVintageOrUsed ? 'border-[#F6F2EA]/10' : 'border-[#141311]/10'
                     }`}
                   >
                     <span
-                      className={`font-mono text-lg font-medium ${
+                      className={`font-mono text-base sm:text-lg font-medium ${
                         isVintageOrUsed ? 'text-[#E2BE6B]' : 'text-[#141311]'
                       }`}
                     >
                       {formatCLP(pen.priceCLP)}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider group-hover:underline ${
+                      className={`inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider group-hover:underline ${
                         isVintageOrUsed ? 'text-[#E2BE6B]' : 'text-[#6B242B]'
                       }`}
                     >
