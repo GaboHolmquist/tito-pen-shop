@@ -65,7 +65,7 @@ export default function App() {
   const vintagePens = activePens.filter((p) => p.category === 'vintage');
 
   const leadPen = collectionPens[0];
-  const secondaryCollection = collectionPens.slice(1);
+  const secondaryCollection = collectionPens.slice(1, 3);
 
   return (
     <div className="min-h-screen bg-[#F6F2EA] text-[#141311] paper-grain">
@@ -291,6 +291,17 @@ export default function App() {
                         </div>
                       </motion.article>
                     ))}
+                  </div>
+
+                  <div className="mt-8 flex justify-start">
+                    <button
+                      type="button"
+                      onClick={openCatalog}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#141311]/20 bg-[#EDE6D8]/70 px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#141311] transition-colors hover:bg-[#141311] hover:text-[#F6F2EA] cursor-pointer"
+                    >
+                      Ver más
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 </section>
 
