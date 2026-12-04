@@ -87,7 +87,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             0.2
           );
 
-        // 01 -> 02: Opens early so by the time #anatomia (02 · Taller) reaches top bar, converter is already open
+        // 01 -> 02: Opens early so by the time #anatomia (02 · Taller) reaches top bar, barrel is open revealing the attached converter
         const barrelTl = gsap.timeline({
           scrollTrigger: {
             trigger: anatomiaEl,
@@ -96,25 +96,16 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             scrub: 1.8,
           },
         });
-        barrelTl
-          .to(
-            barrelRef.current,
-            {
-              y: 132,
-              rotate: 2,
-              transformOrigin: 'center top',
-              ease: 'power3.inOut',
-            },
-            0
-          )
-          .to(
-            converterRef.current,
-            {
-              y: 26,
-              ease: 'sine.inOut',
-            },
-            0.12
-          );
+        barrelTl.to(
+          barrelRef.current,
+          {
+            y: 136,
+            rotate: 2,
+            transformOrigin: 'center top',
+            ease: 'power3.inOut',
+          },
+          0
+        );
 
         // 02 -> 03: Closes later (once #vintage is close to top bar) & emits golden vintage gleam
         const vintageCloseTl = gsap.timeline({
@@ -127,16 +118,6 @@ export default function FountainPenScrollRig({ view = 'home' }) {
         });
         vintageCloseTl
           .to(
-            converterRef.current,
-            {
-              y: 0,
-              duration: 0.35,
-              ease: 'power2.inOut',
-              immediateRender: false,
-            },
-            0
-          )
-          .to(
             capRef.current,
             {
               y: 0,
@@ -145,7 +126,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0.08
+            0
           )
           .to(
             nibGlowRef.current,
@@ -156,7 +137,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'sine.inOut',
               immediateRender: false,
             },
-            0.08
+            0
           )
           .to(
             barrelRef.current,
@@ -167,7 +148,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0.14
+            0.05
           )
           .to(
             vintageGlowRef.current,
@@ -388,20 +369,20 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             opacity="0"
           />
 
-          {/* 1. JINHAO 9019 GIANT SCREW-IN CONVERTER (Always visible inside clear torpedo barrel) */}
+          {/* 1. JINHAO 9019 GIANT SCREW-IN CONVERTER (Always screwed flush into grip with zero gap) */}
           <g ref={converterRef} style={{ opacity: 0.96 }}>
-            {/* Top clear threaded collar */}
+            {/* Top clear threaded collar seated directly inside grip */}
             <rect
               x="148"
-              y="292"
+              y="286"
               width="24"
-              height="14"
+              height="16"
               rx="2"
               fill={`url(#${idConverter})`}
               stroke="rgba(160,152,140,0.65)"
               strokeWidth="0.8"
             />
-            {[295, 298, 301, 304].map((yPos) => (
+            {[290, 293, 296, 299].map((yPos) => (
               <line
                 key={yPos}
                 x1="148"
@@ -416,7 +397,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             {/* Clear high-capacity ink reservoir */}
             <rect
               x="147"
-              y="306"
+              y="302"
               width="26"
               height="74"
               rx="2"
