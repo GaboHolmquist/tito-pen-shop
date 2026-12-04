@@ -110,7 +110,6 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             converterRef.current,
             {
               y: 44,
-              opacity: 1,
               ease: 'sine.inOut',
             },
             0.12
@@ -150,7 +149,6 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             converterRef.current,
             {
               y: 0,
-              opacity: 0.92,
               ease: 'power3.inOut',
               immediateRender: false,
             },
@@ -378,7 +376,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
           />
 
           {/* 1. CONVERTER / CARTRIDGE (Always visible through transparent demonstrator barrel!) */}
-          <g ref={converterRef} opacity="0.92">
+          <g ref={converterRef} style={{ opacity: 0.95 }}>
             {/* Converter brass collar */}
             <rect
               x="148"
