@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -13,6 +13,7 @@ function formatCLP(amount) {
 export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
   const items = pens.slice(0, 3);
   const [activeIdx, setActiveIdx] = useState(0);
+  const pointerStartX = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -22,20 +23,44 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
 
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % items.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
   }, [items.length]);
 
   if (items.length === 0) return null;
 
-  const goPrev = () =>
+  const goPrev = (e) => {
+    e?.stopPropagation();
     setActiveIdx((prev) => (prev - 1 + items.length) % items.length);
-  const goNext = () => setActiveIdx((prev) => (prev + 1) % items.length);
+  };
+
+  const goNext = (e) => {
+    e?.stopPropagation();
+    setActiveIdx((prev) => (prev + 1) % items.length);
+  };
+
+  const handlePointerDown = (e) => {
+    pointerStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e) => {
+    if (pointerStartX.current === null) return;
+    const diff = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(diff) > 40) {
+      if (diff < 0) goNext();
+      else goPrev();
+    }
+  };
 
   return (
     <div className="relative">
       {/* Bleeds into right-hand pen rail so the next product peeks behind the floating pen */}
-      <div className="-mr-[88px] sm:-mr-[120px] md:-mr-[160px] lg:-mr-[200px] overflow-x-clip">
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        className="-mr-[88px] sm:-mr-[120px] md:-mr-[160px] lg:-mr-[200px] overflow-x-clip touch-pan-y select-none"
+      >
         <motion.div
           animate={{ x: `calc(-${activeIdx * 82}% - ${activeIdx * 20}px)` }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -47,12 +72,34 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
               <article
                 key={pen.id}
                 onClick={() => (isCurrent ? onSelectPen(pen) : setActiveIdx(idx))}
-                className={`group w-[82%] shrink-0 cursor-pointer rounded-2xl border p-5 sm:p-8 transition-all duration-500 ${
+                className={`group relative w-[82%] shrink-0 cursor-pointer overflow-hidden rounded-2xl border p-5 sm:p-8 transition-all duration-500 ${
                   isCurrent
                     ? 'border-[#C59B43]/50 bg-[#EDE6D8]/85 shadow-lg opacity-100'
                     : 'border-[#141311]/10 bg-[#EDE6D8]/45 opacity-65 hover:opacity-90'
                 }`}
               >
+                {/* Integrated faint left/right arrows on active card (mirrors top carousel) */}
+                {isCurrent && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      aria-label="Pieza destacada anterior"
+                      className="hidden sm:flex absolute inset-y-0 left-0 w-10 items-center justify-start pl-1.5 text-[#141311]/30 hover:text-[#141311]/85 hover:bg-gradient-to-r hover:from-[#141311]/8 hover:to-transparent transition-all cursor-pointer z-20"
+                    >
+                      <ChevronLeft className="h-5 w-5 stroke-[1.6]" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label="Siguiente pieza destacada"
+                      className="hidden sm:flex absolute inset-y-0 right-0 w-10 items-center justify-end pr-1.5 text-[#141311]/30 hover:text-[#141311]/85 hover:bg-gradient-to-l hover:from-[#141311]/8 hover:to-transparent transition-all cursor-pointer z-20"
+                    >
+                      <ChevronRight className="h-5 w-5 stroke-[1.6]" />
+                    </button>
+                  </>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center">
                   <div className="sm:col-span-6 overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[4/3] flex items-center justify-center">
                     <img
@@ -90,42 +137,21 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
         </motion.div>
       </div>
 
-      {/* Subtle Carousel Controls */}
-      <div className="mt-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          {items.map((p, i) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => setActiveIdx(i)}
-              aria-label={`Ver pieza destacada ${i + 1}: ${p.brand} ${p.model}`}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                i === activeIdx
-                  ? 'w-6 bg-[#141311]'
-                  : 'w-2 bg-[#141311]/25 hover:bg-[#141311]/50'
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1.5">
+      {/* Soft Dot Indicators aligned on the right (matching top VideoHeroCarousel) */}
+      <div className="mt-4 flex items-center justify-end gap-2">
+        {items.map((p, i) => (
           <button
+            key={p.id}
             type="button"
-            onClick={goPrev}
-            aria-label="Pieza destacada anterior"
-            className="rounded-full border border-[#141311]/15 p-1.5 text-[#5C564D] hover:bg-[#141311] hover:text-[#F6F2EA] transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Siguiente pieza destacada"
-            className="rounded-full border border-[#141311]/15 p-1.5 text-[#5C564D] hover:bg-[#141311] hover:text-[#F6F2EA] transition-colors cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
+            onClick={() => setActiveIdx(i)}
+            aria-label={`Ver pieza destacada ${i + 1}: ${p.brand} ${p.model}`}
+            className={`h-1.5 rounded-full transition-all duration-500 ease-out cursor-pointer ${
+              i === activeIdx
+                ? 'w-7 bg-[#141311]/75'
+                : 'w-2 bg-[#141311]/20 hover:bg-[#141311]/40'
+            }`}
+          />
+        ))}
       </div>
     </div>
   );

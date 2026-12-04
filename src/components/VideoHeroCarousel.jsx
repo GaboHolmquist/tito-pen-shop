@@ -181,10 +181,10 @@ export default function VideoHeroCarousel({
                   type="button"
                   onClick={() => setIndex(i)}
                   aria-label={`Ir a ${s.brand} ${s.model} ${s.edition}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                  className={`h-1.5 rounded-full transition-all duration-500 ease-out cursor-pointer ${
                     i === index
-                      ? 'w-7 bg-[#141311]'
-                      : 'w-2 bg-[#141311]/25 hover:bg-[#141311]/50'
+                      ? 'w-7 bg-[#141311]/75'
+                      : 'w-2 bg-[#141311]/20 hover:bg-[#141311]/40'
                   }`}
                 />
               ))}
