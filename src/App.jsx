@@ -14,6 +14,7 @@ import PenDetailDialog from './components/PenDetailDialog';
 import VideoHeroCarousel from './components/VideoHeroCarousel';
 import CatalogPage from './components/CatalogPage';
 import CatalogCornerPen from './components/CatalogCornerPen';
+import FeaturedCollectionCarousel from './components/FeaturedCollectionCarousel';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -64,7 +65,6 @@ export default function App() {
   const collectionPens = activePens.filter((p) => p.category === 'collection');
   const vintagePens = activePens.filter((p) => p.category === 'vintage');
 
-  const leadPen = collectionPens[0];
   const secondaryCollection = collectionPens.slice(1, 3);
 
   return (
@@ -170,69 +170,26 @@ export default function App() {
               />
             ) : (
               <div>
-                {/* COLECCIÓN PRINCIPAL: JINHAO 82 (4 ÍTEMS) */}
+                {/* COLECCIÓN PRINCIPAL */}
                 <section id="coleccion" className="py-20 border-b border-[#141311]/10">
-                  <div className="flex items-end justify-between gap-4 mb-12">
-                    <div>
-                      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C59B43]">
-                        01 · Colección Principal
-                      </p>
-                      <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-medium tracking-tight">
-                        Serie Jinhao 82
-                      </h2>
-                    </div>
-                    <span className="font-mono text-xs text-[#5C564D]">
-                      {collectionPens.length} ediciones
-                    </span>
+                  <div className="mb-10">
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C59B43]">
+                      01
+                    </p>
+                    <h2 className="mt-1.5 font-serif text-4xl sm:text-5xl font-medium tracking-tight">
+                      Colección principal
+                    </h2>
+                    <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C59B43]">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Piezas destacadas
+                    </p>
                   </div>
 
-                  {/* Featured Lead Item (Asymmetric Editorial Plate) */}
-                  {leadPen && (
-                    <motion.article
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 0.25 }}
-                      variants={fadeUp}
-                      onClick={() => setSelectedPen(leadPen)}
-                      className="group cursor-pointer rounded-2xl border border-[#141311]/12 bg-[#EDE6D8]/70 p-6 sm:p-8 transition-all hover:border-[#C59B43]/70 hover:shadow-lg"
-                    >
-                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                        <div className="sm:col-span-6 overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[4/3] flex items-center justify-center">
-                          <img
-                            src={leadPen.image}
-                            alt={`${leadPen.brand} ${leadPen.model} ${leadPen.edition}`}
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
-                        </div>
-                        <div className="sm:col-span-6 flex flex-col justify-between">
-                          <div>
-                            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C59B43]">
-                              <Sparkles className="h-3 w-3" />
-                              Pieza Destacada
-                            </span>
-                            <h3 className="mt-2 font-serif text-3xl font-medium text-[#141311]">
-                              {leadPen.brand} {leadPen.model}
-                            </h3>
-                            <p className="text-sm font-medium text-[#6B242B]">
-                              {leadPen.edition}
-                            </p>
-                            <p className="mt-3 text-sm leading-relaxed text-[#5C564D]">
-                              {leadPen.tagline}
-                            </p>
-                          </div>
-
-                          <div className="mt-6 flex items-center justify-between border-t border-[#141311]/10 pt-4">
-                            <span className="font-mono text-lg font-medium text-[#141311]">
-                              {formatCLP(leadPen.priceCLP)}
-                            </span>
-                            <span className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.14em] text-[#141311] group-hover:text-[#6B242B]">
-                              Ver ficha <ArrowUpRight className="h-3.5 w-3.5" />
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </motion.article>
-                  )}
+                  {/* Featured 3-Product Carousel (next product peeks behind the floating pen) */}
+                  <FeaturedCollectionCarousel
+                    pens={collectionPens}
+                    onSelectPen={setSelectedPen}
+                  />
 
                   {/* Editorial Numbered Rows for remaining 3 Jinhao 82 items */}
                   <div className="mt-8 divide-y divide-[#141311]/10 border-t border-b border-[#141311]/10">
