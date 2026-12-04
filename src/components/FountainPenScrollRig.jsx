@@ -491,77 +491,102 @@ export default function FountainPenScrollRig({ view = 'home' }) {
 
           {/* 2. JINHAO 9019 #8 TWO-TONE NIB, BLACK RIBBED HOUSING & CLEAR GRIP */}
           <g ref={nibAssemblyRef}>
-            {/* Pilot Custom #15 Style Pure Gold Nib (crisp angular shoulders + fine tapered tip + scrollwork frame) */}
+            {/* Compact Pilot-proportioned Gold Nib (matches uploaded Pilot drawing) */}
             {/* Ebonite feed behind nib */}
             <path
-              d="M150 224 L152 170 Q160 154 168 170 L170 224 Z"
+              d="M150 224 L152 184 Q160 172 168 184 L170 224 Z"
               fill={`url(#${idFeed})`}
             />
 
-            {/* Pure 18K Gold Nib Silhouette (tapered shank -> crisp shoulders -> sharp straight/concave tip) */}
+            {/* Main Gold Nib Body (compact ~68px height, graceful Pilot concave tines & soft shoulders) */}
             <path
-              d="M160 120
-                 L176 167
-                 Q177.5 170 176.5 174
-                 L171.5 224
-                 L148.5 224
-                 L143.5 174
-                 Q142.5 170 144 167
-                 Z"
+              d="M160 154
+                 C162.5 164, 169.5 175, 175.5 183
+                 Q177.5 186, 175.5 191
+                 L170.5 224
+                 L149.5 224
+                 L144.5 191
+                 Q142.5 186, 144.5 183
+                 C150.5 175, 157.5 164, 160 154 Z"
               fill={`url(#${idGoldNib})`}
-              stroke="#7A5718"
-              strokeWidth="0.7"
+              stroke="#8F671B"
+              strokeWidth="0.95"
               strokeLinejoin="round"
+            />
+            {/* Subtle 3D gold bevel shading on left wing & shoulder (matching drawing) */}
+            <path
+              d="M144.5 185 Q143.5 188, 145.5 192 L150 223 L152.5 223 L148 190 Q146.5 186, 144.5 185 Z"
+              fill="#9E7322"
+              opacity="0.45"
+            />
+            <path
+              d="M175.5 185 Q176.5 188, 174.5 192 L170 223 L167.5 223 L172 190 Q173.5 186, 175.5 185 Z"
+              fill="#B3872E"
+              opacity="0.35"
             />
             {/* Inner Pilot-style engraved border line */}
             <path
-              d="M160 139
-                 L172.5 168
-                 L168.5 218
-                 L160 221
-                 L151.5 218
-                 L147.5 168
+              d="M160 169
+                 L171.5 186
+                 L167.5 219
+                 L160 221.5
+                 L152.5 219
+                 L148.5 186
                  Z"
               fill="none"
-              stroke="#8A641D"
-              strokeWidth="0.65"
-              opacity="0.85"
-            />
-            {/* Delicate S-scroll filigree along inner sides */}
-            <path
-              d="M152 169 Q155 175 152.5 182 Q150 189 153 196 Q155 203 153 212
-                 M168 169 Q165 175 167.5 182 Q170 189 167 196 Q165 203 167 212"
-              fill="none"
-              stroke="#8A641D"
+              stroke="#8A6218"
               strokeWidth="0.7"
-              opacity="0.78"
+              opacity="0.9"
+            />
+            {/* Wavy Pilot scrollwork along left & right inner edges */}
+            <path
+              d="M153.5 180 Q156 184, 153 188 Q150 192, 153 196 Q156 200, 153 205 Q150.5 210, 153.5 215
+                 M166.5 180 Q164 184, 167 188 Q170 192, 167 196 Q164 200, 167 205 Q169.5 210, 166.5 215"
+              fill="none"
+              stroke="#8A6218"
+              strokeWidth="0.75"
+              strokeLinecap="round"
+              opacity="0.88"
             />
             {/* Fine Nib Slit */}
             <line
               x1="160"
-              y1="121"
+              y1="155"
               x2="160"
-              y2="164"
-              stroke="#3B2A0C"
+              y2="184"
+              stroke="#5C3F0E"
               strokeWidth="0.95"
             />
             {/* Round Breather Hole */}
-            <circle cx="160" cy="166" r="2.1" fill="#231B0E" />
+            <circle cx="160" cy="185.5" r="2" fill="#6E4C12" />
             {/* Iridium Tipping */}
-            <circle cx="160" cy="121" r="1.5" fill="#EFECE6" />
-            {/* Center 18K Stamp */}
+            <circle cx="160" cy="155" r="1.4" fill="#F2EFE9" />
+            {/* Stamp */}
             <text
               x="160"
-              y="194"
+              y="198"
               textAnchor="middle"
-              fill="#5C4112"
-              fontSize="6"
+              fill="#6E4C12"
+              fontSize="4.8"
               fontFamily="Georgia, serif"
               fontWeight="700"
-              letterSpacing="0.8"
+              letterSpacing="0.7"
               textRendering="geometricPrecision"
             >
               18K
+            </text>
+            <text
+              x="160"
+              y="206"
+              textAnchor="middle"
+              fill="#7A5616"
+              fontSize="3.8"
+              fontFamily="Georgia, serif"
+              fontWeight="600"
+              letterSpacing="0.5"
+              textRendering="geometricPrecision"
+            >
+              &lt;EF&gt;
             </text>
 
             {/* Black ribbed nib unit visible inside transparent grip section */}
