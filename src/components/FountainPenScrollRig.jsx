@@ -70,6 +70,8 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             capRef.current,
             {
               y: -145,
+              rotate: -3.5,
+              transformOrigin: 'center bottom',
               ease: 'power3.inOut',
             },
             0
@@ -85,7 +87,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             0.2
           );
 
-        // 01 -> 02: Opens early so by the time #anatomia (02 · Taller) reaches top bar, barrel is open revealing the attached converter
+        // 01 -> 02: Opens early so by the time #anatomia (02 · Taller) reaches top bar, barrel tilts open & converter detaches cleanly
         const barrelTl = gsap.timeline({
           scrollTrigger: {
             trigger: anatomiaEl,
@@ -94,18 +96,27 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             scrub: 1.8,
           },
         });
-        barrelTl.to(
-          barrelRef.current,
-          {
-            y: 136,
-            rotate: 2,
-            transformOrigin: 'center top',
-            ease: 'power3.inOut',
-          },
-          0
-        );
+        barrelTl
+          .to(
+            barrelRef.current,
+            {
+              y: 136,
+              rotate: 2.5,
+              transformOrigin: 'center top',
+              ease: 'power3.inOut',
+            },
+            0
+          )
+          .to(
+            converterRef.current,
+            {
+              y: 26,
+              ease: 'sine.inOut',
+            },
+            0.12
+          );
 
-        // 02 -> 03: Closes later (once #vintage is close to top bar) & emits golden vintage gleam
+        // 02 -> 03: Converter seats back FIRST, then cap & barrel close cleanly + golden vintage gleam
         const vintageCloseTl = gsap.timeline({
           scrollTrigger: {
             trigger: vintageEl,
@@ -116,6 +127,16 @@ export default function FountainPenScrollRig({ view = 'home' }) {
         });
         vintageCloseTl
           .to(
+            converterRef.current,
+            {
+              y: 0,
+              duration: 0.32,
+              ease: 'power2.inOut',
+              immediateRender: false,
+            },
+            0
+          )
+          .to(
             capRef.current,
             {
               y: 0,
@@ -124,7 +145,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             nibGlowRef.current,
@@ -135,18 +156,18 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'sine.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             barrelRef.current,
             {
               y: 0,
               rotate: 0,
-              duration: 0.45,
+              duration: 0.48,
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0.05
+            0.14
           )
           .to(
             vintageGlowRef.current,
@@ -470,67 +491,75 @@ export default function FountainPenScrollRig({ view = 'home' }) {
 
           {/* 2. JINHAO 9019 #8 TWO-TONE NIB, BLACK RIBBED HOUSING & CLEAR GRIP */}
           <g ref={nibAssemblyRef}>
-            {/* #8 Jinhao 9019 Broad-Shouldered Two-Tone Nib */}
+            {/* Pilot Custom #15 Style Pure Gold Nib (crisp angular shoulders + fine tapered tip + scrollwork frame) */}
             {/* Ebonite feed behind nib */}
             <path
-              d="M148 224 L150 170 Q160 154 170 170 L172 224 Z"
+              d="M150 224 L152 170 Q160 154 168 170 L170 224 Z"
               fill={`url(#${idFeed})`}
             />
 
-            {/* Outer 18K Gold Nib Silhouette (classic broad shoulders + pointed ogive tip) */}
+            {/* Pure 18K Gold Nib Silhouette (tapered shank -> crisp shoulders -> sharp straight/concave tip) */}
             <path
               d="M160 120
-                 C167 136, 177 156, 179 174
-                 C180 183, 176 196, 173 224
-                 L147 224
-                 C144 196, 140 183, 141 174
-                 C143 156, 153 136, 160 120 Z"
+                 L176 167
+                 Q177.5 170 176.5 174
+                 L171.5 224
+                 L148.5 224
+                 L143.5 174
+                 Q142.5 170 144 167
+                 Z"
               fill={`url(#${idGoldNib})`}
               stroke="#7A5718"
               strokeWidth="0.7"
+              strokeLinejoin="round"
             />
-            {/* Inner Rhodium/Silver Shield (matches Jinhao 9019 two-tone mask) */}
+            {/* Inner Pilot-style engraved border line */}
             <path
-              d="M160 144
-                 C164 155, 172 167, 173 177
-                 C173 185, 170 198, 168 222
-                 L152 222
-                 C150 198, 147 185, 147 177
-                 C148 167, 156 155, 160 144 Z"
-              fill={`url(#${idSilverNib})`}
-              stroke="#A38642"
+              d="M160 139
+                 L172.5 168
+                 L168.5 218
+                 L160 221
+                 L151.5 218
+                 L147.5 168
+                 Z"
+              fill="none"
+              stroke="#8A641D"
+              strokeWidth="0.65"
+              opacity="0.85"
+            />
+            {/* Delicate S-scroll filigree along inner sides */}
+            <path
+              d="M152 169 Q155 175 152.5 182 Q150 189 153 196 Q155 203 153 212
+                 M168 169 Q165 175 167.5 182 Q170 189 167 196 Q165 203 167 212"
+              fill="none"
+              stroke="#8A641D"
               strokeWidth="0.7"
+              opacity="0.78"
             />
             {/* Fine Nib Slit */}
             <line
               x1="160"
               y1="121"
               x2="160"
-              y2="167"
+              y2="164"
               stroke="#3B2A0C"
-              strokeWidth="1"
+              strokeWidth="0.95"
             />
-            {/* Breather Hole */}
-            <circle cx="160" cy="169" r="2.1" fill="#231B0E" />
+            {/* Round Breather Hole */}
+            <circle cx="160" cy="166" r="2.1" fill="#231B0E" />
             {/* Iridium Tipping */}
-            <circle cx="160" cy="121" r="1.7" fill="#EFECE6" />
-            {/* Delicate Jinhao-style filigree curves */}
-            <path
-              d="M152 176 Q155 186 153 202 M168 176 Q165 186 167 202 M155 190 Q160 196 165 190"
-              fill="none"
-              stroke="#9C7A32"
-              strokeWidth="0.75"
-              opacity="0.85"
-            />
+            <circle cx="160" cy="121" r="1.5" fill="#EFECE6" />
+            {/* Center 18K Stamp */}
             <text
               x="160"
-              y="212"
+              y="194"
               textAnchor="middle"
-              fill="#6E521C"
-              fontSize="5.8"
+              fill="#5C4112"
+              fontSize="6"
               fontFamily="Georgia, serif"
               fontWeight="700"
-              letterSpacing="0.9"
+              letterSpacing="0.8"
+              textRendering="geometricPrecision"
             >
               18K
             </text>
