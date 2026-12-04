@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -12,6 +12,16 @@ const STAGES = [
 ];
 
 export default function FountainPenScrollRig() {
+  const rawId = useId();
+  const uid = rawId.replace(/:/g, '');
+  const idGoldNib = `${uid}-goldNib`;
+  const idGoldHoriz = `${uid}-goldHorizontal`;
+  const idLacquer = `${uid}-lacquerBody`;
+  const idFeed = `${uid}-eboniteFeed`;
+  const idConverter = `${uid}-converterGlass`;
+  const idInk = `${uid}-oxbloodInk`;
+  const idAura = `${uid}-nibAura`;
+
   const containerRef = useRef(null);
   const penGroupRef = useRef(null);
   const capRef = useRef(null);
@@ -168,7 +178,7 @@ export default function FountainPenScrollRig() {
       <div className="absolute w-72 h-72 rounded-full bg-gradient-to-br from-[#C59B43]/15 via-[#E2BE6B]/5 to-transparent blur-3xl" />
 
       {/* Stage badge */}
-      <div className="mb-4 flex items-center gap-2.5 rounded-full border border-[#C59B43]/30 bg-[#F6F2EA]/85 px-3.5 py-1.5 backdrop-blur-md shadow-xs">
+      <div className="mb-8 flex items-center gap-2.5 rounded-full border border-[#C59B43]/30 bg-[#F6F2EA]/85 px-3.5 py-1.5 backdrop-blur-md shadow-xs">
         <span className="h-1.5 w-1.5 rounded-full bg-[#C59B43]" />
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5C564D]">
           {STAGES[activeStage]?.id} · {STAGES[activeStage]?.label}
@@ -177,12 +187,12 @@ export default function FountainPenScrollRig() {
 
       {/* Precision SVG Fountain Pen Assembly */}
       <svg
-        viewBox="0 0 320 620"
-        className="w-full max-w-[300px] xl:max-w-[330px] h-auto max-h-[74vh] overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.14)]"
+        viewBox="0 -60 320 690"
+        className="w-full max-w-[300px] xl:max-w-[330px] h-auto max-h-[72vh] overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.14)]"
       >
         <defs>
           {/* 18K Gold Nib & Trim Gradient */}
-          <linearGradient id="goldNib" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={idGoldNib} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFF2C2" />
             <stop offset="28%" stopColor="#E4BF6B" />
             <stop offset="55%" stopColor="#C59B43" />
@@ -190,7 +200,7 @@ export default function FountainPenScrollRig() {
             <stop offset="100%" stopColor="#F5DC93" />
           </linearGradient>
 
-          <linearGradient id="goldHorizontal" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={idGoldHoriz} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#8B6720" />
             <stop offset="25%" stopColor="#E9C87B" />
             <stop offset="50%" stopColor="#FFF3CA" />
@@ -199,7 +209,7 @@ export default function FountainPenScrollRig() {
           </linearGradient>
 
           {/* Deep Obsidian / Ivory Lacquer Barrel */}
-          <linearGradient id="lacquerBody" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={idLacquer} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#0E0D0C" />
             <stop offset="22%" stopColor="#2A2723" />
             <stop offset="40%" stopColor="#45403A" />
@@ -208,27 +218,27 @@ export default function FountainPenScrollRig() {
           </linearGradient>
 
           {/* Ebonite Feed */}
-          <linearGradient id="eboniteFeed" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={idFeed} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#1A1817" />
             <stop offset="50%" stopColor="#322F2C" />
             <stop offset="100%" stopColor="#121110" />
           </linearGradient>
 
           {/* Translucent Converter Glass */}
-          <linearGradient id="converterGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={idConverter} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
             <stop offset="45%" stopColor="rgba(255,255,255,0.55)" />
             <stop offset="100%" stopColor="rgba(200,192,180,0.25)" />
           </linearGradient>
 
           {/* Oxblood Ink inside converter */}
-          <linearGradient id="oxbloodInk" x1="0%" y1="0%" x2="0%" y2="100%">
+          <linearGradient id={idInk} x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#8A2E37" />
             <stop offset="100%" stopColor="#461318" />
           </linearGradient>
 
           {/* Radial Glow behind 18K Nib */}
-          <radialGradient id="nibAura" cx="50%" cy="50%" r="50%">
+          <radialGradient id={idAura} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#E2BE6B" stopOpacity="0.48" />
             <stop offset="60%" stopColor="#C59B43" stopOpacity="0.12" />
             <stop offset="100%" stopColor="#C59B43" stopOpacity="0" />
@@ -242,7 +252,7 @@ export default function FountainPenScrollRig() {
             cx="160"
             cy="195"
             r="72"
-            fill="url(#nibAura)"
+            fill={`url(#${idAura})`}
             opacity="0"
           />
 
@@ -255,7 +265,7 @@ export default function FountainPenScrollRig() {
               width="24"
               height="12"
               rx="2"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             {/* Translucent ink reservoir */}
             <rect
@@ -264,7 +274,7 @@ export default function FountainPenScrollRig() {
               width="22"
               height="92"
               rx="3"
-              fill="url(#converterGlass)"
+              fill={`url(#${idConverter})`}
               stroke="#C59B43"
               strokeWidth="0.8"
             />
@@ -275,7 +285,7 @@ export default function FountainPenScrollRig() {
               width="18"
               height="62"
               rx="2"
-              fill="url(#oxbloodInk)"
+              fill={`url(#${idInk})`}
               opacity="0.88"
             />
             {/* Piston rod */}
@@ -284,7 +294,7 @@ export default function FountainPenScrollRig() {
               y="305"
               width="3"
               height="26"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             {/* Golden twist knob */}
             <rect
@@ -293,7 +303,7 @@ export default function FountainPenScrollRig() {
               width="20"
               height="22"
               rx="3"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             <line
               x1="154"
@@ -326,7 +336,7 @@ export default function FountainPenScrollRig() {
             {/* Ebonite feed fins behind nib */}
             <path
               d="M150 226 L152 178 Q160 166 168 178 L170 226 Z"
-              fill="url(#eboniteFeed)"
+              fill={`url(#${idFeed})`}
             />
             {[190, 196, 202, 208, 214, 220].map((yPos) => (
               <line
@@ -348,7 +358,7 @@ export default function FountainPenScrollRig() {
                  L149 226
                  L144 184
                  C146 166, 156 148, 160 132 Z"
-              fill="url(#goldNib)"
+              fill={`url(#${idGoldNib})`}
               stroke="#7A5718"
               strokeWidth="0.7"
             />
@@ -393,7 +403,7 @@ export default function FountainPenScrollRig() {
               width="34"
               height="6"
               rx="1.5"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             {/* Ergonomic Grip Section */}
             <path
@@ -401,7 +411,7 @@ export default function FountainPenScrollRig() {
                  Q147 262 143 292
                  L177 292
                  Q173 262 176 230 Z"
-              fill="url(#lacquerBody)"
+              fill={`url(#${idLacquer})`}
             />
             {/* Section Threads */}
             <rect
@@ -409,7 +419,7 @@ export default function FountainPenScrollRig() {
               y="292"
               width="30"
               height="10"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             <line
               x1="145"
@@ -438,7 +448,7 @@ export default function FountainPenScrollRig() {
               width="38"
               height="6"
               rx="1.5"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             {/* Main Lacquer Barrel */}
             <path
@@ -447,7 +457,7 @@ export default function FountainPenScrollRig() {
                  L176 472
                  Q175 496 160 502
                  Q145 496 144 472 Z"
-              fill="url(#lacquerBody)"
+              fill={`url(#${idLacquer})`}
             />
             {/* Subtle specular reflection along barrel */}
             <path
@@ -463,14 +473,14 @@ export default function FountainPenScrollRig() {
               width="28"
               height="4"
               rx="1"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             <ellipse
               cx="160"
               cy="498"
               rx="9"
               ry="4.5"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
           </g>
 
@@ -482,14 +492,14 @@ export default function FountainPenScrollRig() {
                  Q160 94 176 108
                  L181 124
                  L139 124 Z"
-              fill="url(#lacquerBody)"
+              fill={`url(#${idLacquer})`}
             />
             <ellipse
               cx="160"
               cy="104"
               rx="11"
               ry="4"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             {/* Cap Main Cylinder */}
             <path
@@ -497,7 +507,7 @@ export default function FountainPenScrollRig() {
                  L181 124
                  L183 282
                  L137 282 Z"
-              fill="url(#lacquerBody)"
+              fill={`url(#${idLacquer})`}
             />
             {/* Cap Specular Highlight */}
             <line
@@ -516,7 +526,7 @@ export default function FountainPenScrollRig() {
               width="47"
               height="3"
               rx="1"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             <rect
               x="136"
@@ -524,7 +534,7 @@ export default function FountainPenScrollRig() {
               width="48"
               height="10"
               rx="1.5"
-              fill="url(#goldHorizontal)"
+              fill={`url(#${idGoldHoriz})`}
             />
             {/* Engraved KORI on cap band */}
             <text
@@ -546,11 +556,11 @@ export default function FountainPenScrollRig() {
                  L163 228
                  C163 233 165 236 160 239
                  C155 236 157 233 157 228 Z"
-              fill="url(#goldNib)"
+              fill={`url(#${idGoldNib})`}
               stroke="#6E4E14"
               strokeWidth="0.5"
             />
-            <circle cx="160" cy="237" r="4.5" fill="url(#goldNib)" />
+            <circle cx="160" cy="237" r="4.5" fill={`url(#${idGoldNib})`} />
           </g>
 
           {/* 5. TECHNICAL CALLOUTS (Visible during Stage 3 Disassembly) */}
