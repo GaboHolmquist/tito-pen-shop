@@ -212,10 +212,10 @@ export default function FountainPenScrollRig({ view = 'home' }) {
       <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-gradient-to-br from-[#C59B43]/15 via-[#E2BE6B]/5 to-transparent blur-3xl" />
       <div className="absolute w-14 sm:w-20 h-[56vh] rounded-full bg-[#141311]/12 blur-2xl translate-x-3 translate-y-4" />
 
-      {/* Precision SVG Fountain Pen Assembly (tight viewBox centered on pen) */}
+      {/* Precision SVG Fountain Pen Assembly (consistent fixed width on mobile regardless of aspect ratio, larger on PC) */}
       <svg
         viewBox="112 -52 96 680"
-        className="h-[74vh] sm:h-[80vh] w-auto max-w-full overflow-visible drop-shadow-[8px_18px_18px_rgba(20,19,17,0.26)]"
+        className="w-[78px] md:w-[118px] lg:w-[140px] h-auto max-h-[80vh] overflow-visible drop-shadow-[8px_18px_18px_rgba(20,19,17,0.26)]"
       >
         <defs>
           {/* Champagne Gold Nib & Trim Gradient (matched to converter gold) */}
