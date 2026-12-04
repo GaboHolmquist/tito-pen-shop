@@ -14,13 +14,14 @@
     "nibSizes": ["EF", "F", "M"],
     "defaultNib": "F",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
+    "material": "Resina acrílica",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-ivory.jpg",
     "featured": true,
     "active": true,
     "tagline": "Proporción clásica en tono marfil cálido con detalles dorados.",
-    "description": "La Jinhao 82 reinterpreta la silueta clásica con un equilibrio ligero en mano. Su cuerpo en tono marfil crema contrasta con sus anillos dorados."
+    "description": "Pluma fuente de silueta clásica y equilibrio ligero en mano. Funciona con el convertidor incluido para tinta en tintero o con cartuchos estándar."
   },
   {
     "id": "jinhao-82-obsidian",
@@ -37,13 +38,14 @@
     "nibSizes": ["EF", "F", "M"],
     "defaultNib": "F",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
+    "material": "Resina acrílica",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-obsidian.jpg",
     "featured": false,
     "active": true,
     "tagline": "Negro obsidiana profundo con reflejo especular y detalles dorados.",
-    "description": "Sobriedad absoluta para escritorio o libreta de campo. Su acabado negro profundo realza cada anillo dorado y el clip tradicional."
+    "description": "Pluma fuente sobria y liviana para escritorio o libreta diaria. Su sistema de carga admite tintero mediante convertidor o cartuchos estándar."
   },
   {
     "id": "jinhao-82-matcha",
@@ -60,13 +62,14 @@
     "nibSizes": ["EF", "F"],
     "defaultNib": "EF",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
+    "material": "Acrílico translúcido",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-matcha.jpg",
     "featured": false,
     "active": true,
     "tagline": "Verde matcha translúcido que deja entrever el mecanismo interno.",
-    "description": "Una pieza luminosa que juega con la luz natural. Su cuerpo translúcido permite observar el convertidor en su interior manteniendo la silueta clásica."
+    "description": "Pluma fuente de cuerpo semitransparente que permite ver el nivel de tinta en su interior. Funciona con convertidor a pistón o cartucho estándar."
   },
   {
     "id": "jinhao-82-burgundy",
@@ -83,13 +86,14 @@
     "nibSizes": ["F", "M"],
     "defaultNib": "M",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
+    "material": "Acrílico translúcido",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-burgundy.jpg",
     "featured": false,
     "active": true,
     "tagline": "Tono vino borgoña profundo con alma visible y detalles dorados.",
-    "description": "Inspirada en las tintas borgoña y encuadernaciones clásicas. Su cuerpo translúcido combina elegancia con una escritura suave."
+    "description": "Pluma fuente de diseño clásico con capuchón roscado y flujo continuo. Compatible con tintas en tintero mediante su convertidor o con cartuchos estándar."
   },
   {
     "id": "lamy-logo-steel",
