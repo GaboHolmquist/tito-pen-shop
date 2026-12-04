@@ -9,7 +9,8 @@ export default function FountainPenScrollRig({ view = 'home' }) {
   const uid = rawId.replace(/:/g, '');
   const idGoldNib = `${uid}-goldNib`;
   const idGoldHoriz = `${uid}-goldHorizontal`;
-  const idLacquer = `${uid}-lacquerBody`;
+  const idDemoGlass = `${uid}-demoGlass`;
+  const idDemoRim = `${uid}-demoRim`;
   const idFeed = `${uid}-eboniteFeed`;
   const idConverter = `${uid}-converterGlass`;
   const idInk = `${uid}-oxbloodInk`;
@@ -149,7 +150,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             converterRef.current,
             {
               y: 0,
-              opacity: 0,
+              opacity: 0.92,
               ease: 'power3.inOut',
               immediateRender: false,
             },
@@ -279,13 +280,20 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             <stop offset="100%" stopColor="#7A5718" />
           </linearGradient>
 
-          {/* Deep Obsidian / Ivory Lacquer Barrel */}
-          <linearGradient id={idLacquer} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0E0D0C" />
-            <stop offset="22%" stopColor="#2A2723" />
-            <stop offset="40%" stopColor="#45403A" />
-            <stop offset="58%" stopColor="#1A1816" />
-            <stop offset="100%" stopColor="#0B0A09" />
+          {/* Crystal Clear Demonstrator Acrylic Body & Cap */}
+          <linearGradient id={idDemoGlass} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(180,172,160,0.34)" />
+            <stop offset="16%" stopColor="rgba(255,255,255,0.48)" />
+            <stop offset="38%" stopColor="rgba(255,255,255,0.12)" />
+            <stop offset="68%" stopColor="rgba(235,230,222,0.16)" />
+            <stop offset="88%" stopColor="rgba(255,255,255,0.38)" />
+            <stop offset="100%" stopColor="rgba(170,162,150,0.36)" />
+          </linearGradient>
+
+          <linearGradient id={idDemoRim} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="rgba(120,112,102,0.55)" />
+            <stop offset="50%" stopColor="rgba(255,255,255,0.65)" />
+            <stop offset="100%" stopColor="rgba(120,112,102,0.55)" />
           </linearGradient>
 
           {/* Ebonite Feed */}
@@ -369,8 +377,8 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             opacity="0"
           />
 
-          {/* 1. CONVERTER (Hidden inside barrel until disassembled) */}
-          <g ref={converterRef} opacity="0">
+          {/* 1. CONVERTER / CARTRIDGE (Always visible through transparent demonstrator barrel!) */}
+          <g ref={converterRef} opacity="0.92">
             {/* Converter brass collar */}
             <rect
               x="148"
@@ -518,13 +526,24 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               rx="1.5"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Ergonomic Grip Section */}
+            {/* Ergonomic Grip Section (Transparent Demonstrator) */}
             <path
               d="M144 230
                  Q147 262 143 292
                  L177 292
                  Q173 262 176 230 Z"
-              fill={`url(#${idLacquer})`}
+              fill={`url(#${idDemoGlass})`}
+              stroke={`url(#${idDemoRim})`}
+              strokeWidth="0.9"
+            />
+            {/* Internal feed stem visible through clear grip */}
+            <rect
+              x="156.5"
+              y="230"
+              width="7"
+              height="62"
+              rx="2"
+              fill="rgba(30,28,26,0.78)"
             />
             {/* Section Threads */}
             <rect
@@ -552,7 +571,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             />
           </g>
 
-          {/* 3. BARREL (Unscrews downward) */}
+          {/* 3. BARREL (Transparent Demonstrator — reveals converter & ink inside!) */}
           <g ref={barrelRef}>
             {/* Barrel top gold trim ring */}
             <rect
@@ -563,20 +582,29 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               rx="1.5"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Main Lacquer Barrel */}
+            {/* Main Crystal-Clear Barrel */}
             <path
               d="M141 298
                  L179 298
                  L176 472
                  Q175 496 160 502
                  Q145 496 144 472 Z"
-              fill={`url(#${idLacquer})`}
+              fill={`url(#${idDemoGlass})`}
+              stroke={`url(#${idDemoRim})`}
+              strokeWidth="1"
             />
-            {/* Subtle specular reflection along barrel */}
+            {/* Subtle glass wall thickness lines */}
             <path
-              d="M151 304 L152 475"
-              stroke="rgba(255,255,255,0.18)"
-              strokeWidth="2.5"
+              d="M144.5 302 L147 470 M175.5 302 L173 470"
+              stroke="rgba(255,255,255,0.35)"
+              strokeWidth="0.8"
+              fill="none"
+            />
+            {/* Specular glass reflection along barrel */}
+            <path
+              d="M149 304 L150 475"
+              stroke="rgba(255,255,255,0.55)"
+              strokeWidth="2.2"
               strokeLinecap="round"
             />
             {/* End finial gold ring & jewel */}
@@ -597,7 +625,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             />
           </g>
 
-          {/* 4. CAP (Covers nib in stage 1, lifts upward on scroll) */}
+          {/* 4. CAP (Transparent Demonstrator — shows 18K gold nib underneath!) */}
           <g ref={capRef}>
             {/* Cap Finial Crown */}
             <path
@@ -605,7 +633,9 @@ export default function FountainPenScrollRig({ view = 'home' }) {
                  Q160 94 176 108
                  L181 124
                  L139 124 Z"
-              fill={`url(#${idLacquer})`}
+              fill={`url(#${idDemoGlass})`}
+              stroke={`url(#${idDemoRim})`}
+              strokeWidth="0.9"
             />
             <ellipse
               cx="160"
@@ -614,22 +644,31 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ry="4"
               fill={`url(#${idGoldHoriz})`}
             />
-            {/* Cap Main Cylinder */}
+            {/* Cap Main Crystal-Clear Cylinder */}
             <path
               d="M139 124
                  L181 124
                  L183 282
                  L137 282 Z"
-              fill={`url(#${idLacquer})`}
+              fill={`url(#${idDemoGlass})`}
+              stroke={`url(#${idDemoRim})`}
+              strokeWidth="1"
             />
-            {/* Cap Specular Highlight */}
+            {/* Inner cap sleeve (authentic demonstrator detail around nib) */}
+            <path
+              d="M145 128 L175 128 L176 226 L144 226 Z"
+              fill="rgba(255,255,255,0.14)"
+              stroke="rgba(255,255,255,0.28)"
+              strokeWidth="0.6"
+            />
+            {/* Cap Specular Glass Highlight */}
             <line
-              x1="149"
+              x1="147"
               y1="130"
-              x2="148"
-              y2="276"
-              stroke="rgba(255,255,255,0.2)"
-              strokeWidth="2.5"
+              x2="146"
+              y2="274"
+              stroke="rgba(255,255,255,0.6)"
+              strokeWidth="2.4"
               strokeLinecap="round"
             />
             {/* Double Gold Cap Band */}
