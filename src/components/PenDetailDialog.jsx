@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Feather, Droplets, Scale, Calendar, MessageCircle } from 'lucide-react';
+import { X, Droplets, Scale, Calendar, ShoppingBag } from 'lucide-react';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -69,7 +69,7 @@ export default function PenDetailDialog({ pen, onClose }) {
 
   const whatsappText = pen
     ? encodeURIComponent(
-        `Hola Tito Pen Shop, me interesa la ${pen.brand} ${pen.model} (${pen.edition}) en plumín ${selectedNib}.`
+        `Hola Tito Pen Shop, quiero comprar la ${pen.brand} ${pen.model} (${pen.edition}) en plumín ${selectedNib}.`
       )
     : '';
 
@@ -78,24 +78,24 @@ export default function PenDetailDialog({ pen, onClose }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby="pen-dialog-title"
-      className="m-auto w-[min(92vw,880px)] rounded-2xl border border-[#C59B43]/30 bg-[#F6F2EA] p-0 text-[#141311] shadow-2xl open:grid open:grid-cols-1 md:open:grid-cols-12 overflow-hidden"
+      className="m-auto w-[min(92vw,860px)] max-h-[92dvh] rounded-2xl border border-[#C59B43]/30 bg-[#F6F2EA] p-0 text-[#141311] shadow-2xl open:grid open:grid-cols-1 md:open:grid-cols-12 overflow-y-auto md:overflow-hidden"
     >
       {pen && (
         <>
           {/* Left Image */}
-          <div className="md:col-span-6 bg-[#EDE6D8] relative min-h-[280px] md:min-h-[460px] flex items-center justify-center p-6">
+          <div className="md:col-span-6 bg-[#EDE6D8] relative h-48 sm:h-60 md:h-auto md:min-h-[420px] flex items-center justify-center p-4 sm:p-6">
             <img
               src={pen.image}
               alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-              className="w-full h-full max-h-[380px] object-contain drop-shadow-xl"
+              className="w-full h-full max-h-[360px] object-contain drop-shadow-xl"
             />
-            <span className="absolute top-4 left-4 rounded-full bg-[#141311]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA]">
+            <span className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-[#141311]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA]">
               {pen.conditionLabel}
             </span>
           </div>
 
           {/* Right Details */}
-          <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="md:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -104,26 +104,28 @@ export default function PenDetailDialog({ pen, onClose }) {
                   </p>
                   <h1
                     id="pen-dialog-title"
-                    className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#141311]"
+                    className="mt-1 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#141311]"
                   >
                     {pen.brand} {pen.model}
                   </h1>
-                  <p className="text-sm text-[#5C564D] mt-0.5">{pen.edition}</p>
+                  <p className="text-xs sm:text-sm text-[#5C564D] mt-0.5">
+                    {pen.edition}
+                  </p>
                 </div>
 
                 <form method="dialog">
                   <button
                     type="submit"
                     aria-label="Cerrar ficha de pluma"
-                    className="rounded-full border border-[#141311]/15 p-2 text-[#5C564D] transition-colors hover:bg-[#141311] hover:text-[#F6F2EA]"
+                    className="rounded-full border border-[#141311]/15 p-2 text-[#5C564D] transition-colors hover:bg-[#141311] hover:text-[#F6F2EA] cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </form>
               </div>
 
-              <div className="mt-4 flex items-baseline gap-3">
-                <span className="font-mono text-2xl font-medium text-[#141311]">
+              <div className="mt-3 flex items-baseline gap-3">
+                <span className="font-mono text-xl sm:text-2xl font-medium text-[#141311]">
                   {formatCLP(pen.priceCLP)}
                 </span>
                 <span className="font-mono text-xs text-[#5C564D]">
@@ -131,13 +133,13 @@ export default function PenDetailDialog({ pen, onClose }) {
                 </span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#5C564D]">
+              <p className="mt-3 text-sm leading-relaxed text-[#5C564D]">
                 {pen.description}
               </p>
 
               {/* Nib Selector */}
-              <div className="mt-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C564D] mb-2">
+              <div className="mt-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D] mb-2">
                   Punto de plumín disponible
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -148,7 +150,7 @@ export default function PenDetailDialog({ pen, onClose }) {
                         key={nib}
                         type="button"
                         onClick={() => setSelectedNib(nib)}
-                        className={`px-4 py-1.5 rounded-full font-mono text-xs transition-colors border ${
+                        className={`px-4 py-1.5 rounded-full font-mono text-xs transition-colors border cursor-pointer ${
                           active
                             ? 'bg-[#141311] text-[#F6F2EA] border-[#141311]'
                             : 'bg-transparent text-[#141311] border-[#141311]/20 hover:border-[#C59B43]'
@@ -161,20 +163,13 @@ export default function PenDetailDialog({ pen, onClose }) {
                 </div>
               </div>
 
-              {/* Specs Grid */}
-              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[#141311]/10 pt-4 text-xs">
-                <div className="flex items-start gap-2">
+              {/* Specs Grid (without Material) */}
+              <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#141311]/10 pt-3.5 text-xs">
+                <div className="col-span-2 flex items-start gap-2">
                   <Droplets className="h-4 w-4 text-[#C59B43] shrink-0 mt-0.5" />
                   <div>
                     <dt className="text-[#5C564D]">Sistema de carga</dt>
                     <dd className="font-medium text-[#141311]">{pen.fillingSystem}</dd>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2">
-                  <Feather className="h-4 w-4 text-[#C59B43] shrink-0 mt-0.5" />
-                  <div>
-                    <dt className="text-[#5C564D]">Material</dt>
-                    <dd className="font-medium text-[#141311]">{pen.material}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
@@ -194,20 +189,17 @@ export default function PenDetailDialog({ pen, onClose }) {
               </dl>
             </div>
 
-            {/* Footer CTA */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            {/* Footer Buy CTA */}
+            <div className="flex items-center gap-3 pt-1">
               <a
                 href={`https://wa.me/?text=${whatsappText}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141311] px-5 py-3 text-sm font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B]"
               >
-                <MessageCircle className="h-4 w-4" />
-                Consultar o reservar
+                <ShoppingBag className="h-4 w-4 text-[#E2BE6B]" />
+                Comprar
               </a>
-              <span className="inline-flex items-center justify-center rounded-full border border-[#141311]/15 px-4 py-3 font-mono text-[11px] text-[#5C564D]">
-                Modo Local · Preview
-              </span>
             </div>
           </div>
         </>

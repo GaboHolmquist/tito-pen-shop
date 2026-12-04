@@ -7,21 +7,20 @@
     "conditionLabel": "Nueva · Colección Atelier",
     "brand": "Jinhao",
     "model": "82",
-    "edition": "Ivory & 18K Gold Trim",
+    "edition": "Ivory & Gold Trim",
     "color": "Marfil",
     "priceCLP": 14990,
     "stock": 4,
     "nibSizes": ["EF", "F", "M"],
     "defaultNib": "F",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
-    "material": "Resina acrílica torneada",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-ivory.jpg",
     "featured": true,
     "active": true,
-    "tagline": "Proporción clásica japonesa en resina marfil cálida y herrajes dorados.",
-    "description": "La Jinhao 82 reinterpreta la silueta torpedo-flat-top clásica con un equilibrio sorprendentemente ligero en mano. Su cuerpo de resina acrílica en tono marfil crema contrasta con anillos chapados en oro y un plumín bicolor de flujo generoso, calibrado y probado antes del envío."
+    "tagline": "Proporción clásica en tono marfil cálido con detalles dorados.",
+    "description": "La Jinhao 82 reinterpreta la silueta clásica con un equilibrio ligero en mano. Su cuerpo en tono marfil crema contrasta con sus anillos dorados."
   },
   {
     "id": "jinhao-82-obsidian",
@@ -38,14 +37,13 @@
     "nibSizes": ["EF", "F", "M"],
     "defaultNib": "F",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
-    "material": "Acrílico negro piano",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-obsidian.jpg",
     "featured": false,
     "active": true,
-    "tagline": "Negro obsidiana profundo con reflejo especular y plumín dorado de trazo preciso.",
-    "description": "Sobriedad absoluta para escritorio o libreta de campo. El acabado negro profundo realza cada anillo dorado y el clip tradicional de bola. Ideal para tintas de alto contraste y sesiones largas de escritura sin fatiga."
+    "tagline": "Negro obsidiana profundo con reflejo especular y detalles dorados.",
+    "description": "Sobriedad absoluta para escritorio o libreta de campo. Su acabado negro profundo realza cada anillo dorado y el clip tradicional."
   },
   {
     "id": "jinhao-82-matcha",
@@ -62,14 +60,13 @@
     "nibSizes": ["EF", "F"],
     "defaultNib": "EF",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
-    "material": "Resina acrílica translúcida",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-matcha.jpg",
     "featured": false,
     "active": true,
-    "tagline": "Verde matcha translúcido que deja entrever el mecanismo interno y el flujo de tinta.",
-    "description": "Una pieza luminosa que juega con la luz natural. La transparencia sutil del acrílico verde salvia permite observar el convertidor dorado en su interior mientras mantiene la calidez táctil de una pluma clásica."
+    "tagline": "Verde matcha translúcido que deja entrever el mecanismo interno.",
+    "description": "Una pieza luminosa que juega con la luz natural. Su cuerpo translúcido permite observar el convertidor en su interior manteniendo la silueta clásica."
   },
   {
     "id": "jinhao-82-burgundy",
@@ -86,14 +83,13 @@
     "nibSizes": ["F", "M"],
     "defaultNib": "M",
     "fillingSystem": "Convertidor incluido / Cartucho estándar",
-    "material": "Resina acrílica borgoña translúcida",
     "weightGrams": 19,
     "year": "2026",
     "image": "/images/pens/jinhao-82-burgundy.jpg",
     "featured": false,
     "active": true,
-    "tagline": "Tono vino borgoña profundo con alma visible y trazo suave en papel algodón.",
-    "description": "Inspirada en las tintas ferrogálicas y encuadernaciones antiguas. Su cuerpo borgoña translúcido combina elegancia clásica con un plumín de trazo medio pensado para resaltar sombreados y matices de tinta."
+    "tagline": "Tono vino borgoña profundo con alma visible y detalles dorados.",
+    "description": "Inspirada en las tintas borgoña y encuadernaciones clásicas. Su cuerpo translúcido combina elegancia con una escritura suave."
   },
   {
     "id": "lamy-logo-steel",
