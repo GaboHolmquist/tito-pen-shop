@@ -69,7 +69,7 @@ export default function PenDetailDialog({ pen, onClose }) {
 
   const whatsappText = pen
     ? encodeURIComponent(
-        `Hola Kori Plumas, me interesa la ${pen.brand} ${pen.model} (${pen.edition}) en plumín ${selectedNib}.`
+        `Hola Tito Pen Shop, me interesa la ${pen.brand} ${pen.model} (${pen.edition}) en plumín ${selectedNib}.`
       )
     : '';
 

@@ -84,7 +84,7 @@ export default function App() {
             </span>
             <div>
               <span className="font-serif text-xl font-semibold tracking-wide text-[#141311]">
-                KORI PLUMAS
+                TITO PEN SHOP
               </span>
               <span className="hidden sm:inline-block ml-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C564D]">
                 Atelier &amp; Archivo
@@ -282,7 +282,7 @@ export default function App() {
                 {/* CALIBRACIÓN & ANATOMÍA */}
                 <section id="anatomia" className="py-20">
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C59B43]">
-                    02 · Taller Kori
+                    02 · Taller Tito Pen Shop
                   </p>
                   <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight">
                     Cada plumín pasa por lupa antes de salir.
@@ -408,7 +408,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
           <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
-              <p className="font-serif text-xl text-[#F6F2EA]">KORI PLUMAS</p>
+              <p className="font-serif text-xl text-[#F6F2EA]">TITO PEN SHOP</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">
                 Ecosistema Kori · Integración futura con Kori Films Control (korifilms.cl)
               </p>

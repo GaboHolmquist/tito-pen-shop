@@ -1,4 +1,4 @@
-# PROJECT BRIEF — Kori Plumas (Kori Fountain Pen Store)
+# PROJECT BRIEF — Tito Pen Shop
 
 Sitio web editorial e interactivo de plumas fuente, tintas y archivo vintage.  
 Ecosistema **Kori** (hermano de `korikamera.store` y administrable próximamente desde **Kori Films Control** en `korifilms.cl`).

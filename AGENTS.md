@@ -1,4 +1,4 @@
-# Reglas del Agente — Kori Plumas
+# Reglas del Agente — Tito Pen Shop
 
 Este archivo define el comportamiento obligatorio del agente de IA para este proyecto.
 
