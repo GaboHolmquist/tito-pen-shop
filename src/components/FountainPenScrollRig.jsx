@@ -14,6 +14,8 @@ export default function FountainPenScrollRig({ view = 'home' }) {
   const idConverter = `${uid}-converterGlass`;
   const idInk = `${uid}-oxbloodInk`;
   const idAura = `${uid}-nibAura`;
+  const idLoupeKori = `${uid}-loupeKori`;
+  const idLoupeNib = `${uid}-loupeNib`;
 
   const containerRef = useRef(null);
   const penGroupRef = useRef(null);
@@ -22,6 +24,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
   const nibGlowRef = useRef(null);
   const converterRef = useRef(null);
   const barrelRef = useRef(null);
+  const loupesRef = useRef(null);
   const vintageGlowRef = useRef(null);
   const vintageSparkleRef = useRef(null);
 
@@ -53,13 +56,12 @@ export default function FountainPenScrollRig({ view = 'home' }) {
       const vintageEl = document.getElementById('vintage');
 
       if (coleccionEl && anatomiaEl && vintageEl) {
-        // Trigger line = bottom of the sticky top header (~72px)
-        // 0 -> 01: Closed at top; smoothly uncapped when #coleccion reaches the top bar
+        // 0 -> 01: Closed at top; uncaps as #coleccion approaches top bar
         const capTl = gsap.timeline({
           scrollTrigger: {
             trigger: coleccionEl,
-            start: 'top 400px',
-            end: 'top 72px',
+            start: 'top 460px',
+            end: 'top 100px',
             scrub: 1.8,
           },
         });
@@ -85,12 +87,12 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             0.2
           );
 
-        // 01 -> 02: Bottom barrel opens smoothly downward when #anatomia (Taller) reaches the top bar
+        // 01 -> 02: Opens early so by the time #anatomia (02 · Taller) reaches top bar, converter is already open & loupes appear
         const barrelTl = gsap.timeline({
           scrollTrigger: {
             trigger: anatomiaEl,
-            start: 'top 400px',
-            end: 'top 72px',
+            start: 'top 560px',
+            end: 'top 140px',
             scrub: 1.8,
           },
         });
@@ -113,18 +115,38 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'sine.inOut',
             },
             0.12
+          )
+          .to(
+            loupesRef.current,
+            {
+              opacity: 1,
+              scale: 1,
+              transformOrigin: 'center center',
+              ease: 'power2.out',
+            },
+            0.35
           );
 
-        // 02 -> 03: Pen closes smoothly & emits a golden vintage gleam when #vintage reaches top bar
+        // 02 -> 03: Closes later (once #vintage is close to top bar), hides loupes & emits golden vintage gleam
         const vintageCloseTl = gsap.timeline({
           scrollTrigger: {
             trigger: vintageEl,
-            start: 'top 420px',
-            end: 'top 80px',
-            scrub: 1.8,
+            start: 'top 260px',
+            end: 'top 72px',
+            scrub: 1.6,
           },
         });
         vintageCloseTl
+          .to(
+            loupesRef.current,
+            {
+              opacity: 0,
+              scale: 0.85,
+              ease: 'power2.in',
+              immediateRender: false,
+            },
+            0
+          )
           .to(
             capRef.current,
             {
@@ -133,7 +155,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             nibGlowRef.current,
@@ -143,7 +165,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'sine.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             converterRef.current,
@@ -153,7 +175,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             barrelRef.current,
@@ -163,7 +185,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'power3.inOut',
               immediateRender: false,
             },
-            0
+            0.08
           )
           .to(
             vintageGlowRef.current,
@@ -174,7 +196,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'sine.out',
               immediateRender: false,
             },
-            0.3
+            0.35
           )
           .to(
             vintageSparkleRef.current,
@@ -186,7 +208,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
               ease: 'sine.out',
               immediateRender: false,
             },
-            0.35
+            0.4
           );
       } else {
         // Fallback for Catalog view (#productos)
@@ -313,6 +335,14 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             <stop offset="60%" stopColor="#C59B43" stopOpacity="0.12" />
             <stop offset="100%" stopColor="#C59B43" stopOpacity="0" />
           </radialGradient>
+
+          {/* Clip paths for 10x Jeweler Loupes */}
+          <clipPath id={idLoupeKori}>
+            <circle cx="102" cy="128" r="24" />
+          </clipPath>
+          <clipPath id={idLoupeNib}>
+            <circle cx="102" cy="204" r="24" />
+          </clipPath>
         </defs>
 
         <g ref={penGroupRef} transform="translate(0, 12)">
@@ -663,6 +693,118 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             <circle cx="160" cy="237" r="4.5" fill={`url(#${idGoldNib})`} />
           </g>
 
+          {/* 5. JEWELER'S 10X LOUPES (Appear in Section 02 · Taller to magnify KORI & 18K) */}
+          <g ref={loupesRef} opacity="0">
+            {/* Leader lines to KORI band and 18K nib */}
+            <line
+              x1="126"
+              y1="128"
+              x2="146"
+              y2="136"
+              stroke="#C59B43"
+              strokeWidth="1"
+              strokeDasharray="2.5 2.5"
+            />
+            <circle cx="146" cy="136" r="2" fill="#C59B43" />
+
+            <line
+              x1="126"
+              y1="204"
+              x2="148"
+              y2="202"
+              stroke="#C59B43"
+              strokeWidth="1"
+              strokeDasharray="2.5 2.5"
+            />
+            <circle cx="148" cy="202" r="2" fill="#C59B43" />
+
+            {/* LOUPE 1: KORI Cap Band Macro */}
+            <g>
+              <circle cx="102" cy="128" r="24" fill="#141311" />
+              <g clipPath={`url(#${idLoupeKori})`}>
+                <rect x="74" y="102" width="56" height="52" fill={`url(#${idLacquer})`} />
+                <rect x="74" y="114" width="56" height="5" fill={`url(#${idGoldHoriz})`} />
+                <rect x="74" y="122" width="56" height="18" fill={`url(#${idGoldHoriz})`} />
+                <text
+                  x="102"
+                  y="135"
+                  textAnchor="middle"
+                  fill="#4A3510"
+                  fontSize="12"
+                  fontFamily="Georgia, serif"
+                  fontWeight="700"
+                  letterSpacing="2.2"
+                >
+                  KORI
+                </text>
+                <path
+                  d="M84 114 Q102 104 120 116"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.35)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </g>
+              <circle
+                cx="102"
+                cy="128"
+                r="24.5"
+                fill="none"
+                stroke={`url(#${idGoldNib})`}
+                strokeWidth="2.2"
+              />
+            </g>
+
+            {/* LOUPE 2: 18K Nib Engraving Macro */}
+            <g>
+              <circle cx="102" cy="204" r="24" fill="#141311" />
+              <g clipPath={`url(#${idLoupeNib})`}>
+                <rect x="74" y="176" width="56" height="56" fill={`url(#${idGoldNib})`} />
+                <line
+                  x1="102"
+                  y1="176"
+                  x2="102"
+                  y2="193"
+                  stroke="#4A3510"
+                  strokeWidth="1.8"
+                />
+                <circle cx="102" cy="195" r="3.5" fill="#2A2012" />
+                <path
+                  d="M86 196 Q92 208 88 225 M118 196 Q112 208 116 225"
+                  fill="none"
+                  stroke="#8A641D"
+                  strokeWidth="1.4"
+                />
+                <text
+                  x="102"
+                  y="214"
+                  textAnchor="middle"
+                  fill="#5C3F0E"
+                  fontSize="12"
+                  fontFamily="Georgia, serif"
+                  fontWeight="700"
+                  letterSpacing="1.2"
+                >
+                  18K
+                </text>
+                <path
+                  d="M84 190 Q102 180 120 192"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.4)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </g>
+              <circle
+                cx="102"
+                cy="204"
+                r="24.5"
+                fill="none"
+                stroke={`url(#${idGoldNib})`}
+                strokeWidth="2.2"
+              />
+            </g>
+          </g>
         </g>
       </svg>
     </div>
