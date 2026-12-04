@@ -45,11 +45,11 @@ export default function CatalogCornerPen() {
         </defs>
       </svg>
 
-      {/* TOP-RIGHT FIXED DIAGONAL CAP */}
-      <div className="fixed top-[58px] -right-4 sm:right-0 z-30 w-24 sm:w-32 md:w-36 drop-shadow-[0_14px_24px_rgba(20,19,17,0.18)]">
+      {/* TOP-RIGHT CORNER DIAGONAL CAP (tucked tightly into corner) */}
+      <div className="fixed top-[56px] -right-6 sm:-right-4 z-30 w-20 sm:w-24 drop-shadow-[0_10px_18px_rgba(20,19,17,0.18)]">
         <svg
-          viewBox="120 85 80 215"
-          className="w-full h-auto -rotate-[42deg] origin-center overflow-visible"
+          viewBox="125 90 70 205"
+          className="w-full h-auto -rotate-[44deg] origin-top-right overflow-visible"
         >
           <path
             d="M144 108 Q160 94 176 108 L181 124 L139 124 Z"
@@ -107,88 +107,96 @@ export default function CatalogCornerPen() {
         </svg>
       </div>
 
-      {/* BOTTOM FIXED DIAGONAL OPEN PEN BODY + 18K NIB */}
-      <div className="fixed -bottom-24 left-8 sm:left-16 md:left-24 z-30 w-24 sm:w-28 md:w-32 drop-shadow-[0_14px_24px_rgba(20,19,17,0.22)]">
+      {/* BOTTOM EDGE DIAGONAL OPEN PEN BODY + 18K NIB (slim horizontal footprint) */}
+      <div className="fixed bottom-1 left-2 sm:left-6 z-30 h-12 sm:h-14 w-auto drop-shadow-[0_10px_18px_rgba(20,19,17,0.22)]">
         <svg
-          viewBox="130 125 60 385"
-          className="w-full h-auto rotate-[78deg] origin-center overflow-visible"
+          viewBox="0 0 410 95"
+          className="h-full w-auto overflow-visible"
         >
-          {/* Feed */}
-          <path
-            d="M150 226 L152 178 Q160 166 168 178 L170 226 Z"
-            fill={`url(#${idFeed})`}
-          />
-          {/* 18K Gold Nib */}
-          <path
-            d="M160 132 C164 148, 174 166, 176 184 L171 226 L149 226 L144 184 C146 166, 156 148, 160 132 Z"
-            fill={`url(#${idGoldNib})`}
-            stroke="#7A5718"
-            strokeWidth="0.7"
-          />
-          <line
-            x1="160"
-            y1="133"
-            x2="160"
-            y2="177"
-            stroke="#4A3510"
-            strokeWidth="1.1"
-          />
-          <circle cx="160" cy="179" r="2.6" fill="#2A2012" />
-          <circle cx="160" cy="133" r="1.9" fill="#EAE6DF" />
-          <text
-            x="160"
-            y="206"
-            textAnchor="middle"
-            fill="#6E4E14"
-            fontSize="7"
-            fontFamily="Georgia, serif"
-            fontWeight="600"
-            letterSpacing="0.8"
-          >
-            18K
-          </text>
+          <g transform="translate(385, 16) rotate(82)">
+            {/* Feed */}
+            <path
+              d="M10 106 L12 58 Q20 46 28 58 L30 106 Z"
+              fill={`url(#${idFeed})`}
+            />
+            {/* 18K Gold Nib */}
+            <path
+              d="M20 12 C24 28, 34 46, 36 64 L31 106 L9 106 L4 64 C6 46, 16 28, 20 12 Z"
+              fill={`url(#${idGoldNib})`}
+              stroke="#7A5718"
+              strokeWidth="0.7"
+            />
+            <line
+              x1="20"
+              y1="13"
+              x2="20"
+              y2="57"
+              stroke="#4A3510"
+              strokeWidth="1.1"
+            />
+            <circle cx="20" cy="59" r="2.6" fill="#2A2012" />
+            <circle cx="20" cy="13" r="1.9" fill="#EAE6DF" />
+            <text
+              x="20"
+              y="86"
+              textAnchor="middle"
+              fill="#6E4E14"
+              fontSize="7"
+              fontFamily="Georgia, serif"
+              fontWeight="600"
+              letterSpacing="0.8"
+            >
+              18K
+            </text>
 
-          {/* Grip collar & section */}
-          <rect
-            x="143"
-            y="224"
-            width="34"
-            height="6"
-            rx="1.5"
-            fill={`url(#${idGoldHoriz})`}
-          />
-          <path
-            d="M144 230 Q147 262 143 292 L177 292 Q173 262 176 230 Z"
-            fill={`url(#${idLacquer})`}
-          />
-          {/* Barrel */}
-          <rect
-            x="141"
-            y="292"
-            width="38"
-            height="6"
-            rx="1.5"
-            fill={`url(#${idGoldHoriz})`}
-          />
-          <path
-            d="M141 298 L179 298 L176 472 Q175 496 160 502 Q145 496 144 472 Z"
-            fill={`url(#${idLacquer})`}
-          />
-          <path
-            d="M151 304 L152 475"
-            stroke="rgba(255,255,255,0.18)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <rect
-            x="146"
-            y="476"
-            width="28"
-            height="4"
-            rx="1"
-            fill={`url(#${idGoldHoriz})`}
-          />
-          <ellipse cx="160" cy="498" rx="9" ry="4.5" fill={`url(#${idGoldHoriz})`} />
+            {/* Grip collar & section */}
+            <rect
+              x="3"
+              y="104"
+              width="34"
+              height="6"
+              rx="1.5"
+              fill={`url(#${idGoldHoriz})`}
+            />
+            <path
+              d="M4 110 Q7 142 3 172 L37 172 Q33 142 36 110 Z"
+              fill={`url(#${idLacquer})`}
+            />
+            {/* Barrel */}
+            <rect
+              x="1"
+              y="172"
+              width="38"
+              height="6"
+              rx="1.5"
+              fill={`url(#${idGoldHoriz})`}
+            />
+            <path
+              d="M1 178 L39 178 L36 352 Q35 376 20 382 Q5 376 4 352 Z"
+              fill={`url(#${idLacquer})`}
+            />
+            <path
+              d="M11 184 L12 355"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <rect
+              x="6"
+              y="356"
+              width="28"
+              height="4"
+              rx="1"
+              fill={`url(#${idGoldHoriz})`}
+            />
+            <ellipse
+              cx="20"
+              cy="378"
+              rx="9"
+              ry="4.5"
+              fill={`url(#${idGoldHoriz})`}
+            />
+          </g>
         </svg>
       </div>
     </div>
