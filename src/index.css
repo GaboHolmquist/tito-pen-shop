@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-paper: #F6F2EA;
+  --color-paper-warm: #EDE6D8;
+  --color-ink: #141311;
+  --color-ink-muted: #5C564D;
+  --color-gold: #C59B43;
+  --color-gold-bright: #E2BE6B;
+  --color-oxblood: #6B242B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Native modal dialog scroll-containment (Modern Web Guidance) */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(20, 19, 17, 0.72);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Subtle archival paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(20, 19, 17, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial hairline divider */
+.hairline-gold {
+  background: linear-gradient(90deg, rgba(197, 155, 67, 0.5), rgba(197, 155, 67, 0.08));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
