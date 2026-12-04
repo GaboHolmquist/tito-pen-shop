@@ -14,6 +14,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
   const idConverter = `${uid}-converterGlass`;
   const idInk = `${uid}-oxbloodInk`;
   const idAura = `${uid}-nibAura`;
+  const idSoftPen = `${uid}-softPen`;
 
   const containerRef = useRef(null);
   const penGroupRef = useRef(null);
@@ -251,13 +252,14 @@ export default function FountainPenScrollRig({ view = 'home' }) {
       className="relative flex flex-col items-center justify-center w-full h-full select-none pointer-events-none"
       aria-hidden="true"
     >
-      {/* Subtle architectural halo behind pen */}
+      {/* Subtle architectural halo + soft grounded paper shadow behind pen */}
       <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-gradient-to-br from-[#C59B43]/15 via-[#E2BE6B]/5 to-transparent blur-3xl" />
+      <div className="absolute w-14 sm:w-20 h-[56vh] rounded-full bg-[#141311]/12 blur-2xl translate-x-3 translate-y-4" />
 
       {/* Precision SVG Fountain Pen Assembly (tight viewBox centered on pen) */}
       <svg
         viewBox="112 -52 96 680"
-        className="h-[74vh] sm:h-[80vh] w-auto max-w-full overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.16)]"
+        className="h-[74vh] sm:h-[80vh] w-auto max-w-full overflow-visible drop-shadow-[8px_18px_18px_rgba(20,19,17,0.26)]"
       >
         <defs>
           {/* 18K Gold Nib & Trim Gradient */}
@@ -312,9 +314,21 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             <stop offset="60%" stopColor="#C59B43" stopOpacity="0.12" />
             <stop offset="100%" stopColor="#C59B43" stopOpacity="0" />
           </radialGradient>
+
+          {/* Subtle optical edge softening + natural cast shadow */}
+          <filter id={idSoftPen} x="-25%" y="-10%" width="150%" height="120%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft" />
+            <feDropShadow
+              dx="3"
+              dy="6"
+              stdDeviation="4.5"
+              floodColor="#141311"
+              floodOpacity="0.28"
+            />
+          </filter>
         </defs>
 
-        <g ref={penGroupRef} transform="translate(0, 12)">
+        <g ref={penGroupRef} transform="translate(0, 12)" filter={`url(#${idSoftPen})`}>
           {/* Vintage Golden Aura (Section 03) */}
           <ellipse
             ref={vintageGlowRef}

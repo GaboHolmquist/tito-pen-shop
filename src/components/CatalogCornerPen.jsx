@@ -7,6 +7,7 @@ export default function CatalogCornerPen() {
   const idGoldHoriz = `${uid}-goldHorizontal`;
   const idLacquer = `${uid}-lacquerBody`;
   const idFeed = `${uid}-eboniteFeed`;
+  const idSoftPen = `${uid}-softPen`;
 
   return (
     <div aria-hidden="true" className="pointer-events-none select-none">
@@ -42,14 +43,25 @@ export default function CatalogCornerPen() {
             <stop offset="50%" stopColor="#322F2C" />
             <stop offset="100%" stopColor="#121110" />
           </linearGradient>
+
+          <filter id={idSoftPen} x="-25%" y="-10%" width="150%" height="120%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.35" result="soft" />
+            <feDropShadow
+              dx="3"
+              dy="6"
+              stdDeviation="4.5"
+              floodColor="#141311"
+              floodOpacity="0.26"
+            />
+          </filter>
         </defs>
       </svg>
 
       {/* TOP-RIGHT FLOATING DIAGONAL CAP (full-scale & clearly visible) */}
-      <div className="fixed top-[68px] right-2 sm:right-6 z-30 w-24 sm:w-28 md:w-32 drop-shadow-[0_18px_28px_rgba(20,19,17,0.22)]">
+      <div className="fixed top-[68px] right-2 sm:right-6 z-30 w-24 sm:w-28 md:w-32 drop-shadow-[6px_14px_16px_rgba(20,19,17,0.26)]">
         <svg
           viewBox="120 90 80 210"
-          className="w-full h-auto -rotate-[38deg] origin-center overflow-visible"
+          className="w-full h-auto -rotate-[38deg] origin-center overflow-visible blur-[0.35px]"
         >
           <path
             d="M144 108 Q160 94 176 108 L181 124 L139 124 Z"
@@ -108,10 +120,10 @@ export default function CatalogCornerPen() {
       </div>
 
       {/* BOTTOM FLOATING OPEN PEN BODY + 18K NIB (same scale as home uncapped pen) */}
-      <div className="fixed bottom-1 left-2 sm:left-6 z-30 w-[300px] sm:w-[400px] md:w-[460px] drop-shadow-[0_18px_30px_rgba(20,19,17,0.25)]">
+      <div className="fixed bottom-1 left-2 sm:left-6 z-30 w-[300px] sm:w-[400px] md:w-[460px] drop-shadow-[6px_14px_18px_rgba(20,19,17,0.28)]">
         <svg
           viewBox="0 0 410 98"
-          className="w-full h-auto overflow-visible"
+          className="w-full h-auto overflow-visible blur-[0.35px]"
         >
           <g transform="translate(388, 12) rotate(82)">
             {/* Feed */}
