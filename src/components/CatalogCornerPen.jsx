@@ -45,11 +45,11 @@ export default function CatalogCornerPen() {
         </defs>
       </svg>
 
-      {/* TOP-RIGHT CORNER DIAGONAL CAP (tucked tightly into corner) */}
-      <div className="fixed top-[56px] -right-6 sm:-right-4 z-30 w-20 sm:w-24 drop-shadow-[0_10px_18px_rgba(20,19,17,0.18)]">
+      {/* TOP-RIGHT FLOATING DIAGONAL CAP (full-scale & clearly visible) */}
+      <div className="fixed top-[68px] right-2 sm:right-6 z-30 w-24 sm:w-28 md:w-32 drop-shadow-[0_18px_28px_rgba(20,19,17,0.22)]">
         <svg
-          viewBox="125 90 70 205"
-          className="w-full h-auto -rotate-[44deg] origin-top-right overflow-visible"
+          viewBox="120 90 80 210"
+          className="w-full h-auto -rotate-[38deg] origin-center overflow-visible"
         >
           <path
             d="M144 108 Q160 94 176 108 L181 124 L139 124 Z"
@@ -107,18 +107,29 @@ export default function CatalogCornerPen() {
         </svg>
       </div>
 
-      {/* BOTTOM EDGE DIAGONAL OPEN PEN BODY + 18K NIB (slim horizontal footprint) */}
-      <div className="fixed bottom-1 left-2 sm:left-6 z-30 h-12 sm:h-14 w-auto drop-shadow-[0_10px_18px_rgba(20,19,17,0.22)]">
+      {/* BOTTOM FLOATING OPEN PEN BODY + 18K NIB (same scale as home uncapped pen) */}
+      <div className="fixed bottom-1 left-2 sm:left-6 z-30 w-[300px] sm:w-[400px] md:w-[460px] drop-shadow-[0_18px_30px_rgba(20,19,17,0.25)]">
         <svg
-          viewBox="0 0 410 95"
-          className="h-full w-auto overflow-visible"
+          viewBox="0 0 410 98"
+          className="w-full h-auto overflow-visible"
         >
-          <g transform="translate(385, 16) rotate(82)">
+          <g transform="translate(388, 12) rotate(82)">
             {/* Feed */}
             <path
               d="M10 106 L12 58 Q20 46 28 58 L30 106 Z"
               fill={`url(#${idFeed})`}
             />
+            {[70, 76, 82, 88, 94, 100].map((yPos) => (
+              <line
+                key={yPos}
+                x1="11"
+                y1={yPos}
+                x2="29"
+                y2={yPos}
+                stroke="#090807"
+                strokeWidth="1.2"
+              />
+            ))}
             {/* 18K Gold Nib */}
             <path
               d="M20 12 C24 28, 34 46, 36 64 L31 106 L9 106 L4 64 C6 46, 16 28, 20 12 Z"
@@ -136,6 +147,13 @@ export default function CatalogCornerPen() {
             />
             <circle cx="20" cy="59" r="2.6" fill="#2A2012" />
             <circle cx="20" cy="13" r="1.9" fill="#EAE6DF" />
+            <path
+              d="M11 66 Q15 76 13 92 M29 66 Q25 76 27 92"
+              fill="none"
+              stroke="#8A641D"
+              strokeWidth="0.9"
+              opacity="0.8"
+            />
             <text
               x="20"
               y="86"
