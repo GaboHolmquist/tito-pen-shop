@@ -43,7 +43,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F6F2EA] text-[#141311] paper-grain">
       {/* Sticky Editorial Header */}
       <header className="sticky top-0 z-40 border-b border-[#141311]/10 bg-[#F6F2EA]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-5 lg:px-8 py-3.5 sm:py-4">
           <a href="#" className="flex items-center gap-3 group">
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C59B43]/50 bg-[#141311] text-[#E2BE6B] transition-transform duration-300 group-hover:rotate-12">
               <Feather className="h-4 w-4" />
@@ -79,22 +79,22 @@ export default function App() {
         </div>
       </header>
 
-      {/* Fixed Right-Hand Animated Fountain Pen (Desktop & Split-Screen >=768px: always visible while scrolling) */}
+      {/* Fixed Right-Hand Animated Fountain Pen (All viewports including mobile) */}
       <aside
         aria-hidden="true"
-        className="hidden md:flex fixed top-16 right-0 bottom-0 w-[38vw] max-w-[480px] z-30 pointer-events-none items-center justify-center pr-4 lg:pr-10"
+        className="flex fixed top-16 right-1 sm:right-2 md:right-4 bottom-0 w-[86px] sm:w-[150px] md:w-[240px] lg:w-[330px] xl:w-[370px] z-30 pointer-events-none items-center justify-center"
       >
         <FountainPenScrollRig />
       </aside>
 
-      {/* Main Editorial Split Layout: Scrolling Narrative (Left) + Fixed Pen Space (Right) */}
+      {/* Main Editorial Split Layout: Tight outer margins + reserved right rail for fixed pen */}
       <main>
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 md:gap-8 lg:gap-10">
+        <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
+          <div className="pr-[92px] sm:pr-[160px] md:pr-[250px] lg:pr-[350px] xl:pr-[390px] pb-16 sm:pb-20">
             {/* LEFT COLUMN: Narrative & Catalog */}
-            <div className="md:col-span-7 pb-20">
+            <div>
               {/* HERO SECTION */}
-              <section className="pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-[#141311]/10">
+              <section className="pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#141311]/10">
                 <motion.p
                   initial="hidden"
                   animate="visible"
@@ -109,7 +109,7 @@ export default function App() {
                   animate="visible"
                   custom={1}
                   variants={fadeUp}
-                  className="mt-5 font-serif text-5xl sm:text-6xl xl:text-[4.4rem] font-medium leading-[1.03] tracking-tight text-[#141311]"
+                  className="mt-4 sm:mt-5 font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[4.4rem] font-medium leading-[1.03] tracking-tight text-[#141311]"
                 >
                   El peso exacto del{' '}
                   <em className="italic font-normal text-[#6B242B]">oro</em> y la
@@ -151,11 +151,6 @@ export default function App() {
                     Archivo Vintage
                   </a>
                 </motion.div>
-
-                {/* Mobile-only compact pen visual (<768px) */}
-                <div className="mt-12 md:hidden rounded-2xl border border-[#141311]/10 bg-[#EDE6D8]/60 p-6">
-                  <FountainPenScrollRig />
-                </div>
               </section>
 
               {/* COLECCIÓN PRINCIPAL: JINHAO 82 (4 ÍTEMS) */}
@@ -328,10 +323,10 @@ export default function App() {
         {/* FULL-BLEED CONTRAST BAND: SEGUNDA MANO & ARCHIVO VINTAGE */}
         <section
           id="vintage"
-          className="bg-[#141311] text-[#F6F2EA] py-24 border-t border-[#C59B43]/30"
+          className="bg-[#141311] text-[#F6F2EA] py-20 sm:py-24 border-t border-[#C59B43]/30"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="md:w-[58%]">
+          <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
+            <div className="pr-[92px] sm:pr-[160px] md:pr-[250px] lg:pr-[350px] xl:pr-[390px]">
               <div className="flex flex-col gap-4 mb-14">
                 <div>
                   <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#E2BE6B]">
@@ -404,9 +399,9 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#141311] text-[#B8B0A2] border-t border-[#F6F2EA]/10 py-12">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="md:w-[58%] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <footer className="bg-[#141311] text-[#B8B0A2] border-t border-[#F6F2EA]/10 py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
+          <div className="pr-[92px] sm:pr-[160px] md:pr-[250px] lg:pr-[350px] xl:pr-[390px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <p className="font-serif text-xl text-[#F6F2EA]">KORI PLUMAS</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">

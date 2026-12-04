@@ -193,17 +193,20 @@ export default function FountainPenScrollRig() {
       <div className="absolute w-72 h-72 rounded-full bg-gradient-to-br from-[#C59B43]/15 via-[#E2BE6B]/5 to-transparent blur-3xl" />
 
       {/* Stage badge */}
-      <div className="mb-8 flex items-center gap-2.5 rounded-full border border-[#C59B43]/30 bg-[#F6F2EA]/85 px-3.5 py-1.5 backdrop-blur-md shadow-xs">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#C59B43]" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5C564D]">
-          {STAGES[activeStage]?.id} · {STAGES[activeStage]?.label}
+      <div className="mb-3 sm:mb-6 flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-[#C59B43]/30 bg-[#F6F2EA]/90 px-2 sm:px-3.5 py-1 sm:py-1.5 backdrop-blur-md shadow-xs max-w-full">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C59B43]" />
+        <span className="font-mono text-[8px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#5C564D] truncate">
+          <span className="sm:hidden">{STAGES[activeStage]?.id}</span>
+          <span className="hidden sm:inline">
+            {STAGES[activeStage]?.id} · {STAGES[activeStage]?.label}
+          </span>
         </span>
       </div>
 
       {/* Precision SVG Fountain Pen Assembly */}
       <svg
         viewBox="0 -60 320 690"
-        className="w-full max-w-[300px] xl:max-w-[330px] h-auto max-h-[72vh] overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.14)]"
+        className="w-full max-w-[82px] sm:max-w-[145px] md:max-w-[230px] lg:max-w-[300px] xl:max-w-[330px] h-auto max-h-[72vh] overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.14)]"
       >
         <defs>
           {/* 18K Gold Nib & Trim Gradient */}
@@ -578,8 +581,8 @@ export default function FountainPenScrollRig() {
             <circle cx="160" cy="237" r="4.5" fill={`url(#${idGoldNib})`} />
           </g>
 
-          {/* 5. TECHNICAL CALLOUTS (Visible during Stage 3 Disassembly) */}
-          <g ref={calloutsRef} opacity="0">
+          {/* 5. TECHNICAL CALLOUTS (Visible during Stage 3 Disassembly on >=640px) */}
+          <g ref={calloutsRef} opacity="0" className="hidden sm:block">
             {/* Capuchón */}
             <line
               x1="186"
