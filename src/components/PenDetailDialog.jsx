@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Droplets, Scale, Calendar, ShoppingBag } from 'lucide-react';
+import { X, Droplets, Scale, Calendar, ShoppingBag, Check } from 'lucide-react';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -9,9 +9,10 @@ function formatCLP(amount) {
   }).format(amount);
 }
 
-export default function PenDetailDialog({ pen, onClose }) {
+export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
   const dialogRef = useRef(null);
   const [selectedNib, setSelectedNib] = useState(pen?.defaultNib || 'F');
+  const [addedFeedback, setAddedFeedback] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -19,6 +20,7 @@ export default function PenDetailDialog({ pen, onClose }) {
 
     if (pen) {
       setSelectedNib(pen.defaultNib || pen.nibSizes?.[0] || 'F');
+      setAddedFeedback(false);
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -67,11 +69,15 @@ export default function PenDetailDialog({ pen, onClose }) {
     };
   }, [onClose]);
 
-  const whatsappText = pen
-    ? encodeURIComponent(
-        `Hola Tito Pen Shop, quiero comprar la ${pen.brand} ${pen.model} (${pen.edition}) en plumín ${selectedNib}.`
-      )
-    : '';
+  const handleAddClick = () => {
+    if (!pen || !onAddToCart) return;
+    onAddToCart(pen, selectedNib);
+    setAddedFeedback(true);
+    setTimeout(() => {
+      setAddedFeedback(false);
+      dialogRef.current?.close();
+    }, 650);
+  };
 
   return (
     <dialog
@@ -189,17 +195,29 @@ export default function PenDetailDialog({ pen, onClose }) {
               </dl>
             </div>
 
-            {/* Footer Buy CTA */}
+            {/* Footer Add to Cart CTA */}
             <div className="flex items-center gap-3 pt-1">
-              <a
-                href={`https://wa.me/?text=${whatsappText}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141311] px-5 py-3 text-sm font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B]"
+              <button
+                type="button"
+                onClick={handleAddClick}
+                className={`flex-1 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors cursor-pointer ${
+                  addedFeedback
+                    ? 'bg-[#C59B43] text-[#141311]'
+                    : 'bg-[#141311] text-[#F6F2EA] hover:bg-[#6B242B]'
+                }`}
               >
-                <ShoppingBag className="h-4 w-4 text-[#E2BE6B]" />
-                Comprar
-              </a>
+                {addedFeedback ? (
+                  <>
+                    <Check className="h-4 w-4" />
+                    Agregado al carrito
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="h-4 w-4 text-[#E2BE6B]" />
+                    Agregar al carrito
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </>

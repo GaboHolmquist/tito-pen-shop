@@ -7,6 +7,7 @@ import {
   History,
   SlidersHorizontal,
   CheckCircle2,
+  ShoppingBag,
 } from 'lucide-react';
 import pensData from './data/pens.json';
 import FountainPenScrollRig from './components/FountainPenScrollRig';
@@ -15,6 +16,7 @@ import VideoHeroCarousel from './components/VideoHeroCarousel';
 import CatalogPage from './components/CatalogPage';
 import CatalogCornerPen from './components/CatalogCornerPen';
 import FeaturedCollectionCarousel from './components/FeaturedCollectionCarousel';
+import CartDrawer from './components/CartDrawer';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -35,9 +37,68 @@ const fadeUp = {
 
 export default function App() {
   const [selectedPen, setSelectedPen] = useState(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem('tito_pen_cart');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [view, setView] = useState(() =>
     window.location.hash === '#productos' ? 'catalog' : 'home'
   );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('tito_pen_cart', JSON.stringify(cartItems));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [cartItems]);
+
+  const addToCart = (pen, nib) => {
+    setCartItems((prev) => {
+      const existing = prev.find((i) => i.id === pen.id && i.nib === nib);
+      if (existing) {
+        return prev.map((i) =>
+          i.id === pen.id && i.nib === nib ? { ...i, qty: i.qty + 1 } : i
+        );
+      }
+      return [
+        ...prev,
+        {
+          id: pen.id,
+          brand: pen.brand,
+          model: pen.model,
+          edition: pen.edition,
+          priceCLP: pen.priceCLP,
+          image: pen.image,
+          nib,
+          qty: 1,
+        },
+      ];
+    });
+  };
+
+  const updateCartQty = (id, nib, delta) => {
+    setCartItems((prev) =>
+      prev
+        .map((i) =>
+          i.id === id && i.nib === nib ? { ...i, qty: i.qty + delta } : i
+        )
+        .filter((i) => i.qty > 0)
+    );
+  };
+
+  const removeCartItem = (id, nib) => {
+    setCartItems((prev) => prev.filter((i) => !(i.id === id && i.nib === nib)));
+  };
+
+  const clearCart = () => setCartItems([]);
+
+  const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -122,9 +183,25 @@ export default function App() {
             </a>
           </nav>
 
-          <span className="rounded-full border border-[#C59B43]/40 bg-[#EDE6D8] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D]">
-            Local Draft
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="hidden sm:inline-block rounded-full border border-[#C59B43]/40 bg-[#EDE6D8] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D]">
+              Local Draft
+            </span>
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label="Abrir carrito"
+              className="relative inline-flex items-center gap-2 rounded-full border border-[#141311]/15 bg-[#141311] px-3.5 py-1.5 text-xs font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B] cursor-pointer"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-[#E2BE6B]" />
+              <span className="hidden sm:inline">Carrito</span>
+              {cartCount > 0 && (
+                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E2BE6B] px-1 font-mono text-[10px] font-bold text-[#141311]">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -410,7 +487,21 @@ export default function App() {
       </footer>
 
       {/* Native Accessible Detail Modal */}
-      <PenDetailDialog pen={selectedPen} onClose={() => setSelectedPen(null)} />
+      <PenDetailDialog
+        pen={selectedPen}
+        onClose={() => setSelectedPen(null)}
+        onAddToCart={addToCart}
+      />
+
+      {/* Slide-over Cart Drawer */}
+      <CartDrawer
+        isOpen={cartOpen}
+        items={cartItems}
+        onClose={() => setCartOpen(false)}
+        onUpdateQty={updateCartQty}
+        onRemoveItem={removeCartItem}
+        onClearCart={clearCart}
+      />
     </div>
   );
 }
