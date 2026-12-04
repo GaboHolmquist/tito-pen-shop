@@ -14,6 +14,8 @@ Ecosistema **Kori** (hermano de `korikamera.store` y administrable próximamente
 - **Iconografía**: Lucide React (`lucide-react`)
 - **Tipografías**: Google Fonts (`Cormorant Garamond`, `Plus Jakarta Sans`, `JetBrains Mono`)
 - **Base de datos de catálogo (fase local)**: JSON estructurado en `src/data/pens.json` (diseñado con esquema compatible para futura sincronización con **Kori Films Control** en `korifilms.cl`)
+- **Pasarela de pago**: Mercado Pago Checkout Pro (`/api/create-preference.js` y `/api/payment-webhook.js`, igual que en `korikamera.store`)
+  - Variables requeridas en Vercel al desplegar (`WEBUP`): `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `BASE_URL`
 - **Imágenes**: Activos estáticos optimizados en `public/images/pens/`
 
 ---
