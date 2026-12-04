@@ -128,14 +128,18 @@ export default function App() {
         </div>
       </header>
 
-      {/* Fixed Right-Hand Animated Fountain Pen on Home; Diagonal Corner-Framed Pen on Catalog */}
+      {/* Fixed Right-Hand Animated Fountain Pen (centered inside max-w-7xl container beside text) on Home; Diagonal Corner-Framed Pen on Catalog */}
       {view === 'home' ? (
-        <aside
+        <div
           aria-hidden="true"
-          className="flex fixed top-16 right-1 sm:right-3 md:right-6 bottom-0 w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] z-30 pointer-events-none items-center justify-center"
+          className="fixed inset-x-0 top-16 bottom-0 z-30 pointer-events-none"
         >
-          <FountainPenScrollRig view={view} />
-        </aside>
+          <div className="mx-auto max-w-7xl h-full px-3 sm:px-5 lg:px-8 flex justify-end items-center">
+            <aside className="w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] h-full flex items-center justify-center">
+              <FountainPenScrollRig view={view} />
+            </aside>
+          </div>
+        </div>
       ) : (
         <CatalogCornerPen />
       )}
