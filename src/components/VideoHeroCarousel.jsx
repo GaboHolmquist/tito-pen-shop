@@ -51,36 +51,18 @@ export default function VideoHeroCarousel({
       aria-label="Carrusel de videos destacados"
       className="relative z-10 w-full bg-[#141311] text-[#F6F2EA] border-b border-[#C59B43]/25"
     >
-      {/* Full-bleed stage (goes behind the fixed right-hand pen) */}
-      <div className="relative w-full overflow-hidden min-h-[75vh] sm:min-h-[84vh] flex items-center justify-center">
-        {/* Ambient full-bleed backdrop for desktop widescreen */}
+      {/* Full-bleed 3:2 stage (goes behind the fixed right-hand pen) */}
+      <div className="relative w-full aspect-[3/2] max-h-[86vh] overflow-hidden">
         <AnimatePresence mode="wait">
-          <motion.img
-            key={`bg-${current.id}`}
-            src={current.image}
-            alt=""
-            aria-hidden="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.35 }}
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
-            className="hidden sm:block absolute inset-0 h-full w-full object-cover scale-110 blur-2xl pointer-events-none"
-          />
-        </AnimatePresence>
-        <div className="hidden sm:block absolute inset-0 bg-[#141311]/55 pointer-events-none" />
-
-        {/* 2:3 Vertical Video Reel Frame */}
-        <div className="relative w-full aspect-[2/3] sm:w-auto sm:h-[80vh] sm:aspect-[2/3] overflow-hidden sm:rounded-2xl sm:border sm:border-[#F6F2EA]/15 sm:shadow-2xl">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              onClick={() => onSelectPen(current)}
-              className="absolute inset-0 cursor-pointer group"
-            >
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => onSelectPen(current)}
+            className="absolute inset-0 cursor-pointer group"
+          >
               {current.videoUrl ? (
                 <video
                   src={current.videoUrl}
@@ -157,7 +139,7 @@ export default function VideoHeroCarousel({
               </div>
 
               {/* Bottom Product Info & Link */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 pr-[92px] sm:p-6 flex flex-col gap-3">
+              <div className="absolute bottom-0 left-0 right-0 p-5 pr-[92px] sm:p-8 sm:pr-[130px] md:pr-[170px] lg:pr-[210px] flex flex-col gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
                     {current.conditionLabel}
@@ -182,7 +164,6 @@ export default function VideoHeroCarousel({
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
       </div>
 
       {/* Slide Dots + Ver Productos CTA Bar below carousel */}
