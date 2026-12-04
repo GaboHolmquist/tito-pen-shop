@@ -491,12 +491,13 @@ export default function FountainPenScrollRig({ view = 'home' }) {
 
           {/* 2. JINHAO 9019 #8 TWO-TONE NIB, BLACK RIBBED HOUSING & CLEAR GRIP */}
           <g ref={nibAssemblyRef}>
-            {/* Compact Pilot-proportioned Gold Nib (matches uploaded Pilot drawing) */}
-            {/* Ebonite feed behind nib */}
-            <path
-              d="M150 224 L152 184 Q160 172 168 184 L170 224 Z"
-              fill={`url(#${idFeed})`}
-            />
+            {/* Compact Pilot-proportioned Gold Nib (5% narrower, 5% taller, anchored at grip y=224) */}
+            <g transform="translate(160, 224) scale(0.95, 1.05) translate(-160, -224)">
+              {/* Ebonite feed behind nib */}
+              <path
+                d="M150 224 L152 184 Q160 172 168 184 L170 224 Z"
+                fill={`url(#${idFeed})`}
+              />
 
             {/* Main Gold Nib Body (compact ~68px height, graceful Pilot concave tines & soft shoulders) */}
             <path
@@ -588,6 +589,7 @@ export default function FountainPenScrollRig({ view = 'home' }) {
             >
               &lt;EF&gt;
             </text>
+            </g>
 
             {/* Black ribbed nib unit visible inside transparent grip section */}
             <path
