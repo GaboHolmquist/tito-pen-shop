@@ -79,18 +79,18 @@ export default function App() {
         </div>
       </header>
 
-      {/* Fixed Right-Hand Animated Fountain Pen (All viewports including mobile) */}
+      {/* Fixed Right-Hand Animated Fountain Pen (All viewports, compact rail without text labels) */}
       <aside
         aria-hidden="true"
-        className="flex fixed top-16 right-1 sm:right-2 md:right-4 bottom-0 w-[86px] sm:w-[150px] md:w-[240px] lg:w-[330px] xl:w-[370px] z-30 pointer-events-none items-center justify-center"
+        className="flex fixed top-16 right-1 sm:right-3 md:right-6 bottom-0 w-[84px] sm:w-[110px] md:w-[140px] lg:w-[180px] z-30 pointer-events-none items-center justify-center"
       >
         <FountainPenScrollRig />
       </aside>
 
-      {/* Main Editorial Split Layout: Tight outer margins + reserved right rail for fixed pen */}
+      {/* Main Editorial Split Layout: Tight outer margins + compact reserved right rail */}
       <main>
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
-          <div className="pr-[92px] sm:pr-[160px] md:pr-[250px] lg:pr-[350px] xl:pr-[390px] pb-16 sm:pb-20">
+          <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] pb-16 sm:pb-20">
             {/* LEFT COLUMN: Narrative & Catalog */}
             <div>
               {/* HERO SECTION */}
@@ -326,7 +326,7 @@ export default function App() {
           className="bg-[#141311] text-[#F6F2EA] py-20 sm:py-24 border-t border-[#C59B43]/30"
         >
           <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
-            <div className="pr-[92px] sm:pr-[160px] md:pr-[250px] lg:pr-[350px] xl:pr-[390px]">
+            <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px]">
               <div className="flex flex-col gap-4 mb-14">
                 <div>
                   <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#E2BE6B]">
@@ -401,7 +401,7 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-[#141311] text-[#B8B0A2] border-t border-[#F6F2EA]/10 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
-          <div className="pr-[92px] sm:pr-[160px] md:pr-[250px] lg:pr-[350px] xl:pr-[390px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <p className="font-serif text-xl text-[#F6F2EA]">KORI PLUMAS</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">

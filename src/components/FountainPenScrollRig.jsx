@@ -4,13 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STAGES = [
-  { id: '01', label: 'Sellada · Laca & Oro', range: [0, 0.2] },
-  { id: '02', label: 'Destapada · Plumín 18K', range: [0.2, 0.48] },
-  { id: '03', label: 'Despiece Anatómico', range: [0.48, 0.8] },
-  { id: '04', label: 'Calibración Kori', range: [0.8, 1.01] },
-];
-
 export default function FountainPenScrollRig() {
   const rawId = useId();
   const uid = rawId.replace(/:/g, '');
@@ -29,24 +22,6 @@ export default function FountainPenScrollRig() {
   const nibGlowRef = useRef(null);
   const converterRef = useRef(null);
   const barrelRef = useRef(null);
-  const calloutsRef = useRef(null);
-
-  const [activeStage, setActiveStage] = useState(0);
-  const [onDarkBg, setOnDarkBg] = useState(false);
-
-  useEffect(() => {
-    const vintageEl = document.getElementById('vintage');
-    if (!vintageEl) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setOnDarkBg(entry.isIntersecting);
-      },
-      { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
-    );
-    observer.observe(vintageEl);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -58,8 +33,6 @@ export default function FountainPenScrollRig() {
       gsap.set(capRef.current, { y: -110, opacity: 0.92 });
       gsap.set(barrelRef.current, { y: 95 });
       gsap.set(converterRef.current, { y: 34, opacity: 1 });
-      gsap.set(calloutsRef.current, { opacity: 1 });
-      setActiveStage(2);
       return;
     }
 
@@ -79,13 +52,6 @@ export default function FountainPenScrollRig() {
           start: 'top top',
           end: 'bottom bottom',
           scrub: 1.15,
-          onUpdate: (self) => {
-            const p = self.progress;
-            const idx = STAGES.findIndex(
-              (s) => p >= s.range[0] && p < s.range[1]
-            );
-            setActiveStage(idx === -1 ? STAGES.length - 1 : idx);
-          },
         },
       });
 
@@ -93,7 +59,7 @@ export default function FountainPenScrollRig() {
       tl.to(
         capRef.current,
         {
-          y: -155,
+          y: -145,
           rotate: -3,
           transformOrigin: 'center bottom',
           ease: 'power2.inOut',
@@ -115,7 +81,7 @@ export default function FountainPenScrollRig() {
         .to(
           barrelRef.current,
           {
-            y: 138,
+            y: 132,
             rotate: 2,
             transformOrigin: 'center top',
             ease: 'power2.inOut',
@@ -133,24 +99,7 @@ export default function FountainPenScrollRig() {
           },
           0.42
         )
-        .to(
-          calloutsRef.current,
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.2,
-          },
-          0.48
-        )
         // Stage 3 -> 4 (75% - 100%): Graceful partial re-engagement, nib still proud
-        .to(
-          calloutsRef.current,
-          {
-            opacity: 0,
-            duration: 0.14,
-          },
-          0.76
-        )
         .to(
           converterRef.current,
           {
@@ -172,7 +121,7 @@ export default function FountainPenScrollRig() {
         .to(
           capRef.current,
           {
-            y: -98,
+            y: -92,
             rotate: 0,
             duration: 0.2,
           },
@@ -190,23 +139,12 @@ export default function FountainPenScrollRig() {
       aria-hidden="true"
     >
       {/* Subtle architectural halo behind pen */}
-      <div className="absolute w-72 h-72 rounded-full bg-gradient-to-br from-[#C59B43]/15 via-[#E2BE6B]/5 to-transparent blur-3xl" />
+      <div className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-gradient-to-br from-[#C59B43]/15 via-[#E2BE6B]/5 to-transparent blur-3xl" />
 
-      {/* Stage badge */}
-      <div className="mb-3 sm:mb-6 flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-[#C59B43]/30 bg-[#F6F2EA]/90 px-2 sm:px-3.5 py-1 sm:py-1.5 backdrop-blur-md shadow-xs max-w-full">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C59B43]" />
-        <span className="font-mono text-[8px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#5C564D] truncate">
-          <span className="sm:hidden">{STAGES[activeStage]?.id}</span>
-          <span className="hidden sm:inline">
-            {STAGES[activeStage]?.id} · {STAGES[activeStage]?.label}
-          </span>
-        </span>
-      </div>
-
-      {/* Precision SVG Fountain Pen Assembly */}
+      {/* Precision SVG Fountain Pen Assembly (tight viewBox centered on pen) */}
       <svg
-        viewBox="0 -60 320 690"
-        className="w-full max-w-[82px] sm:max-w-[145px] md:max-w-[230px] lg:max-w-[300px] xl:max-w-[330px] h-auto max-h-[72vh] overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.14)]"
+        viewBox="112 -52 96 680"
+        className="h-[74vh] sm:h-[80vh] w-auto max-w-full overflow-visible drop-shadow-[0_24px_38px_rgba(20,19,17,0.16)]"
       >
         <defs>
           {/* 18K Gold Nib & Trim Gradient */}
@@ -581,113 +519,6 @@ export default function FountainPenScrollRig() {
             <circle cx="160" cy="237" r="4.5" fill={`url(#${idGoldNib})`} />
           </g>
 
-          {/* 5. TECHNICAL CALLOUTS (Visible during Stage 3 Disassembly on >=640px) */}
-          <g ref={calloutsRef} opacity="0" className="hidden sm:block">
-            {/* Capuchón */}
-            <line
-              x1="186"
-              y1="55"
-              x2="225"
-              y2="55"
-              stroke="#C59B43"
-              strokeWidth="0.9"
-            />
-            <circle cx="186" cy="55" r="2" fill="#C59B43" />
-            <text
-              x="230"
-              y="58"
-              fill={onDarkBg ? '#F6F2EA' : '#141311'}
-              fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
-              letterSpacing="1"
-            >
-              CAPUCHÓN
-            </text>
-
-            {/* Plumín 18K */}
-            <line
-              x1="176"
-              y1="168"
-              x2="225"
-              y2="168"
-              stroke="#C59B43"
-              strokeWidth="0.9"
-            />
-            <circle cx="176" cy="168" r="2" fill="#C59B43" />
-            <text
-              x="230"
-              y="171"
-              fill={onDarkBg ? '#E2BE6B' : '#141311'}
-              fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
-              letterSpacing="1"
-            >
-              PLUMÍN 18K
-            </text>
-
-            {/* Alimentador */}
-            <line
-              x1="172"
-              y1="205"
-              x2="225"
-              y2="205"
-              stroke="#C59B43"
-              strokeWidth="0.9"
-            />
-            <circle cx="172" cy="205" r="2" fill="#C59B43" />
-            <text
-              x="230"
-              y="208"
-              fill={onDarkBg ? '#C9C1B4' : '#5C564D'}
-              fontSize="8.5"
-              fontFamily="JetBrains Mono, monospace"
-              letterSpacing="0.8"
-            >
-              ALIMENTADOR
-            </text>
-
-            {/* Convertidor */}
-            <line
-              x1="175"
-              y1="388"
-              x2="225"
-              y2="388"
-              stroke="#C59B43"
-              strokeWidth="0.9"
-            />
-            <circle cx="175" cy="388" r="2" fill="#C59B43" />
-            <text
-              x="230"
-              y="391"
-              fill={onDarkBg ? '#E2BE6B' : '#6B242B'}
-              fontSize="8.5"
-              fontFamily="JetBrains Mono, monospace"
-              letterSpacing="0.8"
-            >
-              CONVERTIDOR
-            </text>
-
-            {/* Barril */}
-            <line
-              x1="181"
-              y1="525"
-              x2="225"
-              y2="525"
-              stroke="#C59B43"
-              strokeWidth="0.9"
-            />
-            <circle cx="181" cy="525" r="2" fill="#C59B43" />
-            <text
-              x="230"
-              y="528"
-              fill={onDarkBg ? '#F6F2EA' : '#141311'}
-              fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
-              letterSpacing="1"
-            >
-              BARRIL
-            </text>
-          </g>
         </g>
       </svg>
     </div>
