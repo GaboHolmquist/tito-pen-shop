@@ -55,7 +55,7 @@ export default function FountainPenScrollRig() {
         },
       });
 
-      // Stage 1 -> 2 (0% - 30%): Uncap & reveal gleaming 18K gold nib
+      // Stage 1 -> 2 (0% - 40%): Uncap & reveal gleaming 18K gold nib
       tl.to(
         capRef.current,
         {
@@ -63,9 +63,9 @@ export default function FountainPenScrollRig() {
           rotate: -3,
           transformOrigin: 'center bottom',
           ease: 'power2.inOut',
-          duration: 0.3,
+          duration: 0.38,
         },
-        0.08
+        0.05
       )
         .to(
           nibGlowRef.current,
@@ -73,11 +73,11 @@ export default function FountainPenScrollRig() {
             opacity: 0.95,
             scale: 1.15,
             transformOrigin: 'center center',
-            duration: 0.25,
+            duration: 0.3,
           },
-          0.16
+          0.15
         )
-        // Stage 2 -> 3 (35% - 68%): Disassemble barrel & reveal converter
+        // Stage 2 -> 3 (42% - 90%): Disassemble barrel & reveal converter, staying open at the bottom
         .to(
           barrelRef.current,
           {
@@ -85,9 +85,9 @@ export default function FountainPenScrollRig() {
             rotate: 2,
             transformOrigin: 'center top',
             ease: 'power2.inOut',
-            duration: 0.32,
+            duration: 0.42,
           },
-          0.36
+          0.42
         )
         .to(
           converterRef.current,
@@ -95,37 +95,9 @@ export default function FountainPenScrollRig() {
             y: 44,
             opacity: 1,
             ease: 'power2.out',
-            duration: 0.28,
+            duration: 0.36,
           },
-          0.42
-        )
-        // Stage 3 -> 4 (75% - 100%): Graceful partial re-engagement, nib still proud
-        .to(
-          converterRef.current,
-          {
-            y: 0,
-            opacity: 0.35,
-            duration: 0.2,
-          },
-          0.78
-        )
-        .to(
-          barrelRef.current,
-          {
-            y: 0,
-            rotate: 0,
-            duration: 0.22,
-          },
-          0.8
-        )
-        .to(
-          capRef.current,
-          {
-            y: -92,
-            rotate: 0,
-            duration: 0.2,
-          },
-          0.82
+          0.48
         );
     }, containerRef);
 
