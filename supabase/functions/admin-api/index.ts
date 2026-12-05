@@ -135,6 +135,7 @@ Deno.serve(async (req) => {
         if (!fileName || !base64) {
           return jsonRes({ error: 'Archivo inválido.' }, 400);
         }
+        await supabase.storage.createBucket('pen-media', { public: true }).catch(() => {});
         const safeName = `${Date.now()}-${String(fileName).replace(/[^a-zA-Z0-9._-]/g, '_')}`;
         const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
 
