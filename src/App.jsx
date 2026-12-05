@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ShoppingBag,
   Instagram,
+  Droplets,
 } from 'lucide-react';
 import pensData from './data/pens.json';
 import FountainPenScrollRig from './components/FountainPenScrollRig';
@@ -460,17 +461,32 @@ export default function App() {
                     para que sepas que tu pluma va funcionando de manera ideal.
                   </p>
 
-                  <div className="mt-8 max-w-xl">
-                    <div className="rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/50 p-5">
-                      <SlidersHorizontal className="h-5 w-5 text-[#C59B43]" />
-                      <h3 className="mt-3 font-serif text-xl font-medium">
-                        Alineación de Gavilanes
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[#5C564D]">
-                        Se inspecciona cuidadosamente para que el raspado lateral
-                        sea lo más óptimo posible y que la pluma funcione de
-                        manera adecuada.
-                      </p>
+                  <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="flex items-start gap-3.5 rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/50 p-5">
+                      <SlidersHorizontal className="h-5 w-5 text-[#C59B43] shrink-0 mt-1" />
+                      <div>
+                        <h3 className="font-serif text-xl font-medium">
+                          Alineación de Gavilanes
+                        </h3>
+                        <p className="mt-1.5 text-sm text-[#5C564D]">
+                          Se inspecciona cuidadosamente para que el raspado
+                          lateral sea lo más óptimo posible y que la pluma
+                          funcione de manera adecuada.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3.5 rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/50 p-5">
+                      <Droplets className="h-5 w-5 text-[#C59B43] shrink-0 mt-1" />
+                      <div>
+                        <h3 className="font-serif text-xl font-medium">
+                          Lubricación de o-rings con silicona
+                        </h3>
+                        <p className="mt-1.5 text-sm text-[#5C564D]">
+                          Mantiene los sellos flexibles para evitar que se
+                          resequen, protege las roscas y previene filtraciones
+                          de tinta en el uso diario.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </section>
