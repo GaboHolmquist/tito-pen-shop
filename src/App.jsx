@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
   CheckCircle2,
   ShoppingBag,
+  Instagram,
 } from 'lucide-react';
 import pensData from './data/pens.json';
 import FountainPenScrollRig from './components/FountainPenScrollRig';
@@ -339,8 +340,21 @@ export default function App() {
               />
             ) : (
               <div>
+                {/* BOTÓN INSTAGRAM BAJO CARRUSEL */}
+                <div className="pt-8 pb-2 flex justify-start">
+                  <a
+                    href="https://www.instagram.com/penstore.cl/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 rounded-full border border-[#141311]/15 bg-[#EDE6D8]/80 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#141311] transition-colors hover:bg-[#141311] hover:text-[#F6F2EA]"
+                  >
+                    <Instagram className="h-4 w-4 text-[#C59B43]" />
+                    Síguenos en Instagram
+                  </a>
+                </div>
+
                 {/* COLECCIÓN PRINCIPAL */}
-                <section id="coleccion" className="py-20 border-b border-[#141311]/10">
+                <section id="coleccion" className="py-16 sm:py-20 border-b border-[#141311]/10">
                   <div className="mb-10">
                     <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C59B43]">
                       01
@@ -446,7 +460,7 @@ export default function App() {
                     para que sepas que tu pluma va funcionando de manera ideal.
                   </p>
 
-                  <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="mt-8 max-w-xl">
                     <div className="rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/50 p-5">
                       <SlidersHorizontal className="h-5 w-5 text-[#C59B43]" />
                       <h3 className="mt-3 font-serif text-xl font-medium">
@@ -456,16 +470,6 @@ export default function App() {
                         Se inspecciona cuidadosamente para que el raspado lateral
                         sea lo más óptimo posible y que la pluma funcione de
                         manera adecuada.
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/50 p-5">
-                      <CheckCircle2 className="h-5 w-5 text-[#C59B43]" />
-                      <h3 className="mt-3 font-serif text-xl font-medium">
-                        Listas para Kori Films Control
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[#5C564D]">
-                        Catálogo estructurado en JSON para conectarse directamente
-                        al panel de inventario en korifilms.cl.
                       </p>
                     </div>
                   </div>
@@ -582,9 +586,15 @@ export default function App() {
                 Ecosistema Kori · Integración futura con Kori Films Control (korifilms.cl)
               </p>
             </div>
-            <p className="font-mono text-xs text-[#8C8478]">
-              Entorno Local · Sin despliegue público aún
-            </p>
+            <a
+              href="https://www.instagram.com/penstore.cl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/20 bg-[#1D1B18] px-4 py-2 text-xs font-medium text-[#F6F2EA] transition-colors hover:border-[#E2BE6B] hover:bg-[#E2BE6B] hover:text-[#141311]"
+            >
+              <Instagram className="h-3.5 w-3.5 text-[#E2BE6B] transition-colors group-hover:text-[#141311]" />
+              Síguenos en Instagram
+            </a>
           </div>
         </div>
       </footer>
