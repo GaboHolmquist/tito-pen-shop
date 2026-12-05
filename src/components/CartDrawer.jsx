@@ -155,7 +155,7 @@ export default function CartDrawer({
   };
 
   const whatsappOrderText = encodeURIComponent(
-    `Hola Tito Pen Shop, quiero realizar el siguiente pedido:\n${items
+    `Hola Tito Penstore.cl, quiero realizar el siguiente pedido:\n${items
       .map(
         (i) =>
           `• ${i.qty}x ${i.brand} ${i.model} (${i.edition}) · Plumín ${i.nib} — ${formatCLP(
