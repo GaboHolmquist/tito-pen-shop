@@ -440,11 +440,10 @@ export default function App() {
                     Cada plumín pasa por lupa antes de salir.
                   </h2>
                   <p className="mt-4 text-base leading-relaxed text-[#5C564D] max-w-xl">
-                    Al desplazarte por esta página, la pluma de la derecha muestra
-                    su arquitectura completa: capuchón roscado, plumín dorado,
-                    alimentador de ebonita y convertidor de pistón. Todas nuestras
-                    piezas se prueban con tinta de archivo para asegurar flujo
-                    continuo desde el primer trazo.
+                    En Penstore.cl nos preocupamos de que todas las plumas, así
+                    sean nuevas, escriban como es debido, así que todas las plumas
+                    son probadas y se entregan con un pequeño test de escritura
+                    para que sepas que tu pluma va funcionando de manera ideal.
                   </p>
 
                   <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
