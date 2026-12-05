@@ -36,6 +36,7 @@ const fadeUp = {
 };
 
 export default function App() {
+  const [pens, setPens] = useState(pensData);
   const [selectedPen, setSelectedPen] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState(() => {
@@ -132,7 +133,55 @@ export default function App() {
     }
   };
 
-  const activePens = pensData.filter((p) => p.active);
+  useEffect(() => {
+    const supabaseKey =
+      import.meta.env.VITE_SUPABASE_ANON_KEY ||
+      'sb_publishable_9J_U24EBb7isw_sxnSN0bw_PWuGJ1Fe';
+    const restUrl =
+      'https://quhgugcxkqrcoqnocdzm.supabase.co/rest/v1/pens?active=eq.true&order=featured.desc,created_at.asc';
+
+    fetch(restUrl, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rows) => {
+        if (!Array.isArray(rows) || rows.length === 0) return;
+        const mapped = rows.map((r) => ({
+          id: r.id,
+          slug: r.slug,
+          category: r.category,
+          condition: r.condition,
+          conditionLabel: r.condition_label,
+          brand: r.brand,
+          model: r.model,
+          edition: r.edition,
+          color: r.color,
+          priceCLP: r.price_clp,
+          stock: r.stock,
+          nibSizes: Array.isArray(r.nib_sizes) ? r.nib_sizes : ['F'],
+          defaultNib: r.default_nib || 'F',
+          fillingSystem: r.filling_system,
+          material: r.material,
+          weightGrams: r.weight_grams,
+          year: r.year,
+          image: r.image_url,
+          videoUrl: r.video_url || undefined,
+          featured: r.featured,
+          active: r.active,
+          tagline: r.tagline,
+          description: r.description,
+        }));
+        setPens(mapped);
+      })
+      .catch(() => {
+        // Keep bundled pensData fallback silently
+      });
+  }, []);
+
+  const activePens = pens.filter((p) => p.active);
   const collectionPens = activePens.filter((p) => p.category === 'collection');
   const vintagePens = activePens.filter((p) => p.category === 'vintage');
 
