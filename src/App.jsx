@@ -453,8 +453,9 @@ export default function App() {
                         Alineación de Gavilanes
                       </h3>
                       <p className="mt-1.5 text-sm text-[#5C564D]">
-                        Inspección con lupa 10x para eliminar raspado lateral y
-                        optimizar el flujo capilar.
+                        Se inspecciona cuidadosamente para que el raspado lateral
+                        sea lo más óptimo posible y que la pluma funcione de
+                        manera adecuada.
                       </p>
                     </div>
                     <div className="rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/50 p-5">
