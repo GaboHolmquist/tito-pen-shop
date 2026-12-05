@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -28,11 +28,20 @@ const CONDITION_OPTIONS = [
   { id: 'used', label: 'Usado / Vintage' },
 ];
 
-export default function CatalogPage({ pens, onSelectPen, onBackHome }) {
-  const [conditionFilter, setConditionFilter] = useState('all');
+export default function CatalogPage({
+  pens,
+  onSelectPen,
+  onBackHome,
+  initialCondition = 'all',
+}) {
+  const [conditionFilter, setConditionFilter] = useState(initialCondition);
   const [colorFilter, setColorFilter] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
+
+  useEffect(() => {
+    setConditionFilter(initialCondition);
+  }, [initialCondition]);
 
   const availableColors = useMemo(() => {
     const unique = Array.from(new Set(pens.map((p) => p.color).filter(Boolean)));

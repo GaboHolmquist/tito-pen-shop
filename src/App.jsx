@@ -50,6 +50,7 @@ export default function App() {
   const [view, setView] = useState(() =>
     window.location.hash === '#productos' ? 'catalog' : 'home'
   );
+  const [catalogCondition, setCatalogCondition] = useState('all');
   const [paymentStatus, setPaymentStatus] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get('pago');
@@ -119,7 +120,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const openCatalog = () => {
+  const openCatalog = (condition = 'all') => {
+    setCatalogCondition(typeof condition === 'string' ? condition : 'all');
     window.location.hash = 'productos';
     setView('catalog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -333,6 +335,7 @@ export default function App() {
                 pens={activePens}
                 onSelectPen={setSelectedPen}
                 onBackHome={() => openHome()}
+                initialCondition={catalogCondition}
               />
             ) : (
               <div>
@@ -545,6 +548,17 @@ export default function App() {
                       </div>
                     </motion.article>
                   ))}
+                </div>
+
+                <div className="mt-8 flex justify-start">
+                  <button
+                    type="button"
+                    onClick={() => openCatalog('used')}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/25 bg-[#1D1B18] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F6F2EA] transition-colors hover:bg-[#E2BE6B] hover:text-[#141311] hover:border-[#E2BE6B] cursor-pointer"
+                  >
+                    Ver más
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
             </div>
