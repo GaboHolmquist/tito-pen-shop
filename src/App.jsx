@@ -347,9 +347,9 @@ export default function App() {
                     href="https://www.instagram.com/penstore.cl/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-full border border-[#141311]/15 bg-[#EDE6D8]/80 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#141311] transition-colors hover:bg-[#141311] hover:text-[#F6F2EA]"
+                    className="inline-flex items-center gap-3 rounded-full border border-[#B4538A]/25 bg-gradient-to-r from-[#F9EDF2] via-[#F6ECF5] to-[#F2ECFA] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[#2D1B28] shadow-xs transition-all hover:border-[#B4538A]/50 hover:from-[#F4DCE7] hover:via-[#EEDBF0] hover:to-[#E8DBF6]"
                   >
-                    <Instagram className="h-4 w-4 text-[#C59B43]" />
+                    <Instagram className="h-[18px] w-[18px] text-[#B4538A]" />
                     Síguenos en Instagram
                   </a>
                 </div>
@@ -614,9 +614,9 @@ export default function App() {
               href="https://www.instagram.com/penstore.cl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/20 bg-[#1D1B18] px-4 py-2 text-xs font-medium text-[#F6F2EA] transition-colors hover:border-[#E2BE6B] hover:bg-[#E2BE6B] hover:text-[#141311]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#D98CB8]/25 bg-gradient-to-r from-[#261B22] via-[#241B26] to-[#201B29] px-5 py-2.5 text-[13px] font-medium text-[#F6F2EA] transition-all hover:border-[#D98CB8]/55 hover:from-[#33212C] hover:via-[#2F2132] hover:to-[#292136]"
             >
-              <Instagram className="h-3.5 w-3.5 text-[#E2BE6B] transition-colors group-hover:text-[#141311]" />
+              <Instagram className="h-4 w-4 text-[#D98CB8]" />
               Síguenos en Instagram
             </a>
           </div>
