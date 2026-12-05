@@ -599,7 +599,15 @@ export default function App() {
             <div>
               <p className="font-serif text-xl text-[#F6F2EA]">TITO PENSTORE.CL</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">
-                Ecosistema Kori · Integración futura con Kori Films Control (korifilms.cl)
+                Página creada por{' '}
+                <a
+                  href="https://www.instagram.com/kori.films/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#E2BE6B] underline decoration-[#E2BE6B]/40 underline-offset-4 transition-colors hover:text-[#F6F2EA]"
+                >
+                  KORI.FILMS
+                </a>
               </p>
             </div>
             <a
