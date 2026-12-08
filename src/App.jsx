@@ -39,7 +39,11 @@ const fadeUp = {
 
 export default function App() {
   const [pens, setPens] = useState(pensData);
-  const [selectedPen, setSelectedPen] = useState(null);
+  const [selectedPen, setSelectedPen] = useState(() => {
+    const param = new URLSearchParams(window.location.search).get('producto');
+    if (!param) return null;
+    return pensData.find((p) => p.slug === param || p.id === param) || null;
+  });
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState(() => {
     try {
@@ -57,6 +61,16 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     return params.get('pago');
   });
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selectedPen) {
+      url.searchParams.set('producto', selectedPen.slug || selectedPen.id);
+    } else {
+      url.searchParams.delete('producto');
+    }
+    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+  }, [selectedPen]);
 
   useEffect(() => {
     if (paymentStatus === 'exitoso') {
@@ -179,6 +193,11 @@ export default function App() {
           description: r.description,
         }));
         setPens(mapped);
+        const param = new URLSearchParams(window.location.search).get('producto');
+        if (param) {
+          const fresh = mapped.find((p) => p.slug === param || p.id === param);
+          if (fresh) setSelectedPen(fresh);
+        }
       })
       .catch(() => {
         // Keep bundled pensData fallback silently

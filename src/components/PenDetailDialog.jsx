@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, Feather, Droplets, Scale, Calendar, ShoppingBag, Check } from 'lucide-react';
+import {
+  X,
+  Feather,
+  Droplets,
+  Scale,
+  Calendar,
+  ShoppingBag,
+  Check,
+  Share2,
+  Link2,
+  MessageCircle,
+} from 'lucide-react';
 
 function formatCLP(amount) {
   return new Intl.NumberFormat('es-CL', {
@@ -13,6 +24,8 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
   const dialogRef = useRef(null);
   const [selectedNib, setSelectedNib] = useState(pen?.defaultNib || 'F');
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [copiedFeedback, setCopiedFeedback] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -21,6 +34,8 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
     if (pen) {
       setSelectedNib(pen.defaultNib || pen.nibSizes?.[0] || 'F');
       setAddedFeedback(false);
+      setShareOpen(false);
+      setCopiedFeedback(false);
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -42,7 +57,33 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
     let pressedOutside = false;
     const isOutside = (e) => {
       const rect = dialog.getBoundingClientRect();
-      return (
+      const shareUrl = pen
+    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
+    : '';
+
+  const handleCopyLink = async () => {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopiedFeedback(true);
+    setTimeout(() => setCopiedFeedback(false), 2000);
+  };
+
+  const whatsappUrl = pen
+    ? `https://wa.me/?text=${encodeURIComponent(
+        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
+      )}`
+    : '#';
+
+  return (
         e.clientX < rect.left ||
         e.clientX > rect.right ||
         e.clientY < rect.top ||
@@ -62,7 +103,33 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
     dialog.addEventListener('close', handleClose);
     dialog.addEventListener('pointerdown', onPointerDown);
     dialog.addEventListener('pointerup', onPointerUp);
-    return () => {
+    const shareUrl = pen
+    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
+    : '';
+
+  const handleCopyLink = async () => {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopiedFeedback(true);
+    setTimeout(() => setCopiedFeedback(false), 2000);
+  };
+
+  const whatsappUrl = pen
+    ? `https://wa.me/?text=${encodeURIComponent(
+        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
+      )}`
+    : '#';
+
+  return () => {
       dialog.removeEventListener('close', handleClose);
       dialog.removeEventListener('pointerdown', onPointerDown);
       dialog.removeEventListener('pointerup', onPointerUp);
@@ -78,6 +145,32 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
       dialogRef.current?.close();
     }, 650);
   };
+
+  const shareUrl = pen
+    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
+    : '';
+
+  const handleCopyLink = async () => {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopiedFeedback(true);
+    setTimeout(() => setCopiedFeedback(false), 2000);
+  };
+
+  const whatsappUrl = pen
+    ? `https://wa.me/?text=${encodeURIComponent(
+        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
+      )}`
+    : '#';
 
   return (
     <dialog
@@ -151,7 +244,33 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
                 <div className="flex flex-wrap gap-2">
                   {pen.nibSizes.map((nib) => {
                     const active = selectedNib === nib;
-                    return (
+                    const shareUrl = pen
+    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
+    : '';
+
+  const handleCopyLink = async () => {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+    }
+    setCopiedFeedback(true);
+    setTimeout(() => setCopiedFeedback(false), 2000);
+  };
+
+  const whatsappUrl = pen
+    ? `https://wa.me/?text=${encodeURIComponent(
+        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
+      )}`
+    : '#';
+
+  return (
                       <button
                         key={nib}
                         type="button"
@@ -202,12 +321,12 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
               </dl>
             </div>
 
-            {/* Footer Add to Cart CTA */}
-            <div className="flex items-center gap-3 pt-1">
+            {/* Footer Add to Cart + Share CTAs */}
+            <div className="flex flex-col gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleAddClick}
-                className={`flex-1 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors cursor-pointer ${
+                className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors cursor-pointer ${
                   addedFeedback
                     ? 'bg-[#C59B43] text-[#141311]'
                     : 'bg-[#141311] text-[#F6F2EA] hover:bg-[#6B242B]'
@@ -225,6 +344,51 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
                   </>
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => setShareOpen((prev) => !prev)}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#141311]/20 bg-transparent px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#141311] transition-colors hover:bg-[#EDE6D8] cursor-pointer"
+              >
+                <Share2 className="h-3.5 w-3.5 text-[#C59B43]" />
+                Compartir
+              </button>
+
+              {shareOpen && (
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                      copiedFeedback
+                        ? 'border-[#C59B43] bg-[#C59B43]/15 text-[#141311]'
+                        : 'border-[#141311]/15 bg-[#EDE6D8]/70 text-[#141311] hover:bg-[#EDE6D8]'
+                    }`}
+                  >
+                    {copiedFeedback ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#C59B43]" />
+                        ¡Link copiado!
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="h-3.5 w-3.5 text-[#5C564D]" />
+                        Copiar link
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1F6B43]/25 bg-[#E6F4EC] px-3.5 py-2 text-xs font-medium text-[#154D2F] transition-colors hover:bg-[#D5ECDF]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    WhatsApp
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </>
