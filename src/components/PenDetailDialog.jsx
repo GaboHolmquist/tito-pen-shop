@@ -136,8 +136,10 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
     };
   }, [onClose]);
 
+  const isOutOfStock = (pen?.stock ?? 0) <= 0;
+
   const handleAddClick = () => {
-    if (!pen || !onAddToCart) return;
+    if (!pen || !onAddToCart || isOutOfStock) return;
     onAddToCart(pen, selectedNib);
     setAddedFeedback(true);
     setTimeout(() => {
@@ -191,6 +193,11 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
             <span className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-[#141311]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA]">
               {pen.conditionLabel}
             </span>
+            {isOutOfStock && (
+              <span className="absolute top-3 right-3 sm:top-4 sm:right-4 rounded-full bg-[#6B242B] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6F2EA]">
+                Agotado
+              </span>
+            )}
           </div>
 
           {/* Right Details */}
@@ -227,9 +234,15 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
                 <span className="font-mono text-xl sm:text-2xl font-medium text-[#141311]">
                   {formatCLP(pen.priceCLP)}
                 </span>
-                <span className="font-mono text-xs text-[#5C564D]">
-                  · {pen.stock} {pen.stock === 1 ? 'unidad disponible' : 'unidades disponibles'}
-                </span>
+                {isOutOfStock ? (
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#6B242B]">
+                    · Agotado
+                  </span>
+                ) : (
+                  <span className="font-mono text-xs text-[#5C564D]">
+                    · {pen.stock} {pen.stock === 1 ? 'unidad disponible' : 'unidades disponibles'}
+                  </span>
+                )}
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-[#5C564D]">
@@ -325,14 +338,19 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
             <div className="flex flex-col gap-2.5 pt-1">
               <button
                 type="button"
+                disabled={isOutOfStock}
                 onClick={handleAddClick}
-                className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors cursor-pointer ${
-                  addedFeedback
-                    ? 'bg-[#C59B43] text-[#141311]'
-                    : 'bg-[#141311] text-[#F6F2EA] hover:bg-[#6B242B]'
+                className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors ${
+                  isOutOfStock
+                    ? 'bg-[#141311]/15 text-[#5C564D] cursor-not-allowed'
+                    : addedFeedback
+                      ? 'bg-[#C59B43] text-[#141311] cursor-pointer'
+                      : 'bg-[#141311] text-[#F6F2EA] hover:bg-[#6B242B] cursor-pointer'
                 }`}
               >
-                {addedFeedback ? (
+                {isOutOfStock ? (
+                  'Agotado'
+                ) : addedFeedback ? (
                   <>
                     <Check className="h-4 w-4" />
                     Agregado al carrito

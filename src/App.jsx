@@ -87,11 +87,14 @@ export default function App() {
   }, [cartItems]);
 
   const addToCart = (pen, nib) => {
+    if ((pen?.stock ?? 0) <= 0) return;
     setCartItems((prev) => {
       const existing = prev.find((i) => i.id === pen.id && i.nib === nib);
       if (existing) {
         return prev.map((i) =>
-          i.id === pen.id && i.nib === nib ? { ...i, qty: i.qty + 1 } : i
+          i.id === pen.id && i.nib === nib
+            ? { ...i, qty: Math.min(i.qty + 1, pen.stock) }
+            : i
         );
       }
       return [
@@ -445,9 +448,15 @@ export default function App() {
                           <span className="font-mono text-sm sm:text-base font-medium text-[#141311]">
                             {formatCLP(pen.priceCLP)}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#6B242B] opacity-80 group-hover:opacity-100">
-                            Detalle <ArrowUpRight className="h-3.5 w-3.5" />
-                          </span>
+                          {(pen.stock ?? 0) <= 0 ? (
+                            <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#6B242B]">
+                              Agotado
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#6B242B] opacity-80 group-hover:opacity-100">
+                              Detalle <ArrowUpRight className="h-3.5 w-3.5" />
+                            </span>
+                          )}
                         </div>
                       </motion.article>
                     ))}
@@ -578,7 +587,13 @@ export default function App() {
                         </p>
                         <div className="mt-6 flex items-center justify-between border-t border-[#F6F2EA]/10 pt-4">
                           <span className="font-mono text-xs text-[#B8B0A2]">
-                            Pieza única · Stock {pen.stock}
+                            {(pen.stock ?? 0) <= 0 ? (
+                              <span className="font-semibold uppercase tracking-wider text-[#E07A82]">
+                                Agotado
+                              </span>
+                            ) : (
+                              `Pieza única · Stock ${pen.stock}`
+                            )}
                           </span>
                           <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#E2BE6B]">
                             Inspeccionar pieza <ArrowUpRight className="h-4 w-4" />

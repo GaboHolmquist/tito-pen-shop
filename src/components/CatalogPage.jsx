@@ -278,6 +278,11 @@ export default function CatalogPage({
                   >
                     {pen.condition === 'new' ? 'Nuevo' : pen.conditionLabel}
                   </span>
+                  {(pen.stock ?? 0) <= 0 && (
+                    <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 rounded-full bg-[#6B242B] px-2.5 py-0.5 font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F6F2EA]">
+                      Agotado
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
@@ -292,13 +297,23 @@ export default function CatalogPage({
                       >
                         {pen.color}
                       </span>
-                      <span
-                        className={`font-mono text-[10px] ${
-                          isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
-                        }`}
-                      >
-                        Stock: {pen.stock}
-                      </span>
+                      {(pen.stock ?? 0) <= 0 ? (
+                        <span
+                          className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                            isVintageOrUsed ? 'text-[#E07A82]' : 'text-[#6B242B]'
+                          }`}
+                        >
+                          Agotado
+                        </span>
+                      ) : (
+                        <span
+                          className={`font-mono text-[10px] ${
+                            isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
+                          }`}
+                        >
+                          Stock: {pen.stock}
+                        </span>
+                      )}
                     </div>
 
                     <h2
