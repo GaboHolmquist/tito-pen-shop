@@ -20,9 +20,25 @@ function formatCLP(amount) {
 }
 
 const SHIPPING_OPTIONS = [
-  'Envío por pagar (Bluexpress / Starken)',
-  'Envío a domicilio Chilexpress',
-  'Retiro en taller (Santiago)',
+  {
+    id: 'santiago-privado',
+    label: 'Envío Santiago · Paquetería privada ($3.500)',
+    cost: 3500,
+    description:
+      'Llega en 1 a 2 días hábiles. Si compras antes del mediodía, hay más posibilidades de que llegue el mismo día.',
+  },
+  {
+    id: 'regiones-por-pagar',
+    label: 'Envío a Regiones · Por pagar (Starken / Chilexpress)',
+    cost: 0,
+    description: 'Pagas el costo del despacho al recibir o al retirar en sucursal.',
+  },
+  {
+    id: 'retiro-metro-ecuador',
+    label: 'Retiro en Metro Ecuador (Gratis, previa coordinación)',
+    cost: 0,
+    description: 'Entrega presencial gratuita en Metro Ecuador, previa coordinación.',
+  },
 ];
 
 export default function CartDrawer({
@@ -37,14 +53,16 @@ export default function CartDrawer({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [shippingMethod, setShippingMethod] = useState(SHIPPING_OPTIONS[0]);
+  const [shippingMethod, setShippingMethod] = useState(SHIPPING_OPTIONS[0].label);
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
   const [notes, setNotes] = useState('');
   const [loadingPay, setLoadingPay] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const isPickup = shippingMethod.toLowerCase().includes('retiro');
+  const selectedShipping =
+    SHIPPING_OPTIONS.find((o) => o.label === shippingMethod) || SHIPPING_OPTIONS[0];
+  const isPickup = selectedShipping.id === 'retiro-metro-ecuador';
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -94,7 +112,9 @@ export default function CartDrawer({
     };
   }, [onClose]);
 
-  const total = items.reduce((sum, item) => sum + item.priceCLP * item.qty, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.priceCLP * item.qty, 0);
+  const shippingCost = selectedShipping.cost;
+  const total = subtotal + shippingCost;
 
   const handleMercadoPagoCheckout = async (e) => {
     e.preventDefault();
@@ -162,7 +182,11 @@ export default function CartDrawer({
             i.priceCLP * i.qty
           )}`
       )
-      .join('\n')}\n\nTotal: ${formatCLP(total)}\nNombre: ${
+      .join('\n')}\n\n${
+      shippingCost > 0
+        ? `Subtotal: ${formatCLP(subtotal)}\nEnvío: ${formatCLP(shippingCost)}\n`
+        : ''
+    }Total: ${formatCLP(total)}\nNombre: ${
       name || '-'
     }\nTeléfono: ${phone || '-'}\nEmail: ${email || '-'}\nEnvío: ${shippingMethod}${
       isPickup ? '' : `\nDirección: ${address || '-'}, ${city || '-'}`
@@ -332,11 +356,14 @@ export default function CartDrawer({
                   className="w-full rounded-lg border border-[#141311]/15 bg-white/75 px-3 py-2 text-xs text-[#141311] focus:border-[#C59B43] focus:outline-none"
                 >
                   {SHIPPING_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
+                    <option key={opt.id} value={opt.label}>
+                      {opt.label}
                     </option>
                   ))}
                 </select>
+                <p className="mt-1.5 text-[11px] leading-snug text-[#5C564D]">
+                  {selectedShipping.description}
+                </p>
               </div>
 
               {!isPickup && (
@@ -384,9 +411,21 @@ export default function CartDrawer({
       {/* Footer Totals & Mercado Pago Checkout */}
       {items.length > 0 && (
         <div className="border-t border-[#141311]/10 bg-[#EDE6D8]/75 px-5 sm:px-6 py-4 space-y-2.5">
+          {shippingCost > 0 && (
+            <div className="space-y-1 text-xs text-[#5C564D]">
+              <div className="flex items-center justify-between">
+                <span>Productos</span>
+                <span className="font-mono">{formatCLP(subtotal)}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span>Envío Santiago (paquetería privada)</span>
+                <span className="font-mono">{formatCLP(shippingCost)}</span>
+              </div>
+            </div>
+          )}
           <div className="flex items-baseline justify-between">
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#5C564D]">
-              Total productos
+              Total a pagar
             </span>
             <span className="font-mono text-xl font-medium text-[#141311]">
               {formatCLP(total)}

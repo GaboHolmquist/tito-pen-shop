@@ -162,6 +162,22 @@ Deno.serve(async (req) => {
       }
     }
 
+    const isSantiagoPrivate =
+      cleanShipping.toLowerCase().includes('paquetería privada') ||
+      cleanShipping.includes('3.500');
+    const shippingCost = isSantiagoPrivate ? 3500 : 0;
+
+    if (shippingCost > 0) {
+      totalCLP += shippingCost;
+      mpItems.push({
+        id: 'envio-santiago-privado',
+        title: 'Envío Santiago · Paquetería privada (1 a 2 días hábiles)',
+        quantity: 1,
+        unit_price: shippingCost,
+        currency_id: 'CLP',
+      });
+    }
+
     const baseUrl = Deno.env.get('BASE_URL') || req.headers.get('origin') || 'https://titopenshop.cl';
     const externalRef = `TITO-${Date.now()}`;
     const webhookUrl = `${supabaseUrl}/functions/v1/payment-webhook`;
@@ -196,7 +212,7 @@ Deno.serve(async (req) => {
           customer_phone: cleanPhone,
           customer_email: cleanEmail,
           shipping_method: cleanShipping,
-          shipping_address: isPickup ? 'Retiro en taller' : cleanAddress,
+          shipping_address: isPickup ? 'Retiro en Metro Ecuador (previa coordinación)' : cleanAddress,
           shipping_city: isPickup ? 'Santiago' : cleanCity,
           notes: cleanNotes,
         },
@@ -230,7 +246,7 @@ Deno.serve(async (req) => {
       customer_phone: cleanPhone,
       customer_email: cleanEmail,
       shipping_method: cleanShipping,
-      shipping_address: isPickup ? 'Retiro en taller' : cleanAddress,
+      shipping_address: isPickup ? 'Retiro en Metro Ecuador (previa coordinación)' : cleanAddress,
       shipping_city: isPickup ? 'Santiago' : cleanCity,
       notes: cleanNotes,
       items: orderItems,
