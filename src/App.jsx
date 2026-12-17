@@ -247,6 +247,9 @@ export default function App() {
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C59B43]/50 bg-[#141311] text-[#E2BE6B] transition-transform duration-300 group-hover:rotate-12">
               <Feather className="h-4 w-4" />
             </span>
+            <span className="font-serif text-xl font-semibold tracking-wide text-[#141311]">
+              PENSTORE.CL
+            </span>
           </a>
 
           <nav
