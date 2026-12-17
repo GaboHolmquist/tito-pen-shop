@@ -10,6 +10,8 @@ import {
   Share2,
   Link2,
   MessageCircle,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 function formatCLP(amount) {
@@ -31,6 +33,7 @@ export default function PenDetailDialog({
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   const isD1 = pen?.nibPool === 'repuesto-d1';
 
@@ -63,13 +66,27 @@ export default function PenDetailDialog({
             const row = nibInventory.find(
               (r) => r.group_key === pen.nibPool && r.nib_size === n
             );
-            return (row ? row.stock : 0) > 0;
+            const images = (() => {
+    if (!pen) return [];
+    const list = Array.isArray(pen.galleryImages)
+      ? pen.galleryImages.filter(Boolean)
+      : [];
+    if (pen.image && !list.includes(pen.image)) {
+      return [pen.image, ...list];
+    }
+    return list;
+  })();
+
+  const currentImage = images[activeImageIdx] || images[0] || pen?.image || '';
+
+  return (row ? row.stock : 0) > 0;
           }) || preferred
         : preferred;
       setSelectedNib(firstAvailable);
       setAddedFeedback(false);
       setShareOpen(false);
       setCopiedFeedback(false);
+      setActiveImageIdx(0);
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -91,33 +108,7 @@ export default function PenDetailDialog({
     let pressedOutside = false;
     const isOutside = (e) => {
       const rect = dialog.getBoundingClientRect();
-      const shareUrl = pen
-    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
-    : '';
-
-  const handleCopyLink = async () => {
-    if (!shareUrl) return;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch {
-      const input = document.createElement('input');
-      input.value = shareUrl;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-    }
-    setCopiedFeedback(true);
-    setTimeout(() => setCopiedFeedback(false), 2000);
-  };
-
-  const whatsappUrl = pen
-    ? `https://wa.me/?text=${encodeURIComponent(
-        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
-      )}`
-    : '#';
-
-  return (
+      return (
         e.clientX < rect.left ||
         e.clientX > rect.right ||
         e.clientY < rect.top ||
@@ -137,7 +128,20 @@ export default function PenDetailDialog({
     dialog.addEventListener('close', handleClose);
     dialog.addEventListener('pointerdown', onPointerDown);
     dialog.addEventListener('pointerup', onPointerUp);
-    return () => {
+    const images = (() => {
+    if (!pen) return [];
+    const list = Array.isArray(pen.galleryImages)
+      ? pen.galleryImages.filter(Boolean)
+      : [];
+    if (pen.image && !list.includes(pen.image)) {
+      return [pen.image, ...list];
+    }
+    return list;
+  })();
+
+  const currentImage = images[activeImageIdx] || images[0] || pen?.image || '';
+
+  return () => {
       dialog.removeEventListener('close', handleClose);
       dialog.removeEventListener('pointerdown', onPointerDown);
       dialog.removeEventListener('pointerup', onPointerUp);
@@ -187,6 +191,19 @@ export default function PenDetailDialog({
       )}`
     : '#';
 
+  const images = (() => {
+    if (!pen) return [];
+    const list = Array.isArray(pen.galleryImages)
+      ? pen.galleryImages.filter(Boolean)
+      : [];
+    if (pen.image && !list.includes(pen.image)) {
+      return [pen.image, ...list];
+    }
+    return list;
+  })();
+
+  const currentImage = images[activeImageIdx] || images[0] || pen?.image || '';
+
   return (
     <dialog
       ref={dialogRef}
@@ -196,22 +213,80 @@ export default function PenDetailDialog({
     >
       {pen && (
         <>
-          {/* Left Image */}
-          <div className="md:col-span-5 bg-[#EDE6D8] relative aspect-[3/4] max-h-[420px] md:max-h-none md:min-h-[440px] flex items-center justify-center p-4 sm:p-5">
-            {pen.image ? (
-              <img
-                src={pen.image}
-                alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-                className="w-full h-full max-h-[400px] object-contain drop-shadow-xl"
-              />
-            ) : (
-              <div className="flex flex-col items-center gap-2 text-[#5C564D]/75">
-                <Feather className="h-10 w-10 text-[#C59B43]" />
-                <span className="font-mono text-xs uppercase tracking-[0.18em]">
-                  Foto próximamente
-                </span>
+          {/* Left Image Gallery */}
+          <div className="md:col-span-5 bg-[#EDE6D8] relative flex flex-col justify-between p-4 sm:p-5">
+            <div className="relative aspect-[3/4] max-h-[380px] md:max-h-[420px] w-full flex items-center justify-center overflow-hidden rounded-xl">
+              {currentImage ? (
+                <img
+                  src={currentImage}
+                  alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
+                  className="w-full h-full object-contain drop-shadow-xl"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-2 text-[#5C564D]/75">
+                  <Feather className="h-10 w-10 text-[#C59B43]" />
+                  <span className="font-mono text-xs uppercase tracking-[0.18em]">
+                    Foto próximamente
+                  </span>
+                </div>
+              )}
+
+              {images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImageIdx((i) => (i - 1 + images.length) % images.length)
+                    }
+                    aria-label="Foto anterior"
+                    className="absolute left-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#141311]/70 p-1.5 text-[#F6F2EA] transition-colors hover:bg-[#141311] cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImageIdx((i) => (i + 1) % images.length)
+                    }
+                    aria-label="Siguiente foto"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#141311]/70 p-1.5 text-[#F6F2EA] transition-colors hover:bg-[#141311] cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                  <span className="absolute bottom-2 right-2 rounded-full bg-[#141311]/75 px-2.5 py-0.5 font-mono text-[10px] text-[#F6F2EA]">
+                    {activeImageIdx + 1} / {images.length}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {images.length > 1 && (
+              <div className="mt-3 flex items-center justify-center gap-2 overflow-x-auto pb-1">
+                {images.map((imgUrl, idx) => {
+                  const isActive = idx === activeImageIdx;
+                  return (
+                    <button
+                      key={`${imgUrl}-${idx}`}
+                      type="button"
+                      onClick={() => setActiveImageIdx(idx)}
+                      aria-label={`Ver foto ${idx + 1}`}
+                      className={`h-14 w-11 shrink-0 overflow-hidden rounded-lg border transition-all cursor-pointer ${
+                        isActive
+                          ? 'border-[#141311] ring-2 ring-[#C59B43]'
+                          : 'border-[#141311]/15 opacity-65 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt={`${pen.brand} ${pen.model} miniatura ${idx + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
+
             <span className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-[#141311]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA]">
               {pen.conditionLabel}
             </span>
@@ -281,7 +356,20 @@ export default function PenDetailDialog({
                     const active = selectedNib === nib;
                     const nibStock = getNibStock(nib);
                     const disabled = Boolean(pen.nibPool) && nibStock <= 0;
-                    return (
+                    const images = (() => {
+    if (!pen) return [];
+    const list = Array.isArray(pen.galleryImages)
+      ? pen.galleryImages.filter(Boolean)
+      : [];
+    if (pen.image && !list.includes(pen.image)) {
+      return [pen.image, ...list];
+    }
+    return list;
+  })();
+
+  const currentImage = images[activeImageIdx] || images[0] || pen?.image || '';
+
+  return (
                       <button
                         key={nib}
                         type="button"

@@ -207,6 +207,11 @@ export default function App() {
           weightGrams: r.weight_grams,
           year: r.year,
           image: r.image_url,
+          galleryImages: Array.isArray(r.gallery_images)
+            ? r.gallery_images.filter(Boolean)
+            : r.image_url
+              ? [r.image_url]
+              : [],
           videoUrl: r.video_url || undefined,
           featured: r.featured,
           active: r.active,
