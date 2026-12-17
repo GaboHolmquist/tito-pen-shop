@@ -424,7 +424,7 @@ export default function App() {
                           0{index + 2}
                         </span>
 
-                        <div className="h-20 w-24 sm:h-24 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#EDE6D8] border border-[#141311]/10 flex items-center justify-center">
+                        <div className="h-24 w-[72px] sm:h-28 sm:w-[84px] shrink-0 overflow-hidden rounded-lg bg-[#EDE6D8] border border-[#141311]/10 flex items-center justify-center">
                           {pen.image ? (
                             <img
                               src={pen.image}
@@ -559,7 +559,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                   {vintagePens.map((pen, idx) => (
                     <motion.article
                       key={pen.id}
@@ -569,9 +569,9 @@ export default function App() {
                       custom={idx}
                       variants={fadeUp}
                       onClick={() => setSelectedPen(pen)}
-                      className="group cursor-pointer rounded-2xl border border-[#F6F2EA]/12 bg-[#1D1B18] overflow-hidden transition-all hover:border-[#C59B43]/60"
+                      className="group cursor-pointer rounded-2xl border border-[#F6F2EA]/12 bg-[#1D1B18] overflow-hidden transition-all hover:border-[#C59B43]/60 flex flex-col"
                     >
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#26231F] relative flex items-center justify-center">
+                      <div className="aspect-[3/4] w-full overflow-hidden bg-[#26231F] relative flex items-center justify-center">
                         {pen.image ? (
                           <img
                             src={pen.image}

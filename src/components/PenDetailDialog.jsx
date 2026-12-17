@@ -197,12 +197,12 @@ export default function PenDetailDialog({
       {pen && (
         <>
           {/* Left Image */}
-          <div className="md:col-span-6 bg-[#EDE6D8] relative h-48 sm:h-60 md:h-auto md:min-h-[420px] flex items-center justify-center p-4 sm:p-6">
+          <div className="md:col-span-5 bg-[#EDE6D8] relative aspect-[3/4] max-h-[420px] md:max-h-none md:min-h-[440px] flex items-center justify-center p-4 sm:p-5">
             {pen.image ? (
               <img
                 src={pen.image}
                 alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-                className="w-full h-full max-h-[360px] object-contain drop-shadow-xl"
+                className="w-full h-full max-h-[400px] object-contain drop-shadow-xl"
               />
             ) : (
               <div className="flex flex-col items-center gap-2 text-[#5C564D]/75">
@@ -223,7 +223,7 @@ export default function PenDetailDialog({
           </div>
 
           {/* Right Details */}
-          <div className="md:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
+          <div className="md:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>

@@ -245,7 +245,7 @@ export default function CatalogPage({
                 }`}
               >
                 <div
-                  className={`relative h-36 sm:h-auto sm:aspect-[4/3] w-full overflow-hidden flex items-center justify-center ${
+                  className={`relative aspect-[3/4] w-full overflow-hidden flex items-center justify-center ${
                     isVintageOrUsed ? 'bg-[#26231F]' : 'bg-[#EDE6D8]'
                   }`}
                 >

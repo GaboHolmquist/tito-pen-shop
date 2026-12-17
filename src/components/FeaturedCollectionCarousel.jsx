@@ -88,7 +88,7 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
                     : 'border-[#141311]/10 bg-[#EDE6D8]/45 opacity-55'
                 }`}
               >
-                <div className="overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[4/3] flex items-center justify-center">
+                <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[3/4] flex items-center justify-center">
                   {pen.image ? (
                     <img
                       src={pen.image}
@@ -174,7 +174,7 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
               )}
 
               <div className="grid grid-cols-12 gap-5 items-center">
-                <div className="col-span-6 overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[4/3] flex items-center justify-center">
+                <div className="col-span-5 mx-auto w-full max-w-[260px] overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[3/4] flex items-center justify-center">
                   {pen.image ? (
                     <img
                       src={pen.image}
@@ -187,7 +187,7 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
                     </span>
                   )}
                 </div>
-                <div className="col-span-6 flex flex-col justify-between">
+                <div className="col-span-7 flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif text-2xl lg:text-3xl font-medium text-[#141311]">
                       {pen.brand} {pen.model} {pen.edition}

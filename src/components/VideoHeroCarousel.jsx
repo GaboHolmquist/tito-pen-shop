@@ -69,92 +69,96 @@ export default function VideoHeroCarousel({
       aria-label="Carrusel de videos destacados"
       className="relative z-10 w-full bg-[#141311] text-[#F6F2EA] border-b border-[#C59B43]/25"
     >
-      {/* Full-bleed 3:2 stage (goes behind the fixed right-hand pen) */}
+      {/* Centered Vertical Editorial Stage (respects fixed right-hand pen) */}
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="relative w-full aspect-[3/2] max-h-[86vh] overflow-hidden touch-pan-y select-none"
+        className="relative w-full overflow-hidden touch-pan-y select-none py-8 sm:py-12"
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => onSelectPen(current)}
-            className="absolute inset-0 cursor-pointer group"
-          >
-            {current.videoUrl ? (
-              <video
-                src={current.videoUrl}
-                poster={current.image}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <motion.img
-                src={current.image}
-                alt={`${current.brand} ${current.model} — ${current.edition}`}
-                animate={{ scale: [1, 1.07, 1.02] }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  repeatType: 'reverse',
-                  ease: 'easeInOut',
-                }}
-                className="h-full w-full object-cover"
-              />
-            )}
+        <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
+          <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] relative">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => onSelectPen(current)}
+                className="mx-auto max-w-3xl cursor-pointer group flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 px-8 sm:px-12"
+              >
+                {/* Vertical 3:4 Media Frame (no stretching) */}
+                <div className="w-[230px] sm:w-[270px] md:w-[300px] aspect-[3/4] shrink-0 overflow-hidden rounded-2xl border border-[#C59B43]/30 bg-[#1D1B18] shadow-2xl flex items-center justify-center">
+                  {current.videoUrl ? (
+                    <video
+                      src={current.videoUrl}
+                      poster={current.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-cover"
+                    />
+                  ) : current.image ? (
+                    <img
+                      src={current.image}
+                      alt={`${current.brand} ${current.model} — ${current.edition}`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  ) : (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B0A2]/70">
+                      Foto próximamente
+                    </span>
+                  )}
+                </div>
 
-            {/* Gradient overlay for text legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/92 via-[#141311]/15 to-transparent" />
+                {/* Product Info beside vertical frame */}
+                <div className="flex flex-col items-center md:items-start text-center md:text-left gap-3 max-w-sm">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
+                    {current.conditionLabel}
+                  </p>
+                  <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
+                    {current.brand} {current.model} {current.edition}
+                  </h1>
+                  {current.tagline && (
+                    <p className="text-sm leading-relaxed text-[#C9C1B4] line-clamp-3">
+                      {current.tagline}
+                    </p>
+                  )}
 
-            {/* Subtle Side Margins with Faint Arrows (click or swipe hint) */}
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+                    <span className="font-mono text-xl font-medium text-[#F6F2EA]">
+                      {formatCLP(current.priceCLP)}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
+                      Ver producto
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Side Arrows */}
             <button
               type="button"
               onClick={goPrev}
               aria-label="Video anterior"
-              className="absolute inset-y-0 left-0 w-12 sm:w-20 flex items-center justify-start pl-2 sm:pl-5 bg-gradient-to-r from-[#141311]/35 to-transparent text-[#F6F2EA]/50 hover:text-[#F6F2EA] hover:from-[#141311]/60 transition-all cursor-pointer z-20"
+              className="absolute inset-y-0 left-0 w-10 sm:w-12 flex items-center justify-start text-[#F6F2EA]/50 hover:text-[#F6F2EA] transition-colors cursor-pointer z-20"
             >
-              <ChevronLeft className="h-6 w-6 sm:h-8 sm:w-8 stroke-[1.5]" />
+              <ChevronLeft className="h-6 w-6 sm:h-7 sm:w-7 stroke-[1.5]" />
             </button>
 
             <button
               type="button"
               onClick={goNext}
               aria-label="Siguiente video"
-              className="absolute inset-y-0 right-0 w-12 sm:w-20 flex items-center justify-end pr-2 sm:pr-5 bg-gradient-to-l from-[#141311]/35 to-transparent text-[#F6F2EA]/50 hover:text-[#F6F2EA] hover:from-[#141311]/60 transition-all cursor-pointer z-20"
+              className="absolute inset-y-0 right-[88px] sm:right-[120px] md:right-[160px] lg:right-[200px] w-10 sm:w-12 flex items-center justify-end text-[#F6F2EA]/50 hover:text-[#F6F2EA] transition-colors cursor-pointer z-20"
             >
-              <ChevronRight className="h-6 w-6 sm:h-8 sm:w-8 stroke-[1.5]" />
+              <ChevronRight className="h-6 w-6 sm:h-7 sm:w-7 stroke-[1.5]" />
             </button>
-
-            {/* Bottom Product Info & Link */}
-            <div className="absolute bottom-0 left-10 sm:left-16 right-0 p-5 pr-[92px] sm:p-8 sm:pr-[130px] md:pr-[170px] lg:pr-[210px] flex flex-col gap-3">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
-                  {current.conditionLabel}
-                </p>
-                <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
-                  {current.brand} {current.model} {current.edition}
-                </h1>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="font-mono text-lg font-medium text-[#F6F2EA]">
-                  {formatCLP(current.priceCLP)}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
-                  Ver producto
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </div>
       </div>
 
       {/* Slide Dots + Ver Productos CTA Bar below carousel */}
