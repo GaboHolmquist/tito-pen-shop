@@ -69,20 +69,20 @@ export default function VideoHeroCarousel({
       aria-label="Carrusel de videos destacados"
       className="relative z-10 w-full bg-[#141311] text-[#F6F2EA] border-b border-[#C59B43]/25"
     >
-      {/* Centered Vertical Editorial Stage (respects fixed right-hand pen) */}
+      {/* Full-height Edge-to-Edge Vertical Stage (touches top & bottom, fades right into #141311) */}
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="relative w-full overflow-hidden touch-pan-y select-none py-8 sm:py-12"
+        className="relative w-full overflow-hidden touch-pan-y select-none"
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
           <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] relative">
             <div
               onClick={() => onSelectPen(current)}
-              className="mx-auto max-w-3xl cursor-pointer group flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 px-8 sm:px-12"
+              className="mx-auto max-w-4xl cursor-pointer group flex flex-col md:flex-row items-stretch justify-center"
             >
-              {/* Vertical 3:4 Media Frame with smooth crossfade */}
-              <div className="relative w-[230px] sm:w-[270px] md:w-[300px] aspect-[3/4] shrink-0 overflow-hidden rounded-2xl border border-[#C59B43]/30 bg-[#1D1B18] shadow-2xl flex items-center justify-center">
+              {/* Vertical 3:4 Media touching top & bottom with right gradient fade */}
+              <div className="relative w-full md:w-[360px] lg:w-[400px] h-[440px] sm:h-[500px] md:h-[540px] shrink-0 overflow-hidden bg-[#141311] flex items-center justify-center">
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={current.id}
@@ -115,9 +115,14 @@ export default function VideoHeroCarousel({
                     )}
                   </motion.div>
                 </AnimatePresence>
+
+                {/* Seamless fade into dark background on right (desktop) and bottom (mobile) */}
+                <div className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-28 bg-gradient-to-r from-transparent to-[#141311]" />
+                <div className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-l from-transparent to-[#141311]" />
+                <div className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#141311]" />
               </div>
 
-              {/* Product Info beside vertical frame */}
+              {/* Product Info beside vertical media */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -125,7 +130,7 @@ export default function VideoHeroCarousel({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35, ease: 'easeInOut' }}
-                  className="flex flex-col items-center md:items-start text-center md:text-left gap-3 max-w-sm"
+                  className="flex flex-col justify-center items-center md:items-start text-center md:text-left gap-3 px-6 py-6 md:py-10 md:pl-4 md:pr-10 max-w-sm"
                 >
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
                     {current.conditionLabel}

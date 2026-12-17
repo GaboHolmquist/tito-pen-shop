@@ -34,6 +34,8 @@ export default function PenDetailDialog({
   const [shareOpen, setShareOpen] = useState(false);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState('50% 50%');
 
   const isD1 = pen?.nibPool === 'repuesto-d1';
 
@@ -209,96 +211,116 @@ export default function PenDetailDialog({
       ref={dialogRef}
       closedby="any"
       aria-labelledby="pen-dialog-title"
-      className="m-auto w-[min(92vw,860px)] max-h-[92dvh] rounded-2xl border border-[#C59B43]/30 bg-[#F6F2EA] p-0 text-[#141311] shadow-2xl open:grid open:grid-cols-1 md:open:grid-cols-12 overflow-y-auto md:overflow-hidden"
+      className="m-auto w-[min(94vw,940px)] max-h-[92dvh] rounded-2xl border border-[#C59B43]/30 bg-[#F6F2EA] p-0 text-[#141311] shadow-2xl open:grid open:grid-cols-1 md:open:grid-cols-12 overflow-y-auto md:overflow-hidden"
     >
       {pen && (
         <>
-          {/* Left Image Gallery */}
-          <div className="md:col-span-5 bg-[#EDE6D8] relative flex flex-col justify-between p-4 sm:p-5">
-            <div className="relative aspect-[3/4] max-h-[380px] md:max-h-[420px] w-full flex items-center justify-center overflow-hidden rounded-xl">
+          {/* Left Image Gallery — full bleed, no beige frame, interactive hover zoom */}
+          <div className="md:col-span-6 bg-[#141311] relative aspect-[3/4] md:aspect-auto md:h-full md:min-h-[520px] overflow-hidden">
+            <div
+              onMouseEnter={() => currentImage && setZoomed(true)}
+              onMouseLeave={() => {
+                setZoomed(false);
+                setZoomOrigin('50% 50%');
+              }}
+              onMouseMove={(e) => {
+                if (!currentImage) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                setZoomOrigin(`${x.toFixed(1)}% ${y.toFixed(1)}%`);
+              }}
+              className={`w-full h-full flex items-center justify-center ${
+                currentImage ? 'cursor-zoom-in' : ''
+              }`}
+            >
               {currentImage ? (
                 <img
                   src={currentImage}
                   alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-                  className="w-full h-full object-contain drop-shadow-xl"
+                  style={{
+                    transformOrigin: zoomOrigin,
+                    transform: zoomed ? 'scale(2.15)' : 'scale(1)',
+                  }}
+                  className="w-full h-full object-cover transition-transform duration-150 ease-out select-none"
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 text-[#5C564D]/75">
+                <div className="flex flex-col items-center gap-2 text-[#B8B0A2]/75">
                   <Feather className="h-10 w-10 text-[#C59B43]" />
                   <span className="font-mono text-xs uppercase tracking-[0.18em]">
                     Foto próximamente
                   </span>
                 </div>
               )}
-
-              {images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveImageIdx((i) => (i - 1 + images.length) % images.length)
-                    }
-                    aria-label="Foto anterior"
-                    className="absolute left-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#141311]/70 p-1.5 text-[#F6F2EA] transition-colors hover:bg-[#141311] cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveImageIdx((i) => (i + 1) % images.length)
-                    }
-                    aria-label="Siguiente foto"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-[#141311]/70 p-1.5 text-[#F6F2EA] transition-colors hover:bg-[#141311] cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                  <span className="absolute bottom-2 right-2 rounded-full bg-[#141311]/75 px-2.5 py-0.5 font-mono text-[10px] text-[#F6F2EA]">
-                    {activeImageIdx + 1} / {images.length}
-                  </span>
-                </>
-              )}
             </div>
 
             {images.length > 1 && (
-              <div className="mt-3 flex items-center justify-center gap-2 overflow-x-auto pb-1">
-                {images.map((imgUrl, idx) => {
-                  const isActive = idx === activeImageIdx;
-                  return (
-                    <button
-                      key={`${imgUrl}-${idx}`}
-                      type="button"
-                      onClick={() => setActiveImageIdx(idx)}
-                      aria-label={`Ver foto ${idx + 1}`}
-                      className={`h-14 w-11 shrink-0 overflow-hidden rounded-lg border transition-all cursor-pointer ${
-                        isActive
-                          ? 'border-[#141311] ring-2 ring-[#C59B43]'
-                          : 'border-[#141311]/15 opacity-65 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={imgUrl}
-                        alt={`${pen.brand} ${pen.model} miniatura ${idx + 1}`}
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImageIdx((i) => (i - 1 + images.length) % images.length);
+                  }}
+                  aria-label="Foto anterior"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-[#141311]/70 p-2 text-[#F6F2EA] transition-colors hover:bg-[#141311] cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImageIdx((i) => (i + 1) % images.length);
+                  }}
+                  aria-label="Siguiente foto"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-[#141311]/70 p-2 text-[#F6F2EA] transition-colors hover:bg-[#141311] cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+
+                <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#141311]/80 via-[#141311]/35 to-transparent px-3 pb-3 pt-8 flex items-center justify-center gap-2 overflow-x-auto">
+                  {images.map((imgUrl, idx) => {
+                    const isActive = idx === activeImageIdx;
+                    return (
+                      <button
+                        key={`${imgUrl}-${idx}`}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveImageIdx(idx);
+                        }}
+                        aria-label={`Ver foto ${idx + 1}`}
+                        className={`h-14 w-11 shrink-0 overflow-hidden rounded-lg border transition-all cursor-pointer ${
+                          isActive
+                            ? 'border-[#E2BE6B] ring-2 ring-[#E2BE6B]'
+                            : 'border-white/25 opacity-70 hover:opacity-100'
+                        }`}
+                      >
+                        <img
+                          src={imgUrl}
+                          alt={`${pen.brand} ${pen.model} miniatura ${idx + 1}`}
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
             )}
 
-            <span className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-[#141311]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA]">
+            <span className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 rounded-full bg-[#141311]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA] backdrop-blur-sm">
               {pen.conditionLabel}
             </span>
             {isOutOfStock && (
-              <span className="absolute top-3 right-3 sm:top-4 sm:right-4 rounded-full bg-[#6B242B] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6F2EA]">
+              <span className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 rounded-full bg-[#6B242B] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6F2EA]">
                 Agotado
               </span>
             )}
           </div>
 
           {/* Right Details */}
-          <div className="md:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
+          <div className="md:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
             <div>
               <div className="flex items-start justify-between gap-4">
                 <div>
