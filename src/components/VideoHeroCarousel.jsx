@@ -77,43 +77,56 @@ export default function VideoHeroCarousel({
       >
         <div className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8">
           <div className="pr-[88px] sm:pr-[120px] md:pr-[160px] lg:pr-[200px] relative">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => onSelectPen(current)}
-                className="mx-auto max-w-3xl cursor-pointer group flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 px-8 sm:px-12"
-              >
-                {/* Vertical 3:4 Media Frame (no stretching) */}
-                <div className="w-[230px] sm:w-[270px] md:w-[300px] aspect-[3/4] shrink-0 overflow-hidden rounded-2xl border border-[#C59B43]/30 bg-[#1D1B18] shadow-2xl flex items-center justify-center">
-                  {current.videoUrl ? (
-                    <video
-                      src={current.videoUrl}
-                      poster={current.image}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="h-full w-full object-cover"
-                    />
-                  ) : current.image ? (
-                    <img
-                      src={current.image}
-                      alt={`${current.brand} ${current.model} — ${current.edition}`}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B0A2]/70">
-                      Foto próximamente
-                    </span>
-                  )}
-                </div>
+            <div
+              onClick={() => onSelectPen(current)}
+              className="mx-auto max-w-3xl cursor-pointer group flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10 px-8 sm:px-12"
+            >
+              {/* Vertical 3:4 Media Frame with smooth crossfade */}
+              <div className="relative w-[230px] sm:w-[270px] md:w-[300px] aspect-[3/4] shrink-0 overflow-hidden rounded-2xl border border-[#C59B43]/30 bg-[#1D1B18] shadow-2xl flex items-center justify-center">
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.65, ease: 'easeInOut' }}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    {current.videoUrl ? (
+                      <video
+                        src={current.videoUrl}
+                        poster={current.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="h-full w-full object-cover"
+                      />
+                    ) : current.image ? (
+                      <img
+                        src={current.image}
+                        alt={`${current.brand} ${current.model} — ${current.edition}`}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8B0A2]/70">
+                        Foto próximamente
+                      </span>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-                {/* Product Info beside vertical frame */}
-                <div className="flex flex-col items-center md:items-start text-center md:text-left gap-3 max-w-sm">
+              {/* Product Info beside vertical frame */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: 'easeInOut' }}
+                  className="flex flex-col items-center md:items-start text-center md:text-left gap-3 max-w-sm"
+                >
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
                     {current.conditionLabel}
                   </p>
@@ -135,9 +148,9 @@ export default function VideoHeroCarousel({
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
             {/* Side Arrows */}
             <button
