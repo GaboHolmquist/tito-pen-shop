@@ -109,15 +109,7 @@ export default function CatalogPage({
           <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#141311]">
             Todos los Productos
           </h1>
-          <p className="mt-1 text-sm text-[#5C564D]">
-            Catálogo completo disponible para entrega inmediata y retiro en taller.
-          </p>
         </div>
-
-        <span className="font-mono text-xs text-[#5C564D] rounded-full border border-[#141311]/15 px-3.5 py-1.5 bg-[#EDE6D8]/60">
-          {filteredPens.length}{' '}
-          {filteredPens.length === 1 ? 'ítem disponible' : 'ítems disponibles'}
-        </span>
       </div>
 
       {/* Filters Panel */}

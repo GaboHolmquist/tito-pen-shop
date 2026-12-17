@@ -287,9 +287,6 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden sm:inline-block rounded-full border border-[#C59B43]/40 bg-[#EDE6D8] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D]">
-              Local Draft
-            </span>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
