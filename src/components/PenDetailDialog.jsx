@@ -234,11 +234,8 @@ export default function PenDetailDialog({
                     id="pen-dialog-title"
                     className="mt-1 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#141311]"
                   >
-                    {pen.brand} {pen.model}
+                    {pen.brand} {pen.model} {pen.edition}
                   </h1>
-                  <p className="text-xs sm:text-sm text-[#5C564D] mt-0.5">
-                    {pen.edition}
-                  </p>
                 </div>
 
                 <form method="dialog">

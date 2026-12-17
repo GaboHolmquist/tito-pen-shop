@@ -103,11 +103,8 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
                 </div>
                 <div className="mt-4">
                   <h3 className="font-serif text-2xl font-medium text-[#141311]">
-                    {pen.brand} {pen.model}
+                    {pen.brand} {pen.model} {pen.edition}
                   </h3>
-                  <p className="text-sm font-medium text-[#6B242B]">
-                    {pen.edition}
-                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-[#5C564D] line-clamp-2">
                     {pen.tagline}
                   </p>
@@ -193,11 +190,8 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
                 <div className="col-span-6 flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif text-2xl lg:text-3xl font-medium text-[#141311]">
-                      {pen.brand} {pen.model}
+                      {pen.brand} {pen.model} {pen.edition}
                     </h3>
-                    <p className="text-sm font-medium text-[#6B242B]">
-                      {pen.edition}
-                    </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#5C564D] line-clamp-3">
                       {pen.tagline}
                     </p>

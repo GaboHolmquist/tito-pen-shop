@@ -196,25 +196,18 @@ export default function CatalogPage({
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C564D] mb-2">
               Color
             </p>
-            <div className="flex flex-wrap gap-1.5">
-              {availableColors.map((color) => {
-                const active = colorFilter === color;
-                return (
-                  <button
-                    key={color}
-                    type="button"
-                    onClick={() => setColorFilter(color)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors border cursor-pointer ${
-                      active
-                        ? 'bg-[#141311] text-[#F6F2EA] border-[#141311]'
-                        : 'bg-[#F6F2EA] text-[#141311] border-[#141311]/15 hover:border-[#C59B43]'
-                    }`}
-                  >
-                    {color === 'all' ? 'Todos' : color}
-                  </button>
-                );
-              })}
-            </div>
+            <select
+              aria-label="Filtrar por color"
+              value={colorFilter}
+              onChange={(e) => setColorFilter(e.target.value)}
+              className="rounded-full border border-[#141311]/20 bg-[#F6F2EA] px-3 py-1.5 text-xs text-[#141311] focus:outline-none focus:border-[#C59B43]"
+            >
+              {availableColors.map((color) => (
+                <option key={color} value={color}>
+                  {color === 'all' ? 'Todos los colores' : color}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       </div>
@@ -323,15 +316,8 @@ export default function CatalogPage({
                         isVintageOrUsed ? 'text-[#F6F2EA]' : 'text-[#141311]'
                       }`}
                     >
-                      {pen.brand} {pen.model}
+                      {pen.brand} {pen.model} {pen.edition}
                     </h2>
-                    <p
-                      className={`text-[11px] sm:text-xs italic ${
-                        isVintageOrUsed ? 'text-[#B8B0A2]' : 'text-[#5C564D]'
-                      }`}
-                    >
-                      {pen.edition}
-                    </p>
 
                     {/* Tamaño de plumín */}
                     <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-1 sm:gap-1.5">

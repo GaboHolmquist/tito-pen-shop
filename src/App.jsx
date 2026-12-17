@@ -247,14 +247,6 @@ export default function App() {
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C59B43]/50 bg-[#141311] text-[#E2BE6B] transition-transform duration-300 group-hover:rotate-12">
               <Feather className="h-4 w-4" />
             </span>
-            <div>
-              <span className="font-serif text-xl font-semibold tracking-wide text-[#141311]">
-                TITO PENSTORE.CL
-              </span>
-              <span className="hidden sm:inline-block ml-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C564D]">
-                Atelier &amp; Archivo
-              </span>
-            </div>
           </a>
 
           <nav
@@ -443,10 +435,7 @@ export default function App() {
 
                         <div className="flex-1 min-w-0">
                           <h3 className="font-serif text-lg sm:text-2xl font-medium text-[#141311] leading-snug">
-                            {pen.brand} {pen.model} —{' '}
-                            <span className="italic font-normal text-[#5C564D]">
-                              {pen.edition}
-                            </span>
+                            {pen.brand} {pen.model} {pen.edition}
                           </h3>
                           <p className="mt-1 text-xs sm:text-sm text-[#5C564D] line-clamp-2">
                             {pen.tagline}
@@ -602,14 +591,14 @@ export default function App() {
                       <div className="p-7 sm:p-8">
                         <div className="flex items-baseline justify-between gap-4">
                           <h3 className="font-serif text-3xl font-medium text-[#F6F2EA]">
-                            {pen.brand} {pen.model}
+                            {pen.brand} {pen.model} {pen.edition}
                           </h3>
                           <span className="font-mono text-lg text-[#E2BE6B]">
                             {formatCLP(pen.priceCLP)}
                           </span>
                         </div>
                         <p className="mt-1 font-mono text-xs text-[#B8B0A2]">
-                          {pen.edition} · Plumín {pen.nibSizes.join('/')}
+                          Plumín {pen.nibSizes.join('/')}
                         </p>
                         <p className="mt-4 text-sm leading-relaxed text-[#C9C1B4]">
                           {pen.description}

@@ -139,11 +139,8 @@ export default function VideoHeroCarousel({
                   {current.conditionLabel}
                 </p>
                 <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
-                  {current.brand} {current.model}
+                  {current.brand} {current.model} {current.edition}
                 </h1>
-                <p className="text-sm italic text-[#C9C1B4]">
-                  {current.edition}
-                </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
