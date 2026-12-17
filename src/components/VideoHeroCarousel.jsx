@@ -118,43 +118,44 @@ export default function VideoHeroCarousel({
 
                 {/* Seamless fade into dark background on right (desktop) and bottom (mobile) */}
                 <div className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-28 bg-gradient-to-r from-transparent to-[#141311]" />
-                <div className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-l from-transparent to-[#141311]" />
                 <div className="pointer-events-none md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#141311]" />
               </div>
 
-              {/* Product Info beside vertical media */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, ease: 'easeInOut' }}
-                  className="flex flex-col justify-center items-center md:items-start text-center md:text-left gap-3 px-6 py-6 md:py-10 md:pl-4 md:pr-10 max-w-sm"
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
-                    {current.conditionLabel}
-                  </p>
-                  <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
-                    {current.brand} {current.model} {current.edition}
-                  </h1>
-                  {current.tagline && (
-                    <p className="text-sm leading-relaxed text-[#C9C1B4] line-clamp-3">
-                      {current.tagline}
+              {/* Product Info beside vertical media (fixed width prevents horizontal jump) */}
+              <div className="w-full md:w-[340px] shrink-0 flex items-center">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: 'easeInOut' }}
+                    className="w-full flex flex-col justify-center items-center md:items-start text-center md:text-left gap-3 px-6 py-6 md:py-10 md:pl-4 md:pr-8"
+                  >
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E2BE6B]">
+                      {current.conditionLabel}
                     </p>
-                  )}
+                    <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#F6F2EA] leading-tight">
+                      {current.brand} {current.model} {current.edition}
+                    </h1>
+                    {current.tagline && (
+                      <p className="text-sm leading-relaxed text-[#C9C1B4] line-clamp-3">
+                        {current.tagline}
+                      </p>
+                    )}
 
-                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-                    <span className="font-mono text-xl font-medium text-[#F6F2EA]">
-                      {formatCLP(current.priceCLP)}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
-                      Ver producto
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+                      <span className="font-mono text-xl font-medium text-[#F6F2EA]">
+                        {formatCLP(current.priceCLP)}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2BE6B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#141311] transition-transform group-hover:scale-105">
+                        Ver producto
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
 
             {/* Side Arrows */}
