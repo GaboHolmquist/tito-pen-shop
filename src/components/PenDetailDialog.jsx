@@ -20,19 +20,42 @@ function formatCLP(amount) {
   }).format(amount);
 }
 
-export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
+export default function PenDetailDialog({
+  pen,
+  nibInventory = [],
+  onClose,
+  onAddToCart,
+}) {
   const dialogRef = useRef(null);
   const [selectedNib, setSelectedNib] = useState(pen?.defaultNib || 'F');
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
 
+  const getNibStock = (nib) => {
+    if (!pen?.nibPool) return pen?.stock ?? 0;
+    const row = nibInventory.find(
+      (r) => r.group_key === pen.nibPool && r.nib_size === nib
+    );
+    return row ? row.stock : 0;
+  };
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (pen) {
-      setSelectedNib(pen.defaultNib || pen.nibSizes?.[0] || 'F');
+      const sizes = pen.nibSizes || ['F'];
+      const preferred = pen.defaultNib || sizes[0] || 'F';
+      const firstAvailable = pen.nibPool
+        ? sizes.find((n) => {
+            const row = nibInventory.find(
+              (r) => r.group_key === pen.nibPool && r.nib_size === n
+            );
+            return (row ? row.stock : 0) > 0;
+          }) || preferred
+        : preferred;
+      setSelectedNib(firstAvailable);
       setAddedFeedback(false);
       setShareOpen(false);
       setCopiedFeedback(false);
@@ -42,7 +65,7 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
     } else if (dialog.open) {
       dialog.close();
     }
-  }, [pen]);
+  }, [pen, nibInventory]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -103,40 +126,17 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
     dialog.addEventListener('close', handleClose);
     dialog.addEventListener('pointerdown', onPointerDown);
     dialog.addEventListener('pointerup', onPointerUp);
-    const shareUrl = pen
-    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
-    : '';
-
-  const handleCopyLink = async () => {
-    if (!shareUrl) return;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch {
-      const input = document.createElement('input');
-      input.value = shareUrl;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-    }
-    setCopiedFeedback(true);
-    setTimeout(() => setCopiedFeedback(false), 2000);
-  };
-
-  const whatsappUrl = pen
-    ? `https://wa.me/?text=${encodeURIComponent(
-        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
-      )}`
-    : '#';
-
-  return () => {
+    return () => {
       dialog.removeEventListener('close', handleClose);
       dialog.removeEventListener('pointerdown', onPointerDown);
       dialog.removeEventListener('pointerup', onPointerUp);
     };
   }, [onClose]);
 
-  const isOutOfStock = (pen?.stock ?? 0) <= 0;
+  const colorOutOfStock = (pen?.stock ?? 0) <= 0;
+  const selectedNibStock = getNibStock(selectedNib);
+  const nibOutOfStock = Boolean(pen?.nibPool) && selectedNibStock <= 0;
+  const isOutOfStock = colorOutOfStock || nibOutOfStock;
 
   const handleAddClick = () => {
     if (!pen || !onAddToCart || isOutOfStock) return;
@@ -185,11 +185,20 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
         <>
           {/* Left Image */}
           <div className="md:col-span-6 bg-[#EDE6D8] relative h-48 sm:h-60 md:h-auto md:min-h-[420px] flex items-center justify-center p-4 sm:p-6">
-            <img
-              src={pen.image}
-              alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-              className="w-full h-full max-h-[360px] object-contain drop-shadow-xl"
-            />
+            {pen.image ? (
+              <img
+                src={pen.image}
+                alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
+                className="w-full h-full max-h-[360px] object-contain drop-shadow-xl"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-2 text-[#5C564D]/75">
+                <Feather className="h-10 w-10 text-[#C59B43]" />
+                <span className="font-mono text-xs uppercase tracking-[0.18em]">
+                  Foto próximamente
+                </span>
+              </div>
+            )}
             <span className="absolute top-3 left-3 sm:top-4 sm:left-4 rounded-full bg-[#141311]/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F6F2EA]">
               {pen.conditionLabel}
             </span>
@@ -257,44 +266,24 @@ export default function PenDetailDialog({ pen, onClose, onAddToCart }) {
                 <div className="flex flex-wrap gap-2">
                   {pen.nibSizes.map((nib) => {
                     const active = selectedNib === nib;
-                    const shareUrl = pen
-    ? `${window.location.origin}/?producto=${encodeURIComponent(pen.slug || pen.id)}`
-    : '';
-
-  const handleCopyLink = async () => {
-    if (!shareUrl) return;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch {
-      const input = document.createElement('input');
-      input.value = shareUrl;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-    }
-    setCopiedFeedback(true);
-    setTimeout(() => setCopiedFeedback(false), 2000);
-  };
-
-  const whatsappUrl = pen
-    ? `https://wa.me/?text=${encodeURIComponent(
-        `Mira esta pluma en Tito Penstore.cl: ${pen.brand} ${pen.model} (${pen.edition}) — ${formatCLP(pen.priceCLP)}\n${shareUrl}`
-      )}`
-    : '#';
-
-  return (
+                    const nibStock = getNibStock(nib);
+                    const disabled = Boolean(pen.nibPool) && nibStock <= 0;
+                    return (
                       <button
                         key={nib}
                         type="button"
+                        disabled={disabled}
                         onClick={() => setSelectedNib(nib)}
-                        className={`px-4 py-1.5 rounded-full font-mono text-xs transition-colors border cursor-pointer ${
-                          active
-                            ? 'bg-[#141311] text-[#F6F2EA] border-[#141311]'
-                            : 'bg-transparent text-[#141311] border-[#141311]/20 hover:border-[#C59B43]'
+                        className={`px-4 py-1.5 rounded-full font-mono text-xs transition-colors border ${
+                          disabled
+                            ? 'bg-transparent text-[#5C564D]/50 border-[#141311]/10 line-through cursor-not-allowed'
+                            : active
+                              ? 'bg-[#141311] text-[#F6F2EA] border-[#141311] cursor-pointer'
+                              : 'bg-transparent text-[#141311] border-[#141311]/20 hover:border-[#C59B43] cursor-pointer'
                         }`}
                       >
                         {nib}
+                        {pen.nibPool ? ` (${nibStock})` : ''}
                       </button>
                     );
                   })}

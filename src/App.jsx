@@ -39,6 +39,7 @@ const fadeUp = {
 
 export default function App() {
   const [pens, setPens] = useState(pensData);
+  const [nibInventory, setNibInventory] = useState([]);
   const [selectedPen, setSelectedPen] = useState(() => {
     const param = new URLSearchParams(window.location.search).get('producto');
     if (!param) return null;
@@ -161,6 +162,21 @@ export default function App() {
     const restUrl =
       'https://quhgugcxkqrcoqnocdzm.supabase.co/rest/v1/pens?active=eq.true&order=featured.desc,created_at.asc';
 
+    const nibUrl =
+      'https://quhgugcxkqrcoqnocdzm.supabase.co/rest/v1/nib_inventory?select=group_key,nib_size,stock';
+
+    fetch(nibUrl, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rows) => {
+        if (Array.isArray(rows)) setNibInventory(rows);
+      })
+      .catch(() => {});
+
     fetch(restUrl, {
       headers: {
         apikey: supabaseKey,
@@ -184,6 +200,7 @@ export default function App() {
           stock: r.stock,
           nibSizes: Array.isArray(r.nib_sizes) ? r.nib_sizes : ['F'],
           defaultNib: r.default_nib || 'F',
+          nibPool: r.nib_pool || null,
           fillingSystem: r.filling_system,
           material: r.material,
           weightGrams: r.weight_grams,
@@ -414,12 +431,16 @@ export default function App() {
                           0{index + 2}
                         </span>
 
-                        <div className="h-20 w-24 sm:h-24 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#EDE6D8] border border-[#141311]/10">
-                          <img
-                            src={pen.image}
-                            alt={`${pen.brand} ${pen.model} ${pen.edition}`}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
+                        <div className="h-20 w-24 sm:h-24 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#EDE6D8] border border-[#141311]/10 flex items-center justify-center">
+                          {pen.image ? (
+                            <img
+                              src={pen.image}
+                              alt={`${pen.brand} ${pen.model} ${pen.edition}`}
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <Feather className="h-5 w-5 text-[#C59B43]/60" />
+                          )}
                         </div>
 
                         <div className="flex-1 min-w-0">
@@ -559,12 +580,21 @@ export default function App() {
                       onClick={() => setSelectedPen(pen)}
                       className="group cursor-pointer rounded-2xl border border-[#F6F2EA]/12 bg-[#1D1B18] overflow-hidden transition-all hover:border-[#C59B43]/60"
                     >
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#26231F] relative">
-                        <img
-                          src={pen.image}
-                          alt={`${pen.brand} ${pen.model}`}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#26231F] relative flex items-center justify-center">
+                        {pen.image ? (
+                          <img
+                            src={pen.image}
+                            alt={`${pen.brand} ${pen.model}`}
+                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="flex flex-col items-center gap-2 text-[#B8B0A2]/70">
+                            <Feather className="h-8 w-8 text-[#E2BE6B]/60" />
+                            <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+                              Foto próximamente
+                            </span>
+                          </div>
+                        )}
                         <span className="absolute top-4 left-4 rounded-full border border-[#E2BE6B]/40 bg-[#141311]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2BE6B] backdrop-blur-sm">
                           {pen.conditionLabel}
                         </span>
@@ -660,6 +690,7 @@ export default function App() {
       {/* Native Accessible Detail Modal */}
       <PenDetailDialog
         pen={selectedPen}
+        nibInventory={nibInventory}
         onClose={() => setSelectedPen(null)}
         onAddToCart={addToCart}
       />

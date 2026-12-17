@@ -83,6 +83,7 @@ Deno.serve(async (req) => {
 
     const mpItems = [];
     const orderItems = [];
+    const nibRequests: Record<string, number> = {};
     let totalCLP = 0;
 
     for (const item of items) {
@@ -98,9 +99,14 @@ Deno.serve(async (req) => {
 
       if (product.stock < qty) {
         return new Response(
-          JSON.stringify({ error: `Stock insuficiente para ${product.brand} ${product.model}.` }),
+          JSON.stringify({ error: `Stock insuficiente para ${product.brand} ${product.model} (${product.color}).` }),
           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
+      }
+
+      if (product.nib_pool) {
+        const key = `${product.nib_pool}::${nib}`;
+        nibRequests[key] = (nibRequests[key] || 0) + qty;
       }
 
       totalCLP += product.price_clp * qty;
@@ -117,9 +123,29 @@ Deno.serve(async (req) => {
         model: product.model,
         edition: product.edition,
         nib,
+        nib_pool: product.nib_pool || null,
         qty,
         unit_price: product.price_clp,
       });
+    }
+
+    const nibEntries = Object.entries(nibRequests);
+    if (nibEntries.length > 0) {
+      const { data: nibRows } = await supabase.from('nib_inventory').select('group_key, nib_size, stock');
+      for (const [key, reqQty] of nibEntries) {
+        const [groupKey, nibSize] = key.split('::');
+        const nibRow = (nibRows || []).find(
+          (r) => r.group_key === groupKey && r.nib_size === nibSize
+        );
+        if (!nibRow || nibRow.stock < reqQty) {
+          return new Response(
+            JSON.stringify({
+              error: `No queda stock suficiente de plumín ${nibSize} (disponible: ${nibRow?.stock ?? 0}).`,
+            }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+      }
     }
 
     const baseUrl = Deno.env.get('BASE_URL') || req.headers.get('origin') || 'https://titopenshop.cl';

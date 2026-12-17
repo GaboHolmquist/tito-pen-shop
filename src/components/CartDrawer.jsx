@@ -220,11 +220,17 @@ export default function CartDrawer({
                   key={`${item.id}-${item.nib}`}
                   className="flex gap-3.5 rounded-xl border border-[#141311]/10 bg-[#EDE6D8]/55 p-3"
                 >
-                  <img
-                    src={item.image}
-                    alt={`${item.brand} ${item.model}`}
-                    className="h-16 w-16 shrink-0 rounded-lg object-cover bg-[#F6F2EA] border border-[#141311]/10"
-                  />
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={`${item.brand} ${item.model}`}
+                      className="h-16 w-16 shrink-0 rounded-lg object-cover bg-[#F6F2EA] border border-[#141311]/10"
+                    />
+                  ) : (
+                    <div className="h-16 w-16 shrink-0 rounded-lg bg-[#F6F2EA] border border-[#141311]/10 flex items-center justify-center font-mono text-[9px] text-[#5C564D]/70 text-center px-1">
+                      Sin foto
+                    </div>
+                  )}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <div>

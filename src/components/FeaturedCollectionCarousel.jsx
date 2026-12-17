@@ -89,11 +89,17 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
                 }`}
               >
                 <div className="overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[4/3] flex items-center justify-center">
-                  <img
-                    src={pen.image}
-                    alt={`${pen.brand} ${pen.model} ${pen.edition}`}
-                    className="h-full w-full object-cover"
-                  />
+                  {pen.image ? (
+                    <img
+                      src={pen.image}
+                      alt={`${pen.brand} ${pen.model} ${pen.edition}`}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D]/70">
+                      Foto próximamente
+                    </span>
+                  )}
                 </div>
                 <div className="mt-4">
                   <h3 className="font-serif text-2xl font-medium text-[#141311]">
@@ -172,11 +178,17 @@ export default function FeaturedCollectionCarousel({ pens, onSelectPen }) {
 
               <div className="grid grid-cols-12 gap-5 items-center">
                 <div className="col-span-6 overflow-hidden rounded-xl bg-[#F6F2EA] aspect-[4/3] flex items-center justify-center">
-                  <img
-                    src={pen.image}
-                    alt={`${pen.brand} ${pen.model} ${pen.edition}`}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  {pen.image ? (
+                    <img
+                      src={pen.image}
+                      alt={`${pen.brand} ${pen.model} ${pen.edition}`}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D]/70">
+                      Foto próximamente
+                    </span>
+                  )}
                 </div>
                 <div className="col-span-6 flex flex-col justify-between">
                   <div>

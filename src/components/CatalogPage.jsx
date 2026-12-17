@@ -260,15 +260,25 @@ export default function CatalogPage({
                 }`}
               >
                 <div
-                  className={`relative h-36 sm:h-auto sm:aspect-[4/3] w-full overflow-hidden ${
+                  className={`relative h-36 sm:h-auto sm:aspect-[4/3] w-full overflow-hidden flex items-center justify-center ${
                     isVintageOrUsed ? 'bg-[#26231F]' : 'bg-[#EDE6D8]'
                   }`}
                 >
-                  <img
-                    src={pen.image}
-                    alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  {pen.image ? (
+                    <img
+                      src={pen.image}
+                      alt={`${pen.brand} ${pen.model} — ${pen.edition}`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <span
+                      className={`font-mono text-[10px] uppercase tracking-[0.16em] ${
+                        isVintageOrUsed ? 'text-[#B8B0A2]/70' : 'text-[#5C564D]/70'
+                      }`}
+                    >
+                      Foto próximamente
+                    </span>
+                  )}
                   <span
                     className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full px-2.5 py-0.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm ${
                       isVintageOrUsed

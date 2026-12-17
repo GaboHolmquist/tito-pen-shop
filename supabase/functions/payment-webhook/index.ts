@@ -112,16 +112,36 @@ Deno.serve(async (req) => {
           Array.isArray(existingOrder.items)
         ) {
           for (const item of existingOrder.items) {
+            const qty = item.qty || 1;
             const { data: pen } = await supabase
               .from('pens')
-              .select('stock')
+              .select('stock, nib_pool')
               .eq('id', item.id)
               .single();
             if (pen) {
               await supabase
                 .from('pens')
-                .update({ stock: Math.max(0, pen.stock - (item.qty || 1)) })
+                .update({ stock: Math.max(0, pen.stock - qty) })
                 .eq('id', item.id);
+
+              const pool = item.nib_pool || pen.nib_pool;
+              if (pool && item.nib) {
+                const { data: nibRow } = await supabase
+                  .from('nib_inventory')
+                  .select('id, stock')
+                  .eq('group_key', pool)
+                  .eq('nib_size', item.nib)
+                  .single();
+                if (nibRow) {
+                  await supabase
+                    .from('nib_inventory')
+                    .update({
+                      stock: Math.max(0, nibRow.stock - qty),
+                      updated_at: new Date().toISOString(),
+                    })
+                    .eq('id', nibRow.id);
+                }
+              }
             }
           }
         }
