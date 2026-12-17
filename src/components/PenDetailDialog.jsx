@@ -283,7 +283,6 @@ export default function PenDetailDialog({
                         }`}
                       >
                         {nib}
-                        {pen.nibPool ? ` (${nibStock})` : ''}
                       </button>
                     );
                   })}
@@ -321,6 +320,10 @@ export default function PenDetailDialog({
                   </div>
                 </div>
               </dl>
+              <p className="mt-3 rounded-lg border border-[#C59B43]/30 bg-[#EDE6D8]/60 px-3 py-2 text-xs text-[#5C564D]">
+                <strong className="font-medium text-[#141311]">Regalo incluido:</strong>{' '}
+                una carga de tinta aleatoria (Pelikan 4001 Azul o Edelstein Apricot).
+              </p>
             </div>
 
             {/* Footer Add to Cart + Share CTAs */}

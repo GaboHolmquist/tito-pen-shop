@@ -505,9 +505,10 @@ export default function App() {
                   </h2>
                   <p className="mt-4 text-base leading-relaxed text-[#5C564D] max-w-xl">
                     En Penstore.cl nos preocupamos de que todas las plumas, así
-                    sean nuevas, escriban como es debido, así que todas las plumas
-                    son probadas y se entregan con un pequeño test de escritura
-                    para que sepas que tu pluma va funcionando de manera ideal.
+                    sean nuevas, escriban como es debido, por eso cada pieza es
+                    revisada y calibrada antes de salir. Además, con tu pluma se
+                    regala una carga de tinta aleatoria que puede ser Pelikan
+                    4001 Azul o Edelstein Apricot.
                   </p>
 
                   <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
