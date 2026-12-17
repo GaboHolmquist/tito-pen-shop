@@ -119,27 +119,65 @@ Deno.serve(async (req) => {
               .eq('id', item.id)
               .single();
             if (pen) {
-              await supabase
-                .from('pens')
-                .update({ stock: Math.max(0, pen.stock - qty) })
-                .eq('id', item.id);
-
               const pool = item.nib_pool || pen.nib_pool;
-              if (pool && item.nib) {
-                const { data: nibRow } = await supabase
-                  .from('nib_inventory')
-                  .select('id, stock')
-                  .eq('group_key', pool)
-                  .eq('nib_size', item.nib)
-                  .single();
-                if (nibRow) {
-                  await supabase
+
+              if (pool === 'repuesto-d1' && item.nib) {
+                const colorsToDecrement = String(item.nib).startsWith('Pack x3')
+                  ? ['Negro', 'Rojo', 'Azul']
+                  : [item.nib];
+
+                for (const colorName of colorsToDecrement) {
+                  const { data: nibRow } = await supabase
                     .from('nib_inventory')
-                    .update({
-                      stock: Math.max(0, nibRow.stock - qty),
-                      updated_at: new Date().toISOString(),
-                    })
-                    .eq('id', nibRow.id);
+                    .select('id, stock')
+                    .eq('group_key', pool)
+                    .eq('nib_size', colorName)
+                    .single();
+                  if (nibRow) {
+                    await supabase
+                      .from('nib_inventory')
+                      .update({
+                        stock: Math.max(0, nibRow.stock - qty),
+                        updated_at: new Date().toISOString(),
+                      })
+                      .eq('id', nibRow.id);
+                  }
+                }
+
+                const { data: remainingColors } = await supabase
+                  .from('nib_inventory')
+                  .select('stock')
+                  .eq('group_key', pool);
+                const maxStock = Math.max(
+                  0,
+                  ...(remainingColors || []).map((r) => r.stock || 0)
+                );
+                await supabase
+                  .from('pens')
+                  .update({ stock: maxStock })
+                  .eq('id', item.id);
+              } else {
+                await supabase
+                  .from('pens')
+                  .update({ stock: Math.max(0, pen.stock - qty) })
+                  .eq('id', item.id);
+
+                if (pool && item.nib) {
+                  const { data: nibRow } = await supabase
+                    .from('nib_inventory')
+                    .select('id, stock')
+                    .eq('group_key', pool)
+                    .eq('nib_size', item.nib)
+                    .single();
+                  if (nibRow) {
+                    await supabase
+                      .from('nib_inventory')
+                      .update({
+                        stock: Math.max(0, nibRow.stock - qty),
+                        updated_at: new Date().toISOString(),
+                      })
+                      .eq('id', nibRow.id);
+                  }
                 }
               }
             }

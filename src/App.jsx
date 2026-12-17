@@ -87,8 +87,9 @@ export default function App() {
     }
   }, [cartItems]);
 
-  const addToCart = (pen, nib) => {
+  const addToCart = (pen, nib, customPrice) => {
     if ((pen?.stock ?? 0) <= 0) return;
+    const unitPrice = typeof customPrice === 'number' ? customPrice : pen.priceCLP;
     setCartItems((prev) => {
       const existing = prev.find((i) => i.id === pen.id && i.nib === nib);
       if (existing) {
@@ -105,7 +106,7 @@ export default function App() {
           brand: pen.brand,
           model: pen.model,
           edition: pen.edition,
-          priceCLP: pen.priceCLP,
+          priceCLP: unitPrice,
           image: pen.image,
           nib,
           qty: 1,

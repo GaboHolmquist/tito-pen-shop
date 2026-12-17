@@ -32,8 +32,19 @@ export default function PenDetailDialog({
   const [shareOpen, setShareOpen] = useState(false);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
 
+  const isD1 = pen?.nibPool === 'repuesto-d1';
+
   const getNibStock = (nib) => {
     if (!pen?.nibPool) return pen?.stock ?? 0;
+    if (isD1 && String(nib).startsWith('Pack x3')) {
+      const stocks = ['Negro', 'Rojo', 'Azul'].map((c) => {
+        const row = nibInventory.find(
+          (r) => r.group_key === pen.nibPool && r.nib_size === c
+        );
+        return row ? row.stock : 0;
+      });
+      return Math.min(...stocks);
+    }
     const row = nibInventory.find(
       (r) => r.group_key === pen.nibPool && r.nib_size === nib
     );
@@ -133,14 +144,16 @@ export default function PenDetailDialog({
     };
   }, [onClose]);
 
-  const colorOutOfStock = (pen?.stock ?? 0) <= 0;
+  const colorOutOfStock = !isD1 && (pen?.stock ?? 0) <= 0;
   const selectedNibStock = getNibStock(selectedNib);
   const nibOutOfStock = Boolean(pen?.nibPool) && selectedNibStock <= 0;
   const isOutOfStock = colorOutOfStock || nibOutOfStock;
+  const isD1Pack = isD1 && String(selectedNib).startsWith('Pack x3');
+  const displayPrice = isD1Pack ? 4000 : pen?.priceCLP || 0;
 
   const handleAddClick = () => {
     if (!pen || !onAddToCart || isOutOfStock) return;
-    onAddToCart(pen, selectedNib);
+    onAddToCart(pen, selectedNib, displayPrice);
     setAddedFeedback(true);
     setTimeout(() => {
       setAddedFeedback(false);
@@ -241,7 +254,7 @@ export default function PenDetailDialog({
 
               <div className="mt-3 flex items-baseline gap-3">
                 <span className="font-mono text-xl sm:text-2xl font-medium text-[#141311]">
-                  {formatCLP(pen.priceCLP)}
+                  {formatCLP(displayPrice)}
                 </span>
                 {isOutOfStock ? (
                   <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#6B242B]">
@@ -249,7 +262,10 @@ export default function PenDetailDialog({
                   </span>
                 ) : (
                   <span className="font-mono text-xs text-[#5C564D]">
-                    · {pen.stock} {pen.stock === 1 ? 'unidad disponible' : 'unidades disponibles'}
+                    · {isD1 ? selectedNibStock : pen.stock}{' '}
+                    {(isD1 ? selectedNibStock : pen.stock) === 1
+                      ? 'unidad disponible'
+                      : 'unidades disponibles'}
                   </span>
                 )}
               </div>
@@ -258,10 +274,10 @@ export default function PenDetailDialog({
                 {pen.description}
               </p>
 
-              {/* Nib Selector */}
+              {/* Nib / Color Selector */}
               <div className="mt-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#5C564D] mb-2">
-                  Punto de plumín disponible
+                  {isD1 ? 'Color o pack disponible' : 'Punto de plumín disponible'}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {pen.nibSizes.map((nib) => {
@@ -320,10 +336,12 @@ export default function PenDetailDialog({
                   </div>
                 </div>
               </dl>
-              <p className="mt-3 rounded-lg border border-[#C59B43]/30 bg-[#EDE6D8]/60 px-3 py-2 text-xs text-[#5C564D]">
-                <strong className="font-medium text-[#141311]">Regalo incluido:</strong>{' '}
-                una carga de tinta aleatoria (Pelikan 4001 Azul o Edelstein Apricot).
-              </p>
+              {!isD1 && (
+                <p className="mt-3 rounded-lg border border-[#C59B43]/30 bg-[#EDE6D8]/60 px-3 py-2 text-xs text-[#5C564D]">
+                  <strong className="font-medium text-[#141311]">Regalo incluido:</strong>{' '}
+                  una carga de tinta aleatoria (Pelikan 4001 Azul o Edelstein Apricot).
+                </p>
+              )}
             </div>
 
             {/* Footer Add to Cart + Share CTAs */}

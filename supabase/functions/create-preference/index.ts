@@ -95,26 +95,40 @@ Deno.serve(async (req) => {
         );
       }
       const qty = Math.max(1, Math.min(10, Number(item.qty) || 1));
-      const nib = clean(item.nib || product.default_nib, 10);
+      const nib = clean(item.nib || product.default_nib, 40);
+      const isD1Pack = product.nib_pool === 'repuesto-d1' && nib.startsWith('Pack x3');
+      const unitPrice = isD1Pack ? 4000 : product.price_clp;
 
-      if (product.stock < qty) {
+      if (!product.nib_pool && product.stock < qty) {
         return new Response(
           JSON.stringify({ error: `Stock insuficiente para ${product.brand} ${product.model} (${product.color}).` }),
           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
 
-      if (product.nib_pool) {
+      if (product.nib_pool && product.nib_pool !== 'repuesto-d1' && product.stock < qty) {
+        return new Response(
+          JSON.stringify({ error: `Stock insuficiente para ${product.brand} ${product.model} (${product.color}).` }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      if (isD1Pack) {
+        for (const colorName of ['Negro', 'Rojo', 'Azul']) {
+          const key = `${product.nib_pool}::${colorName}`;
+          nibRequests[key] = (nibRequests[key] || 0) + qty;
+        }
+      } else if (product.nib_pool) {
         const key = `${product.nib_pool}::${nib}`;
         nibRequests[key] = (nibRequests[key] || 0) + qty;
       }
 
-      totalCLP += product.price_clp * qty;
+      totalCLP += unitPrice * qty;
       mpItems.push({
         id: product.id,
-        title: `${product.brand} ${product.model} (${product.edition}) · Plumín ${nib}`,
+        title: `${product.brand} ${product.model} (${product.edition}) · ${nib}`,
         quantity: qty,
-        unit_price: product.price_clp,
+        unit_price: unitPrice,
         currency_id: 'CLP',
       });
       orderItems.push({
@@ -125,7 +139,7 @@ Deno.serve(async (req) => {
         nib,
         nib_pool: product.nib_pool || null,
         qty,
-        unit_price: product.price_clp,
+        unit_price: unitPrice,
       });
     }
 
