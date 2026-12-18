@@ -33,6 +33,8 @@ export default function CatalogPage({
   onSelectPen,
   onBackHome,
   initialCondition = 'all',
+  backLabel = 'Volver al inicio',
+  titleLabel = 'Todos los Productos',
 }) {
   const [conditionFilter, setConditionFilter] = useState(initialCondition);
   const [colorFilter, setColorFilter] = useState('all');
@@ -104,10 +106,10 @@ export default function CatalogPage({
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#5C564D] hover:text-[#141311] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Volver al inicio
+            {backLabel}
           </button>
           <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#141311]">
-            Todos los Productos
+            {titleLabel}
           </h1>
         </div>
       </div>
