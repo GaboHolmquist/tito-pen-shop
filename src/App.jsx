@@ -12,6 +12,7 @@ import {
   Droplets,
 } from 'lucide-react';
 import pensData from './data/pens.json';
+import { DEFAULT_SITE_CONTENT } from './data/siteContentDefaults';
 import FountainPenScrollRig from './components/FountainPenScrollRig';
 import PenDetailDialog from './components/PenDetailDialog';
 import VideoHeroCarousel from './components/VideoHeroCarousel';
@@ -39,6 +40,8 @@ const fadeUp = {
 
 export default function App() {
   const [pens, setPens] = useState(pensData);
+  const [siteText, setSiteText] = useState(DEFAULT_SITE_CONTENT);
+  const t = (key) => siteText[key] ?? DEFAULT_SITE_CONTENT[key] ?? '';
   const [nibInventory, setNibInventory] = useState([]);
   const [selectedPen, setSelectedPen] = useState(() => {
     const param = new URLSearchParams(window.location.search).get('producto');
@@ -141,6 +144,38 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  useEffect(() => {
+    const onMessage = (event) => {
+      const msg = event?.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'KFC_SITE_CONTENT_PREVIEW' && msg.content && typeof msg.content === 'object') {
+        setSiteText({ ...DEFAULT_SITE_CONTENT, ...msg.content });
+      }
+      if (msg.type === 'KFC_SCROLL_TO_SECTION') {
+        const target = String(msg.sectionId || '');
+        if (target === 'catalog') {
+          setView('catalog');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          setView('home');
+          setTimeout(() => {
+            if (!target || target === 'header') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              const el = document.getElementById(target);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 80);
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'KFC_PREVIEW_READY' }, '*');
+    }
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
   const openCatalog = (condition = 'all') => {
     setCatalogCondition(typeof condition === 'string' ? condition : 'all');
     window.location.hash = 'productos';
@@ -165,6 +200,28 @@ export default function App() {
 
     const nibUrl =
       'https://quhgugcxkqrcoqnocdzm.supabase.co/rest/v1/nib_inventory?select=group_key,nib_size,stock';
+
+    const contentUrl =
+      'https://quhgugcxkqrcoqnocdzm.supabase.co/rest/v1/site_content?select=key,value';
+
+    fetch(contentUrl, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rows) => {
+        if (!Array.isArray(rows) || rows.length === 0) return;
+        const next = {};
+        rows.forEach((r) => {
+          if (r && r.key && typeof r.value === 'string') {
+            next[r.key] = r.value;
+          }
+        });
+        setSiteText((prev) => ({ ...prev, ...next }));
+      })
+      .catch(() => {});
 
     fetch(nibUrl, {
       headers: {
@@ -214,6 +271,9 @@ export default function App() {
               : [],
           videoUrl: r.video_url || undefined,
           featured: r.featured,
+          showPrimaryCarousel: Boolean(r.show_primary_carousel),
+          showSecondaryCarousel: Boolean(r.show_secondary_carousel),
+          featuredSection: r.featured_section || null,
           active: r.active,
           tagline: r.tagline,
           description: r.description,
@@ -230,9 +290,53 @@ export default function App() {
       });
   }, []);
 
+  useEffect(() => {
+    const onMessage = (event) => {
+      const msg = event?.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'KFC_SITE_CONTENT_PREVIEW' && msg.content && typeof msg.content === 'object') {
+        setSiteText({ ...DEFAULT_SITE_CONTENT, ...msg.content });
+      }
+      if (msg.type === 'KFC_SCROLL_TO_SECTION') {
+        const target = String(msg.sectionId || '');
+        if (target === 'catalog') {
+          setView('catalog');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          setView('home');
+          setTimeout(() => {
+            if (!target || target === 'header') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              const el = document.getElementById(target);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 80);
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'KFC_PREVIEW_READY' }, '*');
+    }
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
   const activePens = pens.filter((p) => p.active);
   const collectionPens = activePens.filter((p) => p.category === 'collection');
   const vintagePens = activePens.filter((p) => p.category === 'vintage');
+
+  const markedPrimary = activePens.filter((p) => p.showPrimaryCarousel);
+  const primaryCarouselPens = (
+    markedPrimary.length > 0
+      ? markedPrimary
+      : activePens.filter((p) => p.featured)
+  ).slice(0, 5);
+
+  const markedSecondary = activePens.filter((p) => p.showSecondaryCarousel);
+  const secondaryCarouselPens = (
+    markedSecondary.length > 0 ? markedSecondary : collectionPens
+  ).slice(0, 3);
 
   const secondaryCollection = collectionPens.slice(1, 3);
 
@@ -253,7 +357,7 @@ export default function App() {
               <Feather className="h-4 w-4" />
             </span>
             <span className="font-serif text-xl font-semibold tracking-wide text-[#141311]">
-              PENSTORE.CL
+              {t('brand_name')}
             </span>
           </a>
 
@@ -268,21 +372,21 @@ export default function App() {
                 view === 'catalog' ? 'text-[#141311] font-semibold' : ''
               }`}
             >
-              Ver productos
+              {t('nav_products')}
             </button>
             <a
               href="#coleccion"
               onClick={() => view === 'catalog' && openHome('#coleccion')}
               className="hover:text-[#141311] transition-colors"
             >
-              Colección
+              {t('nav_collection')}
             </a>
             <a
               href="#vintage"
               onClick={() => view === 'catalog' && openHome('#vintage')}
               className="hover:text-[#141311] transition-colors"
             >
-              Segunda Mano &amp; Vintage
+              {t('nav_vintage')}
             </a>
           </nav>
 
@@ -294,7 +398,7 @@ export default function App() {
               className="relative inline-flex items-center gap-2 rounded-full border border-[#141311]/15 bg-[#141311] px-3.5 py-1.5 text-xs font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B] cursor-pointer"
             >
               <ShoppingBag className="h-3.5 w-3.5 text-[#E2BE6B]" />
-              <span className="hidden sm:inline">Carrito</span>
+              <span className="hidden sm:inline">{t('nav_cart')}</span>
               {cartCount > 0 && (
                 <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E2BE6B] px-1 font-mono text-[10px] font-bold text-[#141311]">
                   {cartCount}
@@ -355,9 +459,10 @@ export default function App() {
 
         {view === 'home' && (
           <VideoHeroCarousel
-            pens={activePens}
+            pens={primaryCarouselPens}
             onSelectPen={setSelectedPen}
             onOpenCatalog={openCatalog}
+            ctaLabel={t('hero_cta_products')}
           />
         )}
 
@@ -375,6 +480,8 @@ export default function App() {
                 onSelectPen={setSelectedPen}
                 onBackHome={() => openHome()}
                 initialCondition={catalogCondition}
+                backLabel={t('catalog_back_btn')}
+                titleLabel={t('catalog_title')}
               />
             ) : (
               <div>
@@ -387,7 +494,7 @@ export default function App() {
                     className="inline-flex items-center gap-3 rounded-full border border-[#B4538A]/25 bg-gradient-to-r from-[#F9EDF2] via-[#F6ECF5] to-[#F2ECFA] px-6 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-[#2D1B28] shadow-xs transition-all hover:border-[#B4538A]/50 hover:from-[#F4DCE7] hover:via-[#EEDBF0] hover:to-[#E8DBF6]"
                   >
                     <Instagram className="h-[18px] w-[18px] text-[#B4538A]" />
-                    Síguenos en Instagram
+                    {t('instagram_cta')}
                   </a>
                 </div>
 
@@ -395,20 +502,20 @@ export default function App() {
                 <section id="coleccion" className="py-16 sm:py-20 border-b border-[#141311]/10">
                   <div className="mb-10">
                     <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C59B43]">
-                      01
+                      {t('collection_eyebrow')}
                     </p>
                     <h2 className="mt-1.5 font-serif text-4xl sm:text-5xl font-medium tracking-tight">
-                      Colección principal
+                      {t('collection_title')}
                     </h2>
                     <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C59B43]">
                       <Sparkles className="h-3.5 w-3.5" />
-                      Piezas destacadas
+                      {t('collection_badge')}
                     </p>
                   </div>
 
                   {/* Featured 3-Product Carousel (next product peeks behind the floating pen) */}
                   <FeaturedCollectionCarousel
-                    pens={collectionPens}
+                    pens={secondaryCarouselPens}
                     onSelectPen={setSelectedPen}
                   />
 
@@ -484,7 +591,7 @@ export default function App() {
                       onClick={openCatalog}
                       className="inline-flex items-center gap-2 rounded-full border border-[#141311]/20 bg-[#EDE6D8]/70 px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#141311] transition-colors hover:bg-[#141311] hover:text-[#F6F2EA] cursor-pointer"
                     >
-                      Ver más
+                      {t('collection_more_btn')}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -493,17 +600,13 @@ export default function App() {
                 {/* CALIBRACIÓN & ANATOMÍA */}
                 <section id="anatomia" className="py-20">
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C59B43]">
-                    02 · Taller Tito Penstore.cl
+                    {t('workshop_eyebrow')}
                   </p>
                   <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight">
-                    Cada plumín pasa por lupa antes de salir.
+                    {t('workshop_title')}
                   </h2>
                   <p className="mt-4 text-base leading-relaxed text-[#5C564D] max-w-xl">
-                    En Penstore.cl nos preocupamos de que todas las plumas, así
-                    sean nuevas, escriban como es debido, por eso cada pieza es
-                    revisada y calibrada antes de salir. Además, con tu pluma se
-                    regala una carga de tinta aleatoria que puede ser Pelikan
-                    4001 Azul o Edelstein Apricot.
+                    {t('workshop_desc')}
                   </p>
 
                   <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -511,12 +614,10 @@ export default function App() {
                       <SlidersHorizontal className="h-5 w-5 text-[#C59B43] shrink-0 mt-1" />
                       <div>
                         <h3 className="font-serif text-xl font-medium">
-                          Alineación de Gavilanes
+                          {t('workshop_card1_title')}
                         </h3>
                         <p className="mt-1.5 text-sm text-[#5C564D]">
-                          Se inspecciona cuidadosamente para que el raspado
-                          lateral sea lo más óptimo posible y que la pluma
-                          funcione de manera adecuada.
+                          {t('workshop_card1_desc')}
                         </p>
                       </div>
                     </div>
@@ -524,12 +625,10 @@ export default function App() {
                       <Droplets className="h-5 w-5 text-[#C59B43] shrink-0 mt-1" />
                       <div>
                         <h3 className="font-serif text-xl font-medium">
-                          Lubricación de o-rings con silicona
+                          {t('workshop_card2_title')}
                         </h3>
                         <p className="mt-1.5 text-sm text-[#5C564D]">
-                          Mantiene los sellos flexibles para evitar que se
-                          resequen, protege las roscas y previene filtraciones
-                          de tinta en el uso diario.
+                          {t('workshop_card2_desc')}
                         </p>
                       </div>
                     </div>
@@ -552,15 +651,14 @@ export default function App() {
                   <div>
                     <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#E2BE6B]">
                       <History className="h-3.5 w-3.5" />
-                      03 · Segunda Mano &amp; Archivo Vintage
+                      {t('vintage_eyebrow')}
                     </p>
                     <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-tight">
-                      Piezas con historia y carácter propio.
+                      {t('vintage_title')}
                     </h2>
                   </div>
                   <p className="max-w-lg text-sm leading-relaxed text-[#B8B0A2]">
-                    Ejemplares únicos de segunda mano y archivo de época. Limpieza
-                    ultrasónica, revisión de sellos y prueba de escritura certificada.
+                    {t('vintage_desc')}
                   </p>
                 </div>
 
@@ -636,7 +734,7 @@ export default function App() {
                     onClick={() => openCatalog('used')}
                     className="inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/25 bg-[#1D1B18] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#F6F2EA] transition-colors hover:bg-[#E2BE6B] hover:text-[#141311] hover:border-[#E2BE6B] cursor-pointer"
                   >
-                    Ver más
+                    {t('vintage_more_btn')}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -657,9 +755,9 @@ export default function App() {
             } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6`}
           >
             <div>
-              <p className="font-serif text-xl text-[#F6F2EA]">TITO PENSTORE.CL</p>
+              <p className="font-serif text-xl text-[#F6F2EA]">{t('footer_brand')}</p>
               <p className="mt-1 font-mono text-xs text-[#8C8478]">
-                Página creada por{' '}
+                {t('footer_credit_prefix')}{' '}
                 <a
                   href="https://www.instagram.com/kori.films/"
                   target="_blank"
@@ -677,7 +775,7 @@ export default function App() {
               className="inline-flex items-center gap-2.5 rounded-full border border-[#D98CB8]/25 bg-gradient-to-r from-[#261B22] via-[#241B26] to-[#201B29] px-5 py-2.5 text-[13px] font-medium text-[#F6F2EA] transition-all hover:border-[#D98CB8]/55 hover:from-[#33212C] hover:via-[#2F2132] hover:to-[#292136]"
             >
               <Instagram className="h-4 w-4 text-[#D98CB8]" />
-              Síguenos en Instagram
+              {t('footer_instagram_cta')}
             </a>
           </div>
         </div>

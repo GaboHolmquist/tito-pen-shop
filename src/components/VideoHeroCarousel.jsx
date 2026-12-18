@@ -19,12 +19,20 @@ export default function VideoHeroCarousel({
   pens,
   onSelectPen,
   onOpenCatalog,
+  ctaLabel = 'Ver productos',
 }) {
   const [index, setIndex] = useState(0);
   const pointerStartX = useRef(null);
 
   const slides = pens.length > 0 ? pens : [];
-  const current = slides[index] || slides[0];
+  const safeIndex = index < slides.length ? index : 0;
+  const current = slides[safeIndex] || slides[0];
+
+  useEffect(() => {
+    if (index >= slides.length && slides.length > 0) {
+      setIndex(0);
+    }
+  }, [index, slides.length]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -189,7 +197,7 @@ export default function VideoHeroCarousel({
               className="inline-flex items-center gap-2.5 rounded-full bg-[#141311] px-6 py-3 text-sm font-medium text-[#F6F2EA] transition-colors hover:bg-[#6B242B] cursor-pointer"
             >
               <LayoutGrid className="h-4 w-4 text-[#E2BE6B]" />
-              Ver productos
+              {ctaLabel}
               <ArrowUpRight className="h-4 w-4" />
             </button>
 
